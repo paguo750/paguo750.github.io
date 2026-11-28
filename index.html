@@ -196,6 +196,11 @@
         </div>
       </section>
 
+      <style>
+      .news-toggle{display:block;margin:14px auto 0;padding:8px 22px;border-radius:999px;border:2px solid #8a6d4b;background:#fff8ec;color:#5b4632;font-weight:700;cursor:pointer}
+      .news-toggle:hover{background:#f7ead2}
+      .news-more .news-list{margin-top:0}
+      </style>
       <!-- ===== 新着・お知らせ ===== -->
       <section class="block alt" aria-labelledby="news-h">
         <div class="wrap">
@@ -215,6 +220,10 @@
               <time datetime="2026-11-23">2026年11月23日</time>
               <span>LINEスタンプ第3弾「ぱぐお 〜あるある編〜」が発売になりました。商品一覧からLINEスタンプストアへ行けるよ。……べつに、急がなくていいけど。</span>
             </li>
+          </ul>
+          <button type="button" class="news-toggle" id="news-toggle" aria-expanded="false" aria-controls="news-more">過去のお知らせを見る</button>
+          <div class="news-more" id="news-more" hidden>
+          <ul class="news-list">
             <li>
               <time datetime="2026-11-21">2026年11月21日</time>
               <span>LINEスタンプ第1弾「ぱぐお 〜しっぽは正直〜」が発売になりました。商品一覧からLINEスタンプストアへ行けるよ。……べつに、急がなくていいけど。</span>
@@ -268,6 +277,10 @@
               <span>ぱぐおのnoteを開きました。自己紹介「はじめまして、ぱぐおです。…べつに」公開中。</span>
             </li>
           </ul>
+          </div>
+          <script>
+          (function(){var b=document.getElementById('news-toggle'),m=document.getElementById('news-more');if(!b||!m)return;b.addEventListener('click',function(){var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'お知らせを閉じる':'過去のお知らせを見る';});})();
+          </script>
         </div>
       </section>
 
