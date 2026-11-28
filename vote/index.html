@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="ぱぐおの4コマの推し話投票。好きな話に1票入れられるよ。票数はその場で反映されます。" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ぱぐのしっぽ" />
+<meta property="og:title" content="推し話投票 | ぱぐのしっぽ" />
+<meta property="og:description" content="ぱぐおの4コマの推し話投票。好きな話に1票入れられるよ。票数はその場で反映されます。" />
+<meta property="og:url" content="https://pug-o.jp/vote/" />
+<meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../images/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+<meta name="theme-color" content="#fff8cd" />
+<link rel="stylesheet" href="../style.css" />
+<title>推し話投票 | ぱぐのしっぽ</title>
+<style>
+.vote-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 22px; }
+.vote-controls .vc-label { font-weight: 700; font-size: 0.92rem; color: var(--ink-soft); }
+.sort-btn {
+  min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  font-weight: 700; font-size: 0.92rem; font-family: inherit;
+}
+.sort-btn[aria-pressed="true"] { background: var(--pink-deep); border-color: var(--pink-deep); color: #fff; }
+@media (prefers-color-scheme: dark) { .sort-btn[aria-pressed="true"] { color: #2b2126; } }
+.vote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.vote-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.vote-card.voted { border-color: var(--pink); background: var(--pink-bg); }
+.vote-thumb img { width: 100%; height: auto; border-radius: 10px; }
+.vote-card h3 { margin: 2px 0 0; font-size: 1rem; line-height: 1.5; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; font-weight: 700; }
+.vote-card h3 a { text-decoration: none; }
+.vote-card h3 a:hover { text-decoration: underline; }
+.vote-count { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+.vote-num { font-weight: 700; color: var(--pink-deep); font-size: 1.1rem; }
+.vote-btn {
+  margin-top: auto; min-height: 48px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--pink-deep); background: var(--pink-deep); color: #fff;
+  font-weight: 700; font-size: 0.95rem; font-family: inherit; transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.vote-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.vote-btn:disabled { opacity: 0.55; cursor: wait; transform: none; box-shadow: none; }
+.vote-btn.is-voted { background: var(--surface); color: var(--pink-deep); }
+@media (prefers-color-scheme: dark) { .vote-btn { color: #2b2126; } .vote-btn.is-voted { color: var(--pink-deep); } }
+.vote-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 22px; }
+@media (max-width: 820px) { .vote-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .vote-grid { grid-template-columns: 1fr; } }
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body>
+<header class="site">
+<div class="wrap header-in">
+<a class="brand" href="../"><span class="curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a>
+<nav class="main" aria-label="サイト内メニュー">
+<a href="../">トップ</a>
+<a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+<a href="../products/">商品一覧</a>
+<a href="../recommend/">おすすめ</a>
+<a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="./" aria-current="page">推し投票</a>
+<a href="../links/">リンク集</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../copyright/">著作権・二次創作について</a>
+<a href="../contact/">お問い合わせ</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="domain">VOTE</p>
+    <h1>推し話に投票しよう</h1>
+    <p>ぱぐおの4コマの中から、あなたの推し話に投票できるページだよ。1つの話につき1票まで。票数はその場で反映されるよ。気が変わったら、取り消すこともできるよ。</p>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="vote-controls" role="group" aria-label="並び替え">
+      <span class="vc-label">並び替え：</span>
+      <button type="button" class="sort-btn" id="sort-new" aria-pressed="true">新しい順</button>
+      <button type="button" class="sort-btn" id="sort-pop" aria-pressed="false">人気順</button>
+    </div>
+    <div class="vote-grid" id="vote-grid">
+      <article class="vote-card" data-slug="boku-no-shigoto-koko-ni-irukoto" data-order="0">
+        <a class="vote-thumb" href="../manga/boku-no-shigoto-koko-ni-irukoto.html"><img src="../manga/images/boku-no-shigoto-koko-ni-irukoto-cover.webp" alt="ぱぐおの4コマ「ボクの仕事は、ここにいること」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/boku-no-shigoto-koko-ni-irukoto.html">「ボクの仕事は、ここにいること」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="calendar-ato-ichimai" data-order="1">
+        <a class="vote-thumb" href="../manga/calendar-ato-ichimai.html"><img src="../manga/images/calendar-ato-ichimai-cover.webp" alt="ぱぐおの4コマ「カレンダー、あと1枚だし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/calendar-ato-ichimai.html">「カレンダー、あと1枚だし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="muchu-ninaruto-me-ga-mawaru" data-order="2">
+        <a class="vote-thumb" href="../manga/muchu-ninaruto-me-ga-mawaru.html"><img src="../manga/images/muchu-ninaruto-me-ga-mawaru-cover.webp" alt="ぱぐおの4コマ「夢中になると、目が回るし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/muchu-ninaruto-me-ga-mawaru.html">「夢中になると、目が回るし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="yutanpo-wa-yuzuranai" data-order="3">
+        <a class="vote-thumb" href="../manga/yutanpo-wa-yuzuranai.html"><img src="../manga/images/yutanpo-wa-yuzuranai-cover.webp" alt="ぱぐおの4コマ「湯たんぽは、ゆずらない」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/yutanpo-wa-yuzuranai.html">「湯たんぽは、ゆずらない」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="kawaii-eiga-ja-nakatta" data-order="4">
+        <a class="vote-thumb" href="../manga/kawaii-eiga-ja-nakatta.html"><img src="../manga/images/kawaii-eiga-ja-nakatta-cover.webp" alt="ぱぐおの4コマ「かわいい映画じゃ、なかったし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/kawaii-eiga-ja-nakatta.html">「かわいい映画じゃ、なかったし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="osoji-kara-kakurerushi" data-order="5">
+        <a class="vote-thumb" href="../manga/osoji-kara-kakurerushi.html"><img src="../manga/images/osoji-kara-kakurerushi-cover.webp" alt="ぱぐおの4コマ「大掃除から、かくれるし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/osoji-kara-kakurerushi.html">「大掃除から、かくれるし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="happa-no-fune-shukkou" data-order="6">
+        <a class="vote-thumb" href="../manga/happa-no-fune-shukkou.html"><img src="../manga/images/happa-no-fune-shukkou-cover.webp" alt="ぱぐおの4コマ「はっぱの船、出航」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/happa-no-fune-shukkou.html">「はっぱの船、出航」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="mado-ni-nikukyu-stamp" data-order="7">
+        <a class="vote-thumb" href="../manga/mado-ni-nikukyu-stamp.html"><img src="../manga/images/mado-ni-nikukyu-stamp-cover.webp" alt="ぱぐおの4コマ「窓に、肉球スタンプ」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/mado-ni-nikukyu-stamp.html">「窓に、肉球スタンプ」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="mikan-no-hako-saiko" data-order="8">
+        <a class="vote-thumb" href="../manga/mikan-no-hako-saiko.html"><img src="../manga/images/mikan-no-hako-saiko-cover.webp" alt="ぱぐおの4コマ「みかんの箱が、最高だし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/mikan-no-hako-saiko.html">「みかんの箱が、最高だし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="aitsu-sentaku-chu" data-order="9">
+        <a class="vote-thumb" href="../manga/aitsu-sentaku-chu.html"><img src="../manga/images/aitsu-sentaku-chu-cover.webp" alt="ぱぐおの4コマ「あいつ、せんたく中」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/aitsu-sentaku-chu.html">「あいつ、せんたく中」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="muffler-makaretashi" data-order="10">
+        <a class="vote-thumb" href="../manga/muffler-makaretashi.html"><img src="../manga/images/muffler-makaretashi-cover.webp" alt="ぱぐおの4コマ「マフラー、巻かれたし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/muffler-makaretashi.html">「マフラー、巻かれたし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="hatsuyuki-samuishi" data-order="11">
+        <a class="vote-thumb" href="../manga/hatsuyuki-samuishi.html"><img src="../manga/images/hatsuyuki-samuishi-cover.webp" alt="ぱぐおの4コマ「はつ雪、さむいし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/hatsuyuki-samuishi.html">「はつ雪、さむいし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="kotatsu-kara-derarenai" data-order="12">
+        <a class="vote-thumb" href="../manga/kotatsu-kara-derarenai.html"><img src="../manga/images/kotatsu-kara-derarenai-cover.webp" alt="ぱぐおの4コマ「こたつから出られない」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/kotatsu-kara-derarenai.html">「こたつから出られない」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="hinatabokko-no-tokuseki" data-order="13">
+        <a class="vote-thumb" href="../manga/hinatabokko-no-tokuseki.html"><img src="../manga/images/hinatabokko-no-tokuseki-cover.webp" alt="ぱぐおの4コマ「日向ぼっこの特等席」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/hinatabokko-no-tokuseki.html">「日向ぼっこの特等席」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="carry-case-no-kehai" data-order="14">
+        <a class="vote-thumb" href="../manga/carry-case-no-kehai.html"><img src="../manga/images/carry-case-no-kehai-cover.webp" alt="ぱぐおの4コマ「キャリーケースの気配」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/carry-case-no-kehai.html">「キャリーケースの気配」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="atarashii-omocha" data-order="15">
+        <a class="vote-thumb" href="../manga/atarashii-omocha.html"><img src="../manga/images/atarashii-omocha-cover.webp" alt="ぱぐおの4コマ「新しいおもちゃ」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/atarashii-omocha.html">「新しいおもちゃ」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="kankoki-wa-tatakai" data-order="16">
+        <a class="vote-thumb" href="../manga/kankoki-wa-tatakai.html"><img src="../manga/images/kankoki-wa-tatakai-cover.webp" alt="ぱぐおの4コマ「換毛期は、戦い」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/kankoki-wa-tatakai.html">「換毛期は、戦い」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="neochi-sanbyo-mae" data-order="17">
+        <a class="vote-thumb" href="../manga/neochi-sanbyo-mae.html"><img src="../manga/images/neochi-sanbyo-mae-cover.webp" alt="ぱぐおの4コマ「寝落ち3秒前」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/neochi-sanbyo-mae.html">「寝落ち3秒前」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="orusuban-no-pro" data-order="18">
+        <a class="vote-thumb" href="../manga/orusuban-no-pro.html"><img src="../manga/images/orusuban-no-pro-cover.webp" alt="ぱぐおの4コマ「お留守番のプロ」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/orusuban-no-pro.html">「お留守番のプロ」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="amaetai-kedo-ienai" data-order="19">
+        <a class="vote-thumb" href="../manga/amaetai-kedo-ienai.html"><img src="../manga/images/amaetai-kedo-ienai-cover.webp" alt="ぱぐおの4コマ「甘えたいけど、言えない」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/amaetai-kedo-ienai.html">「甘えたいけど、言えない」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="nande-konna-toko-ni" data-order="20">
+        <a class="vote-thumb" href="../manga/nande-konna-toko-ni.html"><img src="../manga/images/nande-konna-toko-ni-cover.webp" alt="ぱぐおの4コマ「なんでこんなとこに！？」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/nande-konna-toko-ni.html">「なんでこんなとこに！？」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="ame-no-hi-wa-denai" data-order="21">
+        <a class="vote-thumb" href="../manga/ame-no-hi-wa-denai.html"><img src="../manga/images/ame-no-hi-wa-denai-cover.webp" alt="ぱぐおの4コマ「雨の日は、でない」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/ame-no-hi-wa-denai.html">「雨の日は、でない」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="gohan-mada" data-order="22">
+        <a class="vote-thumb" href="../manga/gohan-mada.html"><img src="../manga/images/gohan-mada-cover.webp" alt="ぱぐおの4コマ「ごはん、まだ？」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/gohan-mada.html">「ごはん、まだ？」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="kaerimichi-mo-eiga" data-order="23">
+        <a class="vote-thumb" href="../manga/kaerimichi-mo-eiga.html"><img src="../manga/images/kaerimichi-mo-eiga-cover.webp" alt="ぱぐおの4コマ「帰り道も、映画だし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/kaerimichi-mo-eiga.html">「帰り道も、映画だし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="nisa-hajimeta" data-order="24">
+        <a class="vote-thumb" href="../manga/nisa-hajimeta.html"><img src="../manga/images/nisa-hajimeta-cover.webp" alt="ぱぐおの4コマ「NISA、はじめたし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/nisa-hajimeta.html">「NISA、はじめたし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="osanpo-ikitakunaishi" data-order="25">
+        <a class="vote-thumb" href="../manga/osanpo-ikitakunaishi.html"><img src="../manga/images/osanpo-ikitakunaishi-cover.webp" alt="ぱぐおの4コマ「おさんぽ、いきたくないし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/osanpo-ikitakunaishi.html">「おさんぽ、いきたくないし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="popcorn-ga-saki-ni-owatta" data-order="26">
+        <a class="vote-thumb" href="../manga/popcorn-ga-saki-ni-owatta.html"><img src="../manga/images/popcorn-ga-saki-ni-owatta-cover.webp" alt="ぱぐおの4コマ「ポップコーンが、先に終わったし」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/popcorn-ga-saki-ni-owatta.html">「ポップコーンが、先に終わったし」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="furokyan" data-order="27">
+        <a class="vote-thumb" href="../manga/furokyan.html"><img src="../manga/images/furokyan-cover.webp" alt="ぱぐおの4コマ「風呂キャン」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/furokyan.html">「風呂キャン」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+      <article class="vote-card" data-slug="shippo-seijitsu" data-order="28">
+        <a class="vote-thumb" href="../manga/shippo-seijitsu.html"><img src="../manga/images/shippo-seijitsu-cover.webp" alt="ぱぐおの4コマ「しっぽは正直」のカバー" loading="lazy" /></a>
+        <h3><a href="../manga/shippo-seijitsu.html">「しっぽは正直」</a></h3>
+        <p class="vote-count"><span class="vote-num" data-count>…</span>票</p>
+        <button type="button" class="vote-btn" data-vote>投票する</button>
+      </article>
+    </div>
+    <p class="vote-note">※ 投票はこの端末に記録されます。話を読みたいときは、タイトルか画像を押してね。<br />※ みんなの票数は<a href="../manga/">4コマ図書館</a>の人気ランキング（読まれた回数）とは別に数えています。</p>
+  </section>
+</main>
+
+<footer class="site">
+<div class="wrap">
+<div class="footer-in">
+<span class="footer-brand">ぱぐのしっぽ</span>
+<span>pug-o.jp ― ぱぐおのホームページ</span>
+<span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">不動産三資格 一問一答ドリル</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
+          <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+</div>
+<nav class="foot" aria-label="フッターメニュー">
+<a href="../">トップ</a>
+<a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+<a href="../products/">商品一覧</a>
+<a href="../recommend/">おすすめ</a>
+<a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="./">推し投票</a>
+<a href="../links/">リンク集</a>
+<a href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">ぱぐおのnote</a>
+</nav>
+<p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
+</div>
+</footer>
+
+<script>
+(function () {
+  var API = 'https://paguo-waline.vercel.app/api/article';
+  var grid = document.getElementById('vote-grid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.vote-card'));
+
+  function key(slug) { return 'paguo-voted-' + slug; }
+  function isVoted(slug) {
+    try { return !!localStorage.getItem(key(slug)); } catch (e) { return false; }
+  }
+  function setVoted(slug, on) {
+    try {
+      if (on) localStorage.setItem(key(slug), '1');
+      else localStorage.removeItem(key(slug));
+    } catch (e) {}
+  }
+  function getCount(card) {
+    var n = parseInt(card.querySelector('[data-count]').textContent, 10);
+    return isNaN(n) ? 0 : n;
+  }
+  function setCount(card, n) {
+    card.querySelector('[data-count]').textContent = String(Math.max(0, n));
+  }
+  function paint(card) {
+    var slug = card.getAttribute('data-slug');
+    var btn = card.querySelector('[data-vote]');
+    var voted = isVoted(slug);
+    btn.textContent = voted ? '投票済み（取り消す）' : '投票する';
+    btn.classList.toggle('is-voted', voted);
+    card.classList.toggle('voted', voted);
+  }
+
+  // 初期表示：投票済み状態を反映し、全話の票数を並列取得
+  cards.forEach(function (card) {
+    paint(card);
+    var slug = card.getAttribute('data-slug');
+    fetch(API + '?path=' + encodeURIComponent('/vote/' + slug))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var t = 0;
+        if (d && d.data && d.data[0] && typeof d.data[0].time === 'number') t = d.data[0].time;
+        setCount(card, t);
+      })
+      .catch(function () { setCount(card, 0); });
+  });
+
+  // 投票／取り消し
+  cards.forEach(function (card) {
+    var slug = card.getAttribute('data-slug');
+    var btn = card.querySelector('[data-vote]');
+    btn.addEventListener('click', function () {
+      var voted = isVoted(slug);
+      var action = voted ? 'desc' : 'inc';
+      btn.disabled = true;
+      fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: '/vote/' + slug, type: 'time', action: action })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.errno === 0 && d.data && d.data[0] && typeof d.data[0].time === 'number') {
+            setCount(card, d.data[0].time);
+          } else {
+            setCount(card, getCount(card) + (voted ? -1 : 1));
+          }
+          setVoted(slug, !voted);
+          paint(card);
+        })
+        .catch(function () {
+          // 通信に失敗したら状態は変えない
+        })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
+  // 並び替え
+  var btnNew = document.getElementById('sort-new');
+  var btnPop = document.getElementById('sort-pop');
+  function applySort(mode) {
+    btnNew.setAttribute('aria-pressed', mode === 'new' ? 'true' : 'false');
+    btnPop.setAttribute('aria-pressed', mode === 'pop' ? 'true' : 'false');
+    var sorted = cards.slice().sort(function (a, b) {
+      if (mode === 'pop') {
+        var diff = getCount(b) - getCount(a);
+        if (diff !== 0) return diff;
+      }
+      return parseInt(a.getAttribute('data-order'), 10) - parseInt(b.getAttribute('data-order'), 10);
+    });
+    sorted.forEach(function (c) { grid.appendChild(c); });
+  }
+  btnNew.addEventListener('click', function () { applySort('new'); });
+  btnPop.addEventListener('click', function () { applySort('pop'); });
+})();
+</script>
+</body>
+</html>

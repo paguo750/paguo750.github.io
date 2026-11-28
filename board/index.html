@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="ぱぐおへのおてがみ掲示板。ぱぐおへの感想やメッセージを書き込める場所です。名前やメールアドレスの入力は不要で、そのまま書き込めます。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ぱぐのしっぽ" />
+    <meta property="og:title" content="ぱぐおへのおてがみ掲示板 | ぱぐのしっぽ" />
+    <meta property="og:description" content="ぱぐおへの感想やメッセージを書き込める掲示板です。入力不要でそのまま書き込めます。" />
+    <meta property="og:url" content="https://pug-o.jp/board/" />
+    <meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fff8cd" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>ぱぐおへのおてがみ掲示板 | ぱぐのしっぽ</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+  .rule-card, .board-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 26px; max-width: 52em;
+  }
+  .rule-card ul { margin: 0; padding-left: 1.3em; line-height: 2.0; }
+  .board-note { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 14px; }
+</style>
+</head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="../"><span class="curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a>
+        <nav class="main" aria-label="サイト内メニュー">
+          <a href="../">トップ</a>
+          <a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+          <a href="../products/">商品一覧</a>
+          <a href="../recommend/">おすすめ</a>
+          <a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="../links/">リンク集</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../copyright/">著作権・二次創作について</a>
+<a href="../contact/">お問い合わせ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <div class="wrap">
+          <p class="domain">MESSAGE BOARD</p>
+          <h1>ぱぐおへのおてがみ掲示板</h1>
+          <p>ぱぐおへの感想やメッセージを書き込める場所です。名前やメールアドレスの入力は不要で、本文を書けばそのまま表示されます。おてがみ、待ってるし。……べつに、待ってないけど。</p>
+        </div>
+      </div>
+
+      <section class="block" aria-labelledby="rule-h" style="padding-top:28px">
+        <div class="wrap">
+          <h2 id="rule-h" class="maru" style="font-size:1.4rem;margin:0 0 20px">掲示板のルール</h2>
+          <div class="rule-card">
+            <ul>
+              <li>ぱぐおや他の書き込みへの誹謗中傷は禁止です。</li>
+              <li>個人情報（住所・電話番号・メールアドレスなど）は絶対に書き込まないでください。</li>
+              <li>宣伝リンクだけの投稿や、同じ内容の連投など、荒らし・スパム行為は禁止です。</li>
+              <li>ルールに反する書き込みは、管理人が予告なく削除する場合があります。</li>
+            </ul>
+            <p style="margin:14px 0 0">4コマ各話への感想は、<a href="../manga/">ぱぐおの4コマ図書館</a>の各話ページ下のコメント欄や、<a href="../voices/">みんなの感想</a>のページもご利用ください。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="board-h" style="padding-top:0">
+        <div class="wrap">
+          <h2 id="board-h" class="maru" style="font-size:1.4rem;margin:0 0 20px">書き込み</h2>
+          <div class="board-card">
+            <p class="board-note">本文だけ書けば、そのまま表示されます。個人情報は書かないでください。</p>
+            <div id="waline"></div>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.css">
+            <script type="module">
+              import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.js';
+              init({
+                el: '#waline',
+                serverURL: 'https://paguo-waline.vercel.app',
+                path: '/board/',
+                lang: 'ja',
+                meta: [],
+                requiredMeta: [],
+                login: 'disable',
+                imageUploader: false,
+                search: false,
+                pageSize: 100,
+                commentSorting: 'latest',
+              });
+            </script>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="footer-in">
+          <span class="footer-brand">ぱぐのしっぽ</span>
+          <span>pug-o.jp ― ぱぐおのホームページ</span>
+          <span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">不動産三資格 一問一答ドリル</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
+          <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+        </div>
+        <nav class="foot" aria-label="フッターメニュー">
+          <a href="../">トップ</a>
+          <a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+          <a href="../products/">商品一覧</a>
+          <a href="../recommend/">おすすめ</a>
+          <a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="../links/">リンク集</a>
+          <a href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">ぱぐおのnote</a>
+        </nav>
+        <p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
+      </div>
+    </footer>
+  </body>
+</html>
