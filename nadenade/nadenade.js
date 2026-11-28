@@ -87,7 +87,7 @@ var NADE_SCENE_LINES = [["部屋がいちばん落ち着くし。", "いつも�
   }
   function showGoto(lv, celebrate) {
     gotoText.textContent = celebrate
-      ? "レベルアップ！ Lv." + lv + "「" + NADE_LEVELS[lv - 1].name + "」になったし。次の場所へ行こう。"
+      ? "レベルアップ！ Lv." + lv + "「" + NADE_LEVELS[lv - 1].name + "」になったし。次の場所へ自動で切り替わるよ。"
       : "きみの今のレベルは Lv." + lv + "「" + NADE_LEVELS[lv - 1].name + "」だし。自分の場所はこっちだよ。";
     gotoBtn.textContent = "Lv." + lv + " の場所へ行く";
     gotoBtn.href = "../lv" + lv + "/";
@@ -125,6 +125,7 @@ var NADE_SCENE_LINES = [["部屋がいちばん落ち着くし。", "いつも�
       spawnFloaty("♡", 0.2, "");
       spawnFloaty("♡", 0.65, "");
       showGoto(lv, true);
+      setTimeout(function () { location.href = "../lv" + lv + "/"; }, 2000);
     } else if (count === 50) { msgEl.textContent = "50回。もう認める、うれしい。"; }
     else if (count > 100 && count % 100 === 0) { msgEl.textContent = count + "回！ きみ、なでなでの才能あるね。"; }
     else if (Math.random() < 0.05) {
