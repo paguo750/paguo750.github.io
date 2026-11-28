@@ -57,6 +57,8 @@
 .ep-card img { width:100%; height:auto; border-radius:10px; }
 .ep-card h3 { margin:10px 0 6px; font-size:1.02rem; line-height:1.5; }
 .ep-card p { margin:0 0 10px; font-size:0.9rem; line-height:1.7; color:#45403a; }
+.rally-box { max-width:640px; margin:26px auto 0; background:#fffaf3; border:1px dashed #c9a227; border-radius:16px; padding:18px; text-align:center; color:#26231f; }
+.rally-box .rally-btn.is-stamped { background:#2e4a3a; color:#f5eeda; }
 </style>
 </head>
 <body>
@@ -89,6 +91,11 @@
 </div>
 <section class="block" style="padding-top:28px">
 <div class="wrap">
+<h2 style="font-size:1.2rem; margin:6px 0 12px;">☀️ 今日の1話</h2>
+<div id="paguo-today-lib"></div>
+<script src="today-data.js"></script>
+<script src="today-pick.js"></script>
+<script>if (window.PaguoToday) { PaguoToday.render(document.getElementById('paguo-today-lib'), ''); }</script>
 <h2 style="font-size:1.2rem; margin:6px 0 12px;">まず読んでほしい話</h2>
 <div class="ep-grid">
 <article class="ep-card">
@@ -144,12 +151,6 @@
 <p>こたつに入ったが最後、出てこられないぱぐお。「ぱぐお、ごはんだよ」と呼ばれても、答えは「…出る理由が、ないし」。ごはんの誘惑とこたつの魔力の間で揺れる、冬のぱぐおの話。</p>
 <a class="btn" href="kotatsu-kara-derarenai.html">この話を読む</a>
 </article>
-<article class="ep-card">
-<a href="atarashii-omocha.html"><img src="images/atarashii-omocha-cover.webp" alt="ぱぐおの4コマ「新しいおもちゃ」のカバー" loading="lazy" /></a>
-<h3>「新しいおもちゃ」</h3>
-<p>「新しいおもちゃ、買ってきたよ」と見せられても、「…ふーん、だし」と冷めた反応のぱぐお。ところが最後には、新しいおもちゃを抱えて「…これが、いいし」。警戒と興味の間で揺れる、ぱぐおらしい反応の話。</p>
-<a class="btn" href="atarashii-omocha.html">この話を読む</a>
-</article>
 </div>
 <h2 style="font-size:1.2rem; margin:30px 0 12px;">テーマで選ぶ</h2>
 <div class="ep-grid">
@@ -198,6 +199,7 @@
 <div style="background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:18px; max-width:640px; color:#26231f;">
 <p style="margin:0 0 12px; line-height:1.9;">読むだけじゃなく、参加もできるよ。好きな話に投票したり、感想を読んだり、掲示板でおしゃべりしたり。</p>
 <a class="btn" href="../vote/">推し話に投票する</a>
+<a class="btn btn-ghost" href="../rally/">スタンプラリー</a>
 <a class="btn btn-ghost" href="../voices/">みんなの感想を読む</a>
 <a class="btn btn-ghost" href="../board/">掲示板で話す</a>
 <a class="btn btn-ghost" href="../characters/">キャラクター紹介</a>

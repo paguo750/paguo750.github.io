@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="ぱぐおをなでなでするページ、Lv.72「山の常連」。場所は山の上。タップするたびにしっぽが揺れて、カウンターが増えるよ。" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ぱぐのしっぽ" />
+<meta property="og:title" content="ぱぐおをなでなで Lv.72「山の常連」 | ぱぐのしっぽ" />
+<meta property="og:description" content="ぱぐおをなでなでするページ、Lv.72「山の常連」。場所は山の上。タップするたびにしっぽが揺れて、カウンターが増えるよ。" />
+<meta property="og:url" content="https://pug-o.jp/nadenade/lv72/" />
+<meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../../images/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png" />
+<meta name="theme-color" content="#fff8cd" />
+<link rel="stylesheet" href="../../style.css" />
+<title>ぱぐおをなでなで Lv.72「山の常連」 | ぱぐのしっぽ</title>
+<style>
+.page-head p { color: var(--ink); }
+.nade-card { background: #fffaf3; border: 1px solid #e8ddd8; border-radius: 20px; padding: 28px 22px; text-align: center; max-width: 560px; margin: 0 auto; color: #26231f;}
+.nade-count { font-size: 1.2rem; font-weight: 700; margin: 0 0 6px;}
+.nade-count b { font-size: 2.6rem; font-weight: 800; letter-spacing: 0.02em;}
+.nade-img { width: 340px; max-width: 88%; height: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;}
+.nade-img.wag { animation: wag 0.45s ease;}
+@keyframes wag { 0% { transform: rotate(0deg) scale(1);} 25% { transform: rotate(-2.5deg) scale(1.03);} 55% { transform: rotate(2.5deg) scale(1.03);} 100% { transform: rotate(0deg) scale(1);} }
+.nade-msg { font-size: 1.15rem; font-weight: 700; line-height: 1.8; min-height: 2.2em; margin: 14px 0 6px; color: #26231f;}
+.nade-note { color: #57534c; font-size: 0.92rem; margin: 10px 0 0;}
+.nade-reset { background: none; border: none; color: #57534c; font-size: 0.9rem; text-decoration: underline; cursor: pointer; padding: 6px;}
+.nade-level { font-size: 1.02rem; font-weight: 700; margin: 2px 0 8px; color: #7a4a21;}
+.nade-bar { height: 10px; background: #f1e4d8; border-radius: 999px; overflow: hidden; max-width: 340px; margin: 0 auto 6px;}
+.nade-bar i { display: block; height: 100%; background: #e8a2b8; border-radius: 999px; transition: width 0.3s ease;}
+.nade-next { font-size: 0.88rem; color: #57534c; margin: 0 0 4px;}
+.nade-today { font-size: 0.95rem; color: #57534c; margin: 0 0 10px;}
+.nade-stage { position: relative; display: inline-block;}
+.floaty { position: absolute; pointer-events: none; font-weight: 800; color: #e88bb0; animation: floatUp 0.9s ease-out forwards; z-index: 3;}
+.floaty.zzz { color: #8d9db6; font-size: 1.3rem; animation-duration: 1.6s;}
+@keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(0.7);} 15% { opacity: 1;} 100% { opacity: 0; transform: translateY(-64px) scale(1.15);} }
+.nade-img.sleep { animation: sleepy 1.6s ease;}
+@keyframes sleepy { 0% { transform: rotate(0deg);} 30% { transform: rotate(-4deg) scale(0.98);} 70% { transform: rotate(-4deg) scale(0.98);} 100% { transform: rotate(0deg) scale(1);} }
+.nade-share { display: inline-block; margin-top: 10px; padding: 9px 22px; border: 2px solid #26231f; border-radius: 999px; color: #26231f; font-weight: 700; text-decoration: none; background: #fff;}
+.nade-share:hover { background: #fff3f6;}
+.nade-scene { border-radius: 14px; padding: 12px 14px; margin: 0 auto 16px; max-width: 480px; line-height: 1.7;}
+.nade-scene b { font-size: 1.05rem;}
+.nade-scene p { margin: 2px 0 0; font-size: 0.9rem;}
+.nade-deco { position: absolute; pointer-events: none; z-index: 2; opacity: 0.85;}
+.nade-goto { display: none; border: 2px solid #e8a2b8; background: #fff3f6; border-radius: 14px; padding: 16px; margin: 0 auto 16px; max-width: 480px;}
+.nade-goto.show { display: block; animation: gotopulse 0.5s ease;}
+@keyframes gotopulse { 0% { transform: scale(0.94);} 60% { transform: scale(1.03);} 100% { transform: scale(1);} }
+.nade-goto p { margin: 0 0 10px; font-weight: 700; line-height: 1.8;}
+</style>
+<style>
+.nade-scene { background: linear-gradient(135deg, #e4f2e9, #e0f0e6); color: #26231f; }
+.nade-deco { color: #e0f0e6; }
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body>
+<header class="site">
+<div class="wrap header-in">
+<a class="brand" href="../../"><span class="curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a>
+<nav class="main" aria-label="サイト内メニュー">
+<a href="../../">トップ</a>
+<a href="../../paguo/">ぱぐおについて</a>
+<a href="../../manga/">4コマ</a>
+<a href="../../products/">商品一覧</a>
+<a href="../../recommend/">おすすめ</a>
+<a href="../../uranai/">占い</a>
+<a href="../" aria-current="page">なでなで</a>
+<a href="../../links/">リンク集</a>
+<a href="../../privacy/">プライバシーポリシー</a>
+<a href="../../copyright/">著作権・二次創作について</a>
+<a href="../../contact/">お問い合わせ</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="page-head">
+<div class="wrap">
+<p class="domain">NADENADE</p>
+<h1>ぱぐおをなでなで Lv.72</h1>
+<p>ぱぐおをタップすると、しっぽが揺れるよ。のんびり顔でも、しっぽは正直だから。回数はこの端末に保存されるよ。</p>
+</div>
+</div>
+<section class="block" style="padding-top:28px">
+<div class="wrap">
+<div class="nade-card">
+<div class="nade-scene"><b>いまの場所：山の上</b><p>空気の澄んだ山の上。景色が遠くまで見える場所。</p></div>
+<div class="nade-goto" id="nade-goto"><p id="nade-goto-text"></p><a class="btn" id="nade-goto-btn" href="../">自分の場所へ行く</a></div>
+<p class="nade-count">なでなで <b id="nade-num">0</b> 回</p>
+<p class="nade-level" id="nade-level">Lv.72 山の常連</p>
+<div class="nade-bar"><i id="nade-bar-fill" style="width:0%"></i></div>
+<p class="nade-next" id="nade-next"></p>
+<p class="nade-today" id="nade-today"></p>
+<div class="nade-stage" id="nade-stage">
+<img class="nade-img" id="nade-img" src="../../images/paguo-main.png" alt="ぱぐお（タップでなでなで）" width="1025" height="465" />
+</div>
+<p class="nade-msg" id="nade-msg">……べつに、なでられ待ちじゃないし。</p>
+<p><button class="btn" id="nade-btn" type="button">なでなでする</button></p>
+<p class="nade-note">画像をタップしても数えるよ。頭・おなか・しっぽ、なでる場所で反応が変わるよ。</p>
+<p><a class="nade-share" id="nade-share" href="#" target="_blank" rel="noopener">Xで自慢する</a></p>
+<p class="nade-note" style="margin-top:16px">機種変更やブラウザ変更のときは、引き継ぎコードで続きから遊べるよ。</p>
+<p><button class="btn" id="nade-code-show" type="button">引き継ぎコードを出す</button></p>
+<p id="nade-code-out" style="display:none; font-size:1.3rem; font-weight:800; letter-spacing:0.12em; margin:4px 0;"></p>
+<p style="margin-top:10px"><input id="nade-code-in" type="text" placeholder="PG〜のコードを入力" autocomplete="off" style="padding:9px 12px; border:1px solid #d8ccc4; border-radius:10px; font-size:1rem; width:200px; max-width:70%;" /> <button class="btn" id="nade-code-load" type="button">コードで引き継ぐ</button></p>
+<p style="max-width:34em; margin:18px auto 0; line-height:1.9; color:var(--ink); text-align:left">「ぱぐおをなでなで」について：パグのキャラクター「ぱぐお」をタップしてなでる、なでなでカウンターだよ。なでるたびにしっぽが揺れて、ぱぐおのひとことも変わるよ。回数はこの端末に保存されるから、続きから数えられるよ。なでた回数でレベルと称号が育っていくよ。レベルは100まであって、レベルが上がると、なでる場所も変わっていくよ。素直になれない顔をしていても、しっぽは正直なんだ。</p>
+<p style="max-width:34em; margin:12px auto 0; line-height:1.9; color:var(--ink); text-align:left">遊び方：ボタンか画像をタップするたびに1回カウントされるよ。画像は、なでる場所（頭・おなか・しっぽ）でぱぐおの反応が変わるよ。たまにレアな反応もあるから、探してみてね。10回・50回・100回みたいな節目の回数や、レベルアップのときは特別なひとことが出るよ。レベルアップしたら、次のレベルの場所へ引っ越せるよ。「Xで自慢する」ボタンからは、回数と称号をそのまま投稿できるよ。本物のパグをなでるときは、驚かせないようにそっと、体に触れるのがコツだよ（ぱぐおはタップで大丈夫）。</p>
+<button class="nade-reset" id="nade-reset" type="button">カウンターをリセット</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="wrap">
+<div class="footer-in">
+<span class="footer-brand">ぱぐのしっぽ</span>
+<span>pug-o.jp ― ぱぐおのホームページ</span>
+<span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">不動産三資格 一問一答ドリル</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
+<span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+</div>
+<nav class="foot" aria-label="フッターメニュー">
+<a href="../../">トップ</a>
+<a href="../../paguo/">ぱぐおについて</a>
+<a href="../../manga/">4コマ</a>
+<a href="../../products/">商品一覧</a>
+<a href="../../recommend/">おすすめ</a>
+<a href="../../uranai/">占い</a>
+<a href="../">なでなで</a>
+<a href="../../links/">リンク集</a>
+<a href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">ぱぐおのnote</a>
+</nav>
+<p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
+</div>
+</footer>
+<script>window.NADE_LEVEL = 72;</script>
+<script src="../nadenade.js"></script>
+</body>
+</html>

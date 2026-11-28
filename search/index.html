@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="ぱぐのしっぽのサイト内検索。4コマ漫画の話、コラム、ページをキーワードで探せます。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ぱぐのしっぽ" />
+<meta property="og:title" content="サイト内検索 | ぱぐのしっぽ" />
+<meta property="og:description" content="ぱぐのしっぽのサイト内検索。4コマ漫画の話、コラム、ページをキーワードで探せます。" />
+<meta property="og:url" content="https://pug-o.jp/search/" />
+<meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../images/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+<meta name="theme-color" content="#fff8cd" />
+<link rel="stylesheet" href="../style.css" />
+<title>サイト内検索 | ぱぐのしっぽ</title>
+<style>
+.search-box { max-width: 640px; margin: 0 auto; }
+.search-form { display: flex; gap: 8px; }
+.search-form input { flex: 1; min-width: 0; font-size: 1rem; padding: 12px 14px; border: 1px solid #d8c9a8; border-radius: 12px; background: #fffdf6; color: #26231f; }
+.chips { margin: 14px 0 0; line-height: 2.2; }
+.chip { display: inline-block; margin: 0 6px 6px 0; padding: 2px 12px; border: 1px solid #d8c9a8; border-radius: 999px; background: #fffaf3; color: #7a4a21; font-size: 0.9rem; cursor: pointer; }
+#status { max-width: 640px; margin: 18px auto 10px; color: #45403a; }
+#results { max-width: 640px; margin: 0 auto; }
+.res-card { background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:16px 18px; margin-bottom:12px; color:#26231f; }
+.res-card h2 { margin:0 0 6px; font-size:1.08rem; line-height:1.6; }
+.res-card p { margin:0; line-height:1.9; color:#45403a; font-size:0.95rem; }
+.res-meta { margin:0 0 6px !important; }
+.res-kind { display:inline-block; background:#2e4a3a; color:#f5eeda; font-size:0.75rem; padding:1px 9px; border-radius:999px; letter-spacing:0.06em; }
+.res-card mark { background:#ffe98a; color:inherit; padding:0 2px; border-radius:3px; }
+.no-hit { line-height:1.9; color:#45403a; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body>
+<header class="site">
+<div class="wrap header-in">
+<a class="brand" href="../"><span class="curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a>
+<nav class="main" aria-label="サイト内メニュー">
+<a href="../">トップ</a>
+<a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+<a href="../products/">商品一覧</a>
+<a href="../recommend/">おすすめ</a>
+<a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="../links/">リンク集</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../copyright/">著作権・二次創作について</a>
+<a href="../contact/">お問い合わせ</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="page-head">
+<div class="wrap">
+<p class="domain">SEARCH</p>
+<h1>サイト内検索</h1>
+<p>4コマの話、コラム、ページを、キーワードで探せるよ。言葉をスペースで区切ると、全部を含むものだけが出るよ。</p>
+</div>
+</div>
+
+<section class="block" style="padding-top:28px">
+<div class="wrap">
+<div class="search-box">
+<div class="search-form">
+<input id="q" type="search" placeholder="例：こたつ、抜け毛、雪" aria-label="検索キーワード" />
+<button id="go" class="btn" type="button">探す</button>
+</div>
+<p class="chips">よく探される言葉：
+<button class="chip" type="button">こたつ</button>
+<button class="chip" type="button">雪</button>
+<button class="chip" type="button">抜け毛</button>
+<button class="chip" type="button">ごはん</button>
+<button class="chip" type="button">映画</button>
+<button class="chip" type="button">ぬいぐるみ</button>
+</p>
+</div>
+<p id="status">検索データを読み込み中…</p>
+<div id="results"></div>
+<noscript><p class="no-hit">検索には JavaScript が必要です。お手数ですが、<a href="../manga/">4コマ図書館</a>や<a href="../column/">コラム</a>から探してみてください。</p></noscript>
+</div>
+</section>
+</main>
+
+<footer class="site">
+<div class="wrap">
+<div class="footer-in">
+<span class="footer-brand">ぱぐのしっぽ</span>
+<span>pug-o.jp ― ぱぐおのホームページ</span>
+<span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">不動産三資格 一問一答ドリル</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
+<span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+</div>
+<nav class="foot" aria-label="フッターメニュー">
+<a href="../">トップ</a>
+<a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+<a href="../products/">商品一覧</a>
+<a href="../recommend/">おすすめ</a>
+<a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="../links/">リンク集</a>
+<a href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">ぱぐおのnote</a>
+</nav>
+<p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
+</div>
+</footer>
+<script>
+
+(function () {
+  var input = document.getElementById('q');
+  var btn = document.getElementById('go');
+  var box = document.getElementById('results');
+  var status = document.getElementById('status');
+  var ITEMS = null;
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) { return (s || '').toLowerCase(); }
+  function termsOf(q) {
+    return norm(q).split(/[\s\u3000]+/).filter(function (w) { return w.length > 0; });
+  }
+  function score(item, terms, phrase) {
+    var t = norm(item.t), d = norm(item.d), s = 0, i, w;
+    for (i = 0; i < terms.length; i++) {
+      w = terms[i];
+      if (t.indexOf(w) >= 0) { s += 10; }
+      else if (d.indexOf(w) >= 0) { s += 3; }
+      else { return -1; } // AND検索: どれか1語でも欠けたら除外
+    }
+    if (terms.length > 1 && t.indexOf(phrase) >= 0) { s += 15; }
+    if (terms.length > 0 && t.indexOf(terms[0]) === 0) { s += 2; }
+    return s;
+  }
+  function snippet(item, terms) {
+    var text = item.s || item.d || '';
+    var lower = norm(text), pos = -1, i;
+    for (i = 0; i < terms.length; i++) {
+      var p = lower.indexOf(terms[i]);
+      if (p >= 0 && (pos < 0 || p < pos)) { pos = p; }
+    }
+    var start = pos > 30 ? pos - 30 : 0;
+    var out = (start > 0 ? '…' : '') + text.slice(start, start + 110) + (start + 110 < text.length ? '…' : '');
+    var e = esc(out);
+    // ヒット語を <mark> で強調（エスケープ後の文字列に対して単純置換）
+    var seen = {};
+    for (i = 0; i < terms.length; i++) {
+      var et = esc(terms[i]);
+      if (et && !seen[et]) { seen[et] = 1; e = e.split(et).join('<mark>' + et + '</mark>'); }
+    }
+    return e;
+  }
+  function render(list, terms) {
+    if (!list.length) {
+      box.innerHTML = '<p class="no-hit">見つからなかったし…。言葉を変えるか、短くして試してみてね。</p>';
+      status.textContent = '0件';
+      return;
+    }
+    status.textContent = list.length + '件見つかったよ';
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      h += '<article class="res-card"><p class="res-meta"><span class="res-kind">' + esc(it.k) + '</span></p>'
+        + '<h2><a href="../' + esc(it.u) + '">' + esc(it.t) + '</a></h2>'
+        + '<p>' + snippet(it, terms) + '</p></article>';
+    }
+    box.innerHTML = h;
+  }
+  function run() {
+    var q = input.value.trim();
+    if (!ITEMS) { return; }
+    if (!q) {
+      box.innerHTML = '';
+      status.textContent = 'キーワードを入れると、4コマ・コラム・ページから探すよ。';
+      return;
+    }
+    var terms = termsOf(q);
+    var phrase = norm(q).replace(/[\s\u3000]+/g, ' ');
+    var hits = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var s = score(ITEMS[i], terms, phrase);
+      if (s >= 0) { hits.push({ item: ITEMS[i], s: s, i: i }); }
+    }
+    hits.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+    render(hits.slice(0, 50).map(function (x) { return x.item; }), terms);
+  }
+  fetch('search-index.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      ITEMS = data.items || [];
+      status.textContent = 'キーワードを入れると、4コマ・コラム・ページから探すよ。（全' + ITEMS.length + '件）';
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) { input.value = q; run(); }
+    })
+    .catch(function () {
+      status.textContent = '検索データの読み込みに失敗しました。時間をおいて開き直してみてください。';
+    });
+  btn.addEventListener('click', run);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+  input.addEventListener('input', run);
+  var chips = document.querySelectorAll('.chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function () { input.value = this.textContent; run(); input.focus(); });
+  }
+})();
+
+</script>
+</body>
+</html>

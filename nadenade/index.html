@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="ぱぐおをなでなでするページ。タップするたびにしっぽが揺れて、カウンターが増えるよ。" />
+<meta name="description" content="ぱぐおをなでなでするページ。レベルは100まで。なでた回数でレベルと称号が育って、なでる場所も変わっていくよ。" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="ぱぐのしっぽ" />
 <meta property="og:title" content="ぱぐおをなでなで | ぱぐのしっぽ" />
-<meta property="og:description" content="ぱぐおをなでなでするページ。タップするたびにしっぽが揺れて、カウンターが増えるよ。" />
+<meta property="og:description" content="ぱぐおをなでなでするページ。レベルは100まで。なでた回数でレベルと称号が育って、なでる場所も変わっていくよ。" />
 <meta property="og:url" content="https://pug-o.jp/nadenade/" />
 <meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -41,6 +41,14 @@
 @keyframes sleepy { 0% { transform: rotate(0deg);} 30% { transform: rotate(-4deg) scale(0.98);} 70% { transform: rotate(-4deg) scale(0.98);} 100% { transform: rotate(0deg) scale(1);} }
 .nade-share { display: inline-block; margin-top: 10px; padding: 9px 22px; border: 2px solid #26231f; border-radius: 999px; color: #26231f; font-weight: 700; text-decoration: none; background: #fff;}
 .nade-share:hover { background: #fff3f6;}
+.nade-scene { border-radius: 14px; padding: 12px 14px; margin: 0 auto 16px; max-width: 480px; line-height: 1.7;}
+.nade-scene b { font-size: 1.05rem;}
+.nade-scene p { margin: 2px 0 0; font-size: 0.9rem;}
+.nade-deco { position: absolute; pointer-events: none; z-index: 2; opacity: 0.85;}
+.nade-goto { display: none; border: 2px solid #e8a2b8; background: #fff3f6; border-radius: 14px; padding: 16px; margin: 0 auto 16px; max-width: 480px;}
+.nade-goto.show { display: block; animation: gotopulse 0.5s ease;}
+@keyframes gotopulse { 0% { transform: scale(0.94);} 60% { transform: scale(1.03);} 100% { transform: scale(1);} }
+.nade-goto p { margin: 0 0 10px; font-weight: 700; line-height: 1.8;}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -71,7 +79,6 @@
 </nav>
 </div>
 </header>
-
 <main>
 <div class="page-head">
 <div class="wrap">
@@ -80,41 +87,30 @@
 <p>ぱぐおをタップすると、しっぽが揺れるよ。のんびり顔でも、しっぽは正直だから。回数はこの端末に保存されるよ。</p>
 </div>
 </div>
-
 <section class="block" style="padding-top:28px">
 <div class="wrap">
 <div class="nade-card">
-<p class="nade-count">なでなで <b id="nade-num">0</b> 回</p>
-<p class="nade-level" id="nade-level">Lv.1 なでなで見習い</p>
-<div class="nade-bar"><i id="nade-bar-fill" style="width:0%"></i></div>
-<p class="nade-next" id="nade-next"></p>
-<p class="nade-today" id="nade-today"></p>
-<div class="nade-stage" id="nade-stage">
-<img class="nade-img" id="nade-img" src="../images/paguo-main.png" alt="ぱぐお（タップでなでなで）" width="1025" height="465" />
-</div>
-<p class="nade-msg" id="nade-msg">……べつに、なでられ待ちじゃないし。</p>
-<p><button class="btn" id="nade-btn" type="button">なでなでする</button></p>
-<p class="nade-note">画像をタップしても数えるよ。頭・おなか・しっぽ、なでる場所で反応が変わるよ。</p>
-<p><a class="nade-share" id="nade-share" href="#" target="_blank" rel="noopener">Xで自慢する</a></p>
-<p class="nade-note" style="margin-top:16px">機種変更やブラウザ変更のときは、引き継ぎコードで続きから遊べるよ。</p>
-<p><button class="btn" id="nade-code-show" type="button">引き継ぎコードを出す</button></p>
-<p id="nade-code-out" style="display:none; font-size:1.3rem; font-weight:800; letter-spacing:0.12em; margin:4px 0;"></p>
-<p style="margin-top:10px"><input id="nade-code-in" type="text" placeholder="PG〜のコードを入力" autocomplete="off" style="padding:9px 12px; border:1px solid #d8ccc4; border-radius:10px; font-size:1rem; width:200px; max-width:70%;" /> <button class="btn" id="nade-code-load" type="button">コードで引き継ぐ</button></p>
-<p style="max-width:34em; margin:18px auto 0; line-height:1.9; color:var(--ink); text-align:left">「ぱぐおをなでなで」について：パグのキャラクター「ぱぐお」をタップしてなでる、なでなでカウンターだよ。なでるたびにしっぽが揺れて、ぱぐおのひとことも変わるよ。回数はこの端末に保存されるから、続きから数えられるよ。なでた回数でレベルと称号が育っていくから、少しずつ通ってみてね。素直になれない顔をしていても、しっぽは正直なんだ。</p>
-<p style="max-width:34em; margin:12px auto 0; line-height:1.9; color:var(--ink); text-align:left">遊び方：ボタンか画像をタップするたびに1回カウントされるよ。画像は、なでる場所（頭・おなか・しっぽ）でぱぐおの反応が変わるよ。たまにレアな反応もあるから、探してみてね。10回・50回・100回みたいな節目の回数や、レベルアップのときは特別なひとことが出るよ。「Xで自慢する」ボタンからは、回数と称号をそのまま投稿できるよ。本物のパグをなでるときは、驚かせないようにそっと、体に触れるのがコツだよ（ぱぐおはタップで大丈夫）。</p>
-<button class="nade-reset" id="nade-reset" type="button">カウンターをリセット</button>
+<p class="nade-count">なでなで <b id="top-num">0</b> 回</p>
+<p class="nade-level" id="top-level">Lv.1 なでなで見習い</p>
+<p class="nade-next" id="top-scene"></p>
+<p style="margin:16px 0 4px"><a class="btn" id="top-enter" href="lv1/" style="font-size:1.1rem; padding:12px 30px;">なでなでしに行く</a></p>
+<p class="nade-note" id="top-auto">このまま少し待つと、あなたのレベルの場所へ自動で案内するよ。</p>
+<p class="nade-note" style="margin-top:16px">機種変更やブラウザ変更のときは、引き継ぎコードで続きから遊べるよ。コードを持っている人は、先にここで入れてね。</p>
+<p style="margin-top:10px"><input id="top-code-in" type="text" placeholder="PG〜のコードを入力" autocomplete="off" style="padding:9px 12px; border:1px solid #d8ccc4; border-radius:10px; font-size:1rem; width:200px; max-width:70%;" /> <button class="btn" id="top-code-load" type="button">コードで引き継ぐ</button></p>
+<p class="nade-msg" id="top-msg" style="min-height:0"></p>
+<p style="max-width:34em; margin:18px auto 0; line-height:1.9; color:var(--ink); text-align:left">「ぱぐおをなでなで」について：パグのキャラクター「ぱぐお」をタップしてなでる、なでなでカウンターだよ。なでた回数でレベルと称号が育っていくよ。レベルは100まであって、10レベルごとに、なでる場所が変わっていくよ。いつもの部屋から始まって、こたつ、窓辺、お庭、海辺、温泉、お祭り広場、山の上、雲の上、そして星空まで。レベルアップしたら、次の場所へ引っ越して続きをなでられるよ。</p>
+<p style="max-width:34em; margin:12px auto 0; line-height:1.9; color:var(--ink); text-align:left">遊び方：あなたのレベルの場所で、ボタンか画像をタップするたびに1回カウントされるよ。なでる場所（頭・おなか・しっぽ）でぱぐおの反応が変わるよ。たまにレアな反応もあるから、探してみてね。回数はこの端末に保存されるから、続きから数えられるよ。</p>
 </div>
 </div>
 </section>
 </main>
-
 <footer class="site">
 <div class="wrap">
 <div class="footer-in">
 <span class="footer-brand">ぱぐのしっぽ</span>
 <span>pug-o.jp ― ぱぐおのホームページ</span>
 <span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">不動産三資格 一問一答ドリル</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
-          <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+<span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
 </div>
 <nav class="foot" aria-label="フッターメニュー">
 <a href="../">トップ</a>
@@ -130,147 +126,38 @@
 <p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
 </div>
 </footer>
-
 <script>
 (function () {
+  var NADE_LEVELS = [{"at": 0, "name": "なでなで見習い"}, {"at": 10, "name": "なでなで係"}, {"at": 30, "name": "なでなで上手"}, {"at": 60, "name": "なでなで職人"}, {"at": 100, "name": "なでなで師範"}, {"at": 200, "name": "なでなで仙人"}, {"at": 500, "name": "しっぽの理解者"}, {"at": 1000, "name": "なでなでレジェンド"}, {"at": 1500, "name": "部屋の相棒"}, {"at": 2010, "name": "いつもの部屋の主"}, {"at": 2530, "name": "こたつのかけだし"}, {"at": 3060, "name": "こたつの常連"}, {"at": 3600, "name": "こたつの通"}, {"at": 4150, "name": "こたつのなかよし"}, {"at": 4710, "name": "こたつの達人"}, {"at": 5280, "name": "こたつの名人"}, {"at": 5860, "name": "こたつの匠"}, {"at": 6460, "name": "こたつの守り人"}, {"at": 7070, "name": "こたつの相棒"}, {"at": 7690, "name": "こたつの主"}, {"at": 8330, "name": "窓辺のかけだし"}, {"at": 8980, "name": "窓辺の常連"}, {"at": 9650, "name": "窓辺の通"}, {"at": 10340, "name": "窓辺のなかよし"}, {"at": 11040, "name": "窓辺の達人"}, {"at": 11760, "name": "窓辺の名人"}, {"at": 12500, "name": "窓辺の匠"}, {"at": 13260, "name": "窓辺の守り人"}, {"at": 14040, "name": "窓辺の相棒"}, {"at": 14840, "name": "窓辺の詩人"}, {"at": 15660, "name": "お庭のかけだし"}, {"at": 16500, "name": "お庭の常連"}, {"at": 17360, "name": "お庭の通"}, {"at": 18250, "name": "お庭のなかよし"}, {"at": 19160, "name": "お庭の達人"}, {"at": 20090, "name": "お庭の名人"}, {"at": 21050, "name": "お庭の匠"}, {"at": 22030, "name": "お庭の守り人"}, {"at": 23040, "name": "お庭の相棒"}, {"at": 24080, "name": "お庭の番人"}, {"at": 25140, "name": "海辺のかけだし"}, {"at": 26230, "name": "海辺の常連"}, {"at": 27350, "name": "海辺の通"}, {"at": 28500, "name": "海辺のなかよし"}, {"at": 29680, "name": "海辺の達人"}, {"at": 30890, "name": "海辺の名人"}, {"at": 32130, "name": "海辺の匠"}, {"at": 33400, "name": "海辺の守り人"}, {"at": 34700, "name": "海辺の相棒"}, {"at": 36030, "name": "海辺の主"}, {"at": 37400, "name": "温泉のかけだし"}, {"at": 38800, "name": "温泉の常連"}, {"at": 40230, "name": "温泉の通"}, {"at": 41700, "name": "温泉のなかよし"}, {"at": 43200, "name": "温泉の達人"}, {"at": 44740, "name": "温泉の名人"}, {"at": 46320, "name": "温泉の匠"}, {"at": 47930, "name": "温泉の守り人"}, {"at": 49580, "name": "温泉の相棒"}, {"at": 51270, "name": "温泉の主"}, {"at": 53000, "name": "お祭りのかけだし"}, {"at": 54770, "name": "お祭りの常連"}, {"at": 56580, "name": "お祭りの通"}, {"at": 58430, "name": "お祭りのなかよし"}, {"at": 60320, "name": "お祭りの達人"}, {"at": 62250, "name": "お祭りの名人"}, {"at": 64220, "name": "お祭りの匠"}, {"at": 66240, "name": "お祭りの守り人"}, {"at": 68300, "name": "お祭りの相棒"}, {"at": 70400, "name": "お祭りの主役"}, {"at": 72550, "name": "山のかけだし"}, {"at": 74740, "name": "山の常連"}, {"at": 76980, "name": "山の通"}, {"at": 79270, "name": "山のなかよし"}, {"at": 81600, "name": "山の達人"}, {"at": 83980, "name": "山の名人"}, {"at": 86410, "name": "山の匠"}, {"at": 88890, "name": "山の守り人"}, {"at": 91420, "name": "山の相棒"}, {"at": 94000, "name": "山の主"}, {"at": 96630, "name": "雲の上のかけだし"}, {"at": 99310, "name": "雲の上の常連"}, {"at": 102040, "name": "雲の上の通"}, {"at": 104830, "name": "雲の上のなかよし"}, {"at": 107670, "name": "雲の上の達人"}, {"at": 110560, "name": "雲の上の名人"}, {"at": 113510, "name": "雲の上の匠"}, {"at": 116510, "name": "雲の上の守り人"}, {"at": 119570, "name": "雲の上の相棒"}, {"at": 122690, "name": "雲の上の住人"}, {"at": 125860, "name": "星空のかけだし"}, {"at": 129090, "name": "星空の常連"}, {"at": 132380, "name": "星空の通"}, {"at": 135730, "name": "星空のなかよし"}, {"at": 139140, "name": "星空の達人"}, {"at": 142610, "name": "星空の名人"}, {"at": 146140, "name": "星空の匠"}, {"at": 149730, "name": "星空の守り人"}, {"at": 153380, "name": "星空の相棒"}, {"at": 157090, "name": "なでなで神"}];
+  var NADE_SCENES = ["いつもの部屋", "こたつの部屋", "窓辺", "お庭", "海辺", "温泉", "お祭り広場", "山の上", "雲の上", "星空"];
+
   var KEY = "paguo-nadenade-count";
-  var TKEY = "paguo-nadenade-today";
   var count = 0;
   try { count = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) { count = 0; }
-  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-  var today = 0;
-  try {
-    var t = JSON.parse(localStorage.getItem(TKEY) || "null");
-    if (t && t.date === todayStr()) { today = t.n || 0; }
-  } catch (e) { today = 0; }
-  var numEl = document.getElementById("nade-num");
-  var msgEl = document.getElementById("nade-msg");
-  var imgEl = document.getElementById("nade-img");
-  var stageEl = document.getElementById("nade-stage");
-  var levelEl = document.getElementById("nade-level");
-  var barEl = document.getElementById("nade-bar-fill");
-  var nextEl = document.getElementById("nade-next");
-  var todayEl = document.getElementById("nade-today");
-  var shareEl = document.getElementById("nade-share");
-  var LEVELS = [
-    { at: 0, name: "なでなで見習い" },
-    { at: 10, name: "なでなで係" },
-    { at: 30, name: "なでなで上手" },
-    { at: 60, name: "なでなで職人" },
-    { at: 100, name: "なでなで師範" },
-    { at: 200, name: "なでなで仙人" },
-    { at: 500, name: "しっぽの理解者" },
-    { at: 1000, name: "なでなでレジェンド" }
-  ];
   function levelOf(c) {
-    var lv = 0;
-    for (var i = 0; i < LEVELS.length; i++) { if (c >= LEVELS[i].at) { lv = i; } }
+    var lv = 1;
+    for (var i = 0; i < NADE_LEVELS.length; i++) { if (c >= NADE_LEVELS[i].at) { lv = i + 1; } }
     return lv;
   }
-  var linesBody = [
-    "……べつに、うれしくないし。",
-    "しっぽは正直だけど、顔は平気だし。",
-    "もう1回だけなら、許す。",
-    "……やめなくていいよ。",
-    "そこ、弱いんだって。",
-    "ねむくなってきた……。",
-    "べつに、待ってたわけじゃないし。",
-    "しっぽ、止まらないんだけど。",
-    "……もっとでも、いいよ。",
-    "今日は特別だよ。たぶん。"
-  ];
-  var linesHead = [
-    "頭は、まあ、許すし。",
-    "……耳のうしろ、わかってるね。",
-    "べつに、頭なでられ待ちじゃないし。",
-    "そこ、いいとこだし。",
-    "……ふふん、悪くないし。",
-    "頭なでると、しっぽまで届くんだって。"
-  ];
-  var linesTail = [
-    "しっぽは触らなくても揺れるし。",
-    "……しっぽばっかり見てるし。",
-    "正直者で、困るし。",
-    "しっぽは嘘つけないんだって。",
-    "……揺れてるのは、気のせいだし。",
-    "しっぽばっかり、ずるいし。"
-  ];
-  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function spawnFloaty(text, xRatio, cls) {
-    var s = document.createElement("span");
-    s.className = "floaty" + (cls ? " " + cls : "");
-    s.textContent = text;
-    s.style.left = (xRatio * 100) + "%";
-    s.style.bottom = "18%";
-    s.style.fontSize = (0.9 + Math.random() * 0.5) + "rem";
-    stageEl.appendChild(s);
-    setTimeout(function () { s.remove(); }, 1700);
-  }
-  function render() {
-    numEl.textContent = count;
+  var timer = null;
+  function show() {
     var lv = levelOf(count);
-    levelEl.textContent = "Lv." + (lv + 1) + " " + LEVELS[lv].name;
-    if (lv < LEVELS.length - 1) {
-      var cur = LEVELS[lv].at, nxt = LEVELS[lv + 1].at;
-      barEl.style.width = Math.round((count - cur) / (nxt - cur) * 100) + "%";
-      nextEl.textContent = "次のレベルまで あと " + (nxt - count) + " 回";
-    } else {
-      barEl.style.width = "100%";
-      nextEl.textContent = "最高レベル到達。しっぽが認めた証拠だし。";
-    }
-    todayEl.textContent = "今日のなでなで " + today + " 回";
-    var text = "ぱぐおを " + count + " 回なでたし。Lv." + (lv + 1) + "「" + LEVELS[lv].name + "」 #ぱぐお #なでなで";
-    shareEl.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent("https://pug-o.jp/nadenade/");
+    document.getElementById("top-num").textContent = count;
+    document.getElementById("top-level").textContent = "Lv." + lv + " " + NADE_LEVELS[lv - 1].name;
+    document.getElementById("top-scene").textContent = "いまの場所：" + NADE_SCENES[Math.floor((lv - 1) / 10)];
+    var btn = document.getElementById("top-enter");
+    btn.href = "lv" + lv + "/";
+    btn.textContent = "Lv." + lv + " の場所へ行く";
+    if (timer) { clearTimeout(timer); }
+    timer = setTimeout(function () { location.href = "lv" + lv + "/"; }, 2600);
   }
-  function pet(zone, xRatio) {
-    var prevLv = levelOf(count);
-    count++;
-    today++;
-    try {
-      localStorage.setItem(KEY, String(count));
-      localStorage.setItem(TKEY, JSON.stringify({ date: todayStr(), n: today }));
-    } catch (e) {}
-    render();
-    var lv = levelOf(count);
-    if (lv > prevLv) {
-      msgEl.textContent = "レベルアップ！ Lv." + (lv + 1) + "「" + LEVELS[lv].name + "」だし。……べつに、通ってくれてうれしい、とかじゃないし。";
-      spawnFloaty("LEVEL UP", 0.42, "");
-    } else if (count === 50) { msgEl.textContent = "50回。もう認める、うれしい。"; }
-    else if (count > 100 && count % 100 === 0) { msgEl.textContent = count + "回！ きみ、なでなでの才能あるね。"; }
-    else if (Math.random() < 0.05) {
-      msgEl.textContent = "……すやぁ。ねちゃったし。";
-      imgEl.classList.remove("sleep");
-      void imgEl.offsetWidth;
-      imgEl.classList.add("sleep");
-      spawnFloaty("Zzz", 0.25, "zzz");
-      return;
-    }
-    else if (zone === "head") { msgEl.textContent = pick(linesHead); }
-    else if (zone === "tail") { msgEl.textContent = pick(linesTail); }
-    else {
-      var pool = linesBody.slice();
-      var h = new Date().getHours();
-      if (h >= 22 || h < 5) { pool.push("夜更かし、だし。……付き合うけど。"); }
-      if (h >= 5 && h < 10) { pool.push("……おはよう、だし。早いね。"); }
-      msgEl.textContent = pick(pool);
-    }
-    spawnFloaty("♡", (xRatio == null ? 0.3 + Math.random() * 0.4 : xRatio), "");
-    imgEl.classList.remove("wag");
-    void imgEl.offsetWidth;
-    imgEl.classList.add("wag");
+  function cancelAuto() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    var n = document.getElementById("top-auto");
+    if (n) { n.textContent = "自動の案内は止めたよ。ボタンから進んでね。"; }
   }
-  document.getElementById("nade-btn").addEventListener("click", function () { pet("body", null); });
-  imgEl.addEventListener("click", function (ev) {
-    var r = imgEl.getBoundingClientRect();
-    var xr = (ev.clientX - r.left) / r.width;
-    var zone = xr < 0.38 ? "head" : (xr > 0.75 ? "tail" : "body");
-    pet(zone, xr);
-  });
-  function encodeCode(c) {
-    var body = c.toString(36).toUpperCase();
-    var chk = ((c * 7 + 13) % 36).toString(36).toUpperCase();
-    return "PG" + body + chk;
-  }
+  document.addEventListener("pointerdown", cancelAuto, { once: true });
+  document.addEventListener("keydown", cancelAuto, { once: true });
   function decodeCode(raw) {
     if (!raw) { return null; }
     var s = String(raw).replace(/[\s\-]/g, "").toUpperCase();
@@ -283,33 +170,20 @@
     if (((c * 7 + 13) % 36).toString(36).toUpperCase() !== chk) { return null; }
     return c;
   }
-  document.getElementById("nade-code-show").addEventListener("click", function () {
-    var out = document.getElementById("nade-code-out");
-    out.textContent = encodeCode(count);
-    out.style.display = "block";
-    msgEl.textContent = "そのコード、メモしておいてね。新しい端末で入れれば続きからだし。";
-  });
-  document.getElementById("nade-code-load").addEventListener("click", function () {
-    var v = decodeCode(document.getElementById("nade-code-in").value);
-    if (v === null) { msgEl.textContent = "そのコード、違うみたいだし。"; return; }
-    if (v <= count) { msgEl.textContent = "今の記録の方が進んでるし。そのまま使う。"; return; }
+  document.getElementById("top-code-load").addEventListener("click", function () {
+    cancelAuto();
+    var msg = document.getElementById("top-msg");
+    var v = decodeCode(document.getElementById("top-code-in").value);
+    if (v === null) { msg.textContent = "そのコード、違うみたいだし。"; return; }
+    if (v <= count) { msg.textContent = "今の記録の方が進んでるし。そのまま使う。"; return; }
     count = v;
     try { localStorage.setItem(KEY, String(count)); } catch (e) {}
-    render();
-    msgEl.textContent = "おかえり。続きからだし。";
+    msg.textContent = "おかえり。続きからだし。";
+    show();
   });
-  document.getElementById("nade-reset").addEventListener("click", function () {
-    count = 0;
-    today = 0;
-    try {
-      localStorage.setItem(KEY, "0");
-      localStorage.setItem(TKEY, JSON.stringify({ date: todayStr(), n: 0 }));
-    } catch (e) {}
-    render();
-    msgEl.textContent = "……べつに、さみしくないし。";
-  });
-  render();
+  show();
 })();
 </script>
+<noscript><p style="text-align:center"><a href="lv1/">Lv.1 の場所へ（JavaScriptが切れている人用）</a></p></noscript>
 </body>
 </html>

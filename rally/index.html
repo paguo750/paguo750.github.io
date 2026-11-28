@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="ぱぐおの4コマのスタンプラリー。話を読むたびにスタンプを押して、スタンプ帳をうめよう。" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="ぱぐのしっぽ" />
+<meta property="og:title" content="スタンプラリー | ぱぐのしっぽ" />
+<meta property="og:description" content="ぱぐおの4コマのスタンプラリー。話を読むたびにスタンプを押して、スタンプ帳をうめよう。" />
+<meta property="og:url" content="https://pug-o.jp/rally/" />
+<meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../images/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
+<meta name="theme-color" content="#fff8cd" />
+<link rel="stylesheet" href="../style.css" />
+<title>スタンプラリー | ぱぐのしっぽ</title>
+<style>
+.rally-progress { text-align: center; margin: 4px 0 8px; }
+.rally-progress .rp-num { font-size: 2rem; font-weight: 700; color: var(--pink-deep); }
+.rally-progress .rp-label { color: var(--ink-soft); font-size: 0.95rem; }
+.rally-bar { max-width: 520px; height: 14px; margin: 10px auto 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.rally-bar > div { height: 100%; width: 0; background: var(--pink-deep); border-radius: 999px; transition: width 0.4s ease; }
+.stamp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.stamp-cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; text-align: center; position: relative; }
+.stamp-cell img { width: 100%; height: auto; border-radius: 10px; }
+.stamp-cell.yet img { filter: grayscale(1); opacity: 0.4; }
+.stamp-cell h3 { margin: 8px 0 0; font-size: 0.95rem; line-height: 1.5; font-weight: 700; }
+.stamp-cell h3 a { text-decoration: none; }
+.stamp-cell h3 a:hover { text-decoration: underline; }
+.stamp-cell .stamp-state { margin: 4px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.stamp-cell.got { border-color: var(--pink); }
+.stamp-cell.got .stamp-state { color: var(--pink-deep); font-weight: 700; }
+.stamp-cell .stamp-mark { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--pink-deep); color: #fff; font-weight: 700; line-height: 34px; font-size: 1rem; transform: rotate(-12deg); box-shadow: var(--shadow); }
+.theme-list { max-width: 640px; margin: 0 auto; }
+.theme-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 10px; }
+.theme-row .th-name { font-weight: 700; }
+.theme-row .th-count { color: var(--ink-soft); font-size: 0.92rem; }
+.theme-row .th-done { color: var(--pink-deep); font-weight: 700; font-size: 0.92rem; }
+.reward-box { max-width: 640px; margin: 0 auto; border: 2px dashed var(--pink); border-radius: var(--radius); padding: 20px 18px; text-align: center; line-height: 1.9; }
+.rally-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 22px; line-height: 1.9; }
+@media (max-width: 820px) { .stamp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .stamp-grid { grid-template-columns: 1fr; } }
+</style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body>
+<header class="site">
+<div class="wrap header-in">
+<a class="brand" href="../"><span class="curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a>
+<nav class="main" aria-label="サイト内メニュー">
+<a href="../">トップ</a>
+<a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+<a href="../products/">商品一覧</a>
+<a href="../recommend/">おすすめ</a>
+<a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="./" aria-current="page">スタンプ帳</a>
+<a href="../links/">リンク集</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../copyright/">著作権・二次創作について</a>
+<a href="../contact/">お問い合わせ</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="domain">STAMP RALLY</p>
+    <h1>ぱぐおのスタンプラリー</h1>
+    <p>4コマ図書館の話を読むたびに、各話のページでスタンプを押せるよ。集めたスタンプは、このスタンプ帳にたまっていくよ。テーマごとのコンプリートも目指してみてね。</p>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="rally-progress" aria-live="polite">
+      <span class="rp-num" id="rally-count">0</span>
+      <span class="rp-label"> / <span id="rally-total">0</span> 個 集まったよ</span>
+    </div>
+    <div class="rally-bar" aria-hidden="true"><div id="rally-bar-fill"></div></div>
+
+    <div class="stamp-grid" id="stamp-grid"></div>
+    <p class="rally-note" id="rally-empty" hidden>まだスタンプがないよ。まずは<a href="../manga/">4コマ図書館</a>で話を読んで、各話のページの下のほうにある「この話のスタンプを押す」ボタンを押してみてね。</p>
+
+    <h2 style="text-align:center; font-size:1.15rem; margin:38px 0 14px;">テーマ別コンプリート</h2>
+    <div class="theme-list" id="theme-list"></div>
+
+    <h2 style="text-align:center; font-size:1.15rem; margin:38px 0 14px;">ごほうび</h2>
+    <div class="reward-box">
+      <p style="margin:0;" id="reward-text">コンプリートのごほうびは準備中。お楽しみに。</p>
+    </div>
+
+    <p class="rally-note">スタンプは、このブラウザの中に保存されるよ。別の端末やブラウザでは引き継げないので、気をつけてね。新しい話が公開されると、スタンプ帳にも自動で増えるよ。</p>
+  </section>
+</main>
+
+<footer class="site">
+<div class="wrap">
+<div class="footer-in">
+<span class="footer-brand">ぱぐのしっぽ</span>
+<span>pug-o.jp ― ぱぐおのホームページ</span>
+<span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">不動産三資格 一問一答ドリル</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
+          <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+</div>
+<nav class="foot" aria-label="フッターメニュー">
+<a href="../">トップ</a>
+<a href="../paguo/">ぱぐおについて</a>
+<a href="../manga/">4コマ</a>
+<a href="../products/">商品一覧</a>
+<a href="../recommend/">おすすめ</a>
+<a href="../uranai/">占い</a>
+<a href="../nadenade/">なでなで</a>
+<a href="./">スタンプ帳</a>
+<a href="../links/">リンク集</a>
+<a href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">ぱぐおのnote</a>
+</nav>
+<p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
+</div>
+</footer>
+
+<script src="../manga/today-data.js"></script>
+<script src="../rally.js"></script>
+<script>
+(function () {
+  var data = window.PAGUO_TODAY_DATA || { episodes: [], themeNames: {} };
+  var eps = data.episodes || [];
+  var stamps = (window.PaguoRally ? PaguoRally.load() : []);
+  var got = {};
+  stamps.forEach(function (s) { got[s] = true; });
+
+  document.getElementById('rally-count').textContent = String(stamps.length);
+  document.getElementById('rally-total').textContent = String(eps.length);
+  var pct = eps.length ? Math.round(stamps.length / eps.length * 100) : 0;
+  document.getElementById('rally-bar-fill').style.width = pct + '%';
+  if (!stamps.length) document.getElementById('rally-empty').hidden = false;
+
+  var grid = document.getElementById('stamp-grid');
+  eps.forEach(function (ep) {
+    var cell = document.createElement('div');
+    cell.className = 'stamp-cell ' + (got[ep.slug] ? 'got' : 'yet');
+    var a = document.createElement('a');
+    a.href = '../manga/' + ep.slug + '.html';
+    var img = document.createElement('img');
+    img.src = '../manga/images/' + ep.slug + '-cover.webp';
+    img.alt = 'ぱぐおの4コマ「' + ep.title + '」のカバー';
+    img.loading = 'lazy';
+    a.appendChild(img);
+    var h = document.createElement('h3');
+    var ha = document.createElement('a');
+    ha.href = '../manga/' + ep.slug + '.html';
+    ha.textContent = '「' + ep.title + '」';
+    h.appendChild(ha);
+    var st = document.createElement('p');
+    st.className = 'stamp-state';
+    st.textContent = got[ep.slug] ? 'スタンプ済み' : 'まだだよ';
+    cell.appendChild(a);
+    cell.appendChild(h);
+    cell.appendChild(st);
+    if (got[ep.slug]) {
+      var mark = document.createElement('span');
+      mark.className = 'stamp-mark';
+      mark.textContent = '✓';
+      mark.setAttribute('aria-hidden', 'true');
+      cell.appendChild(mark);
+    }
+    grid.appendChild(cell);
+  });
+
+  var themeList = document.getElementById('theme-list');
+  var names = data.themeNames || {};
+  Object.keys(names).forEach(function (key) {
+    var members = eps.filter(function (e) { return (e.themes || []).indexOf(key) >= 0; });
+    if (members.length < 3) return;
+    var n = members.filter(function (e) { return got[e.slug]; }).length;
+    var row = document.createElement('div');
+    row.className = 'theme-row';
+    var nm = document.createElement('span');
+    nm.className = 'th-name';
+    nm.textContent = names[key];
+    var cnt = document.createElement('span');
+    cnt.className = 'th-count';
+    cnt.textContent = n + ' / ' + members.length + ' 話';
+    row.appendChild(nm);
+    row.appendChild(cnt);
+    if (n === members.length) {
+      var done = document.createElement('span');
+      done.className = 'th-done';
+      done.textContent = 'コンプリート！';
+      row.appendChild(done);
+    }
+    themeList.appendChild(row);
+  });
+
+  if (eps.length && stamps.length >= eps.length) {
+    document.getElementById('reward-text').textContent =
+      '全部のスタンプが集まったね。コンプリート、おめでとう！ごほうびは準備中。お楽しみに。';
+  }
+})();
+</script>
+</body>
+</html>

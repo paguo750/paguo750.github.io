@@ -57,6 +57,8 @@
 .ep-card img { width:100%; height:auto; border-radius:10px; }
 .ep-card h3 { margin:10px 0 6px; font-size:1.02rem; line-height:1.5; }
 .ep-card p { margin:0 0 10px; font-size:0.9rem; line-height:1.7; color:#45403a; }
+.rally-box { max-width:640px; margin:26px auto 0; background:#fffaf3; border:1px dashed #c9a227; border-radius:16px; padding:18px; text-align:center; color:#26231f; }
+.rally-box .rally-btn.is-stamped { background:#2e4a3a; color:#f5eeda; }
 </style>
 </head>
 <body>
@@ -107,6 +109,12 @@
 <div style="max-width:640px; margin:18px auto 0; background:#fdf6e3; border:1px solid #e8ddd8; border-radius:14px; padding:14px 16px; line-height:1.9; color:#26231f;">
 <p style="margin:0"><strong>飼い主のひとこと</strong>（図書館だけの裏話）<br />遊んでいたと思ったら、そのまま寝ている。あの寝落ちの速さは特技だと思います。「まだ寝てないし」の意地が、3秒で崩れるところが見どころです。</p>
 </div>
+<div class="rally-box">
+<p style="margin:0 0 10px; line-height:1.9;">読み終わったら、記念にスタンプを押していってね。集めたスタンプはスタンプ帳で見られるよ。</p>
+<button type="button" class="btn rally-btn" data-rally-slug="neochi-sanbyo-mae">この話のスタンプを押す</button>
+<p style="margin:10px 0 0; font-size:0.9rem;"><a href="../rally/">スタンプ帳を見る</a>（いま <span data-rally-count>0</span> 個）</p>
+</div>
+<script src="../rally.js" defer></script>
 <div class="ad-slot" style="display:none" aria-hidden="true"><!-- AdSense slot (enabled after approval) --></div>
 <nav class="ep-nav" aria-label="話の移動">
 <a href="orusuban-no-pro.html">← 前の話<br />「お留守番のプロ」</a>

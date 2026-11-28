@@ -127,6 +127,22 @@
         </div>
       </section>
 
+      <!-- TODAY:START -->
+      <!-- ===== 今日の1話（枠は自動生成・選択はブラウザ側JS） ===== -->
+      <section class="block" aria-labelledby="today-h" style="padding-top:36px">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="today-h">☀️ 今日の1話</h2>
+            <p>今日という日にぴったりの4コマを、1話だけ選んだよ。日付が変わると切り替わるよ。</p>
+          </div>
+          <div id="paguo-today-top"></div>
+        </div>
+      </section>
+      <script src="manga/today-data.js"></script>
+      <script src="manga/today-pick.js"></script>
+      <script>if (window.PaguoToday) { PaguoToday.render(document.getElementById('paguo-today-top'), 'manga/'); }</script>
+      <!-- TODAY:END -->
+
       <!-- TOP-NEWS:START -->
       <!-- ===== 新着情報（自動生成） ===== -->
       <section class="block" aria-labelledby="top-news-h" style="padding-top:36px">
@@ -151,15 +167,16 @@
             <div class="entrance">
               <span class="e-icon" aria-hidden="true">⚾</span>
               <h3>野球ニュース</h3>
-              <p><a href="https://baseball.pug-o.jp/news/2026-11-28-mets-hernandez-three-year-deal.html">メッツが元ソフトバンク左腕ヘルナンデスと3年契約　千賀滉大と共闘、5年ぶりのメジャー復帰</a><br />
-<a href="https://baseball.pug-o.jp/news/2026-11-28-ishikawa-alma-mater-special-class.html">ヤクルト・石川雅規、閉校する母校で特別授業　後輩へ「感謝の言葉を忘れないで」</a><br />
-<a href="https://baseball.pug-o.jp/news/2026-11-28-lotte-yonezawa-provisional-contract.html">ロッテ1位・米沢友翔が仮契約　契約金1億円、目標は「新人王と10勝」</a></p>
+              <p><a href="https://baseball.pug-o.jp/news/2026-11-29-sato-cubs-2am-announcement-frenzy.html">深夜2時半の公式発表にファン大騒ぎ　「寝ようと思ってたら公式きた」佐藤輝明の191億円契約</a><br />
+<a href="https://baseball.pug-o.jp/news/2026-11-29-nishiguchi-takahashi-dbacks-reaction.html">「まずはおめでとう、でもそりゃ痛い」西口監督が語る西武の主戦2人流出　284回分の穴をどう埋める</a><br />
+<a href="https://baseball.pug-o.jp/news/2026-11-28-mets-hernandez-three-year-deal.html">メッツが元ソフトバンク左腕ヘルナンデスと3年契約　千賀滉大と共闘、5年ぶりのメジャー復帰</a></p>
               <span class="e-go"><a href="https://baseball.pug-o.jp/">野球サイトで読む →</a></span>
             </div>
           </div>
         </div>
       </section>
       <!-- TOP-NEWS:END -->
+      <p style="text-align:center;margin:20px 0 0">🔍 <a href="search/">サイト内検索で、4コマやコラムを探す →</a></p>
 
       <!-- ===== 季節のおすすめ（クリスマス） ===== -->
       <section class="block" aria-labelledby="season-h" style="padding-top:36px">
@@ -216,7 +233,7 @@
             </li>
             <li>
               <time datetime="2026-11-19">2026年11月19日</time>
-              <span>4コマ漫画の連載が始まりました。「ぱぐおの4コマ」のページで第1話が読めるよ。</span>
+              <span>4コマ漫画の連載が始まりました。「ぱぐおの4コマ」のページで最初の話が読めるよ。</span>
             </li>
             <li>
               <time datetime="2026-11-19">2026年11月19日</time>
