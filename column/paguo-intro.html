@@ -22,6 +22,18 @@
 .col-body h2 { font-size: 1.18rem; margin: 30px 0 10px; line-height: 1.6; }
 .col-body p { margin: 0 0 14px; }
 .col-nav { max-width: 36em; margin: 30px auto 0; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* recirc: column recirculation */
+.col-recirc { max-width: 36em; margin: 36px auto 0; }
+.col-recirc h2 { font-size: 1.15rem; margin: 0 0 12px; line-height: 1.6; }
+.col-recirc-list { display: grid; gap: 10px; }
+.col-recirc-card { display: block; padding: 14px 16px; border: 1px solid var(--line, #e5d9a8); border-radius: 12px; background: var(--card, #fffdf4); text-decoration: none; color: var(--ink); }
+.col-recirc-card:hover { filter: brightness(0.98); }
+.col-recirc-title { display: block; font-weight: 700; line-height: 1.5; }
+.col-recirc-desc { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.7; opacity: 0.85; }
+.col-recirc-lib { display: block; margin-top: 14px; padding: 16px; border-radius: 12px; background: #fff3b8; border: 1px solid #e5d9a8; text-decoration: none; color: var(--ink); text-align: center; }
+.col-recirc-lib-title { display: block; font-weight: 700; font-size: 1.05rem; }
+.col-recirc-lib-desc { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.7; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
@@ -88,6 +100,17 @@
 <h2>どこで会える？</h2>
 <p>ぱぐおの毎日は、4コマ漫画で連載中です。このサイトの「ぱぐおの4コマ図書館」では、公開済みの話を全部まとめ読みできます。LINEスタンプやグッズも出ていて、商品一覧のページにまとめています。まずは図書館で、ぱぐおの日常をのぞいてみてください。</p>
 </div>
+<!-- recirc:related-columns:start -->
+<section class="col-recirc" aria-label="関連コラム">
+<h2>あわせて読みたいコラム</h2>
+<div class="col-recirc-list">
+<a class="col-recirc-card" href="./shippo.html"><span class="col-recirc-title">しっぽは正直、の話</span><span class="col-recirc-desc">素直になれないぱぐおと、正直な しっぽ。「ぱぐのしっぽ」という名前の由来の話です。</span></a>
+<a class="col-recirc-card" href="./pug-trivia.html"><span class="col-recirc-title">パグの豆知識</span><span class="col-recirc-desc">古代中国から続く歴史、くるんと巻いたしっぽの意味、換毛期の抜け毛、いびきと鼻息まで。</span></a>
+<a class="col-recirc-card" href="./pug-seikaku.html"><span class="col-recirc-title">パグの性格と飼いやすさ</span><span class="col-recirc-desc">人が大好きで甘えん坊、頑固でマイペース。パグの性格と、室内で飼いやすいと言われる理由。</span></a>
+</div>
+<a class="col-recirc-lib" href="../manga/"><span class="col-recirc-lib-title">ぱぐおの4コマ図書館へ</span><span class="col-recirc-lib-desc">コラムに登場するぱぐおの日常は、4コマ漫画でも読めます。新作は図書館で先行公開中です。</span></a>
+</section>
+<!-- recirc:related-columns:end -->
 <nav class="col-nav">
 <a class="btn" href="../manga/">ぱぐおの4コマ図書館へ</a>
 <a class="btn btn-ghost" href="./">コラム一覧へ戻る</a>

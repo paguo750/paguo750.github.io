@@ -23,6 +23,18 @@
 .col-body p { margin: 0 0 14px; }
 .col-body ul { margin: 6px 0 14px 1.2em; padding: 0; }
 .col-nav { max-width: 36em; margin: 30px auto 0; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* recirc: column recirculation */
+.col-recirc { max-width: 36em; margin: 36px auto 0; }
+.col-recirc h2 { font-size: 1.15rem; margin: 0 0 12px; line-height: 1.6; }
+.col-recirc-list { display: grid; gap: 10px; }
+.col-recirc-card { display: block; padding: 14px 16px; border: 1px solid var(--line, #e5d9a8); border-radius: 12px; background: var(--card, #fffdf4); text-decoration: none; color: var(--ink); }
+.col-recirc-card:hover { filter: brightness(0.98); }
+.col-recirc-title { display: block; font-weight: 700; line-height: 1.5; }
+.col-recirc-desc { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.7; opacity: 0.85; }
+.col-recirc-lib { display: block; margin-top: 14px; padding: 16px; border-radius: 12px; background: #fff3b8; border: 1px solid #e5d9a8; text-decoration: none; color: var(--ink); text-align: center; }
+.col-recirc-lib-title { display: block; font-weight: 700; font-size: 1.05rem; }
+.col-recirc-lib-desc { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.7; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
@@ -102,6 +114,17 @@
 <p>ぱぐおの丸さは、キャラクターとしての可愛さ。でも実物のパグの健康は、飼い主の管理で守るものです。「可愛いからつい、あげちゃう」の気持ちと上手に付き合いながら、長く元気に一緒にいるための話でした。</p>
 <p style="font-size:0.9rem">※この記事は一般的な情報です。個別の体重管理や食事療法は、かかりつけの獣医師に相談してください。</p>
 </div>
+<!-- recirc:related-columns:start -->
+<section class="col-recirc" aria-label="関連コラム">
+<h2>あわせて読みたいコラム</h2>
+<div class="col-recirc-list">
+<a class="col-recirc-card" href="./pug-gohan.html"><span class="col-recirc-title">パグのごはんの量はどれくらい？</span><span class="col-recirc-desc">体重と年齢から考えるカロリーの目安、1日の回数、おやつの分量、量を調整するサイン。</span></a>
+<a class="col-recirc-card" href="./pug-sanpo.html"><span class="col-recirc-title">パグの散歩は、時間と距離どれくらい？</span><span class="col-recirc-desc">年齢別の散歩の目安、短頭種ならではの注意点、季節ごとの調整、無理をさせない見極め方。</span></a>
+<a class="col-recirc-card" href="./pug-jumyo.html"><span class="col-recirc-title">パグの寿命と健康管理</span><span class="col-recirc-desc">パグの平均寿命と、呼吸・目・皮膚・関節の注意点。長く一緒にいるための毎日のケア。</span></a>
+</div>
+<a class="col-recirc-lib" href="../manga/"><span class="col-recirc-lib-title">ぱぐおの4コマ図書館へ</span><span class="col-recirc-lib-desc">コラムに登場するぱぐおの日常は、4コマ漫画でも読めます。新作は図書館で先行公開中です。</span></a>
+</section>
+<!-- recirc:related-columns:end -->
 <nav class="col-nav">
 <a class="btn" href="pug-atsusa.html">パグと暑さ対策も読む</a>
 <a class="btn btn-ghost" href="./">コラム一覧へ戻る</a>
