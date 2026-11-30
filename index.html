@@ -143,40 +143,59 @@
       <script>if (window.PaguoToday) { PaguoToday.render(document.getElementById('paguo-today-top'), 'manga/'); }</script>
       <!-- TODAY:END -->
 
-      <!-- TOP-NEWS:START -->
-      <!-- ===== 新着情報（自動生成） ===== -->
-      <section class="block" aria-labelledby="top-news-h" style="padding-top:36px">
+      <!-- ===== ぱぐおの紹介（短く） ===== -->
+      <section class="block" aria-labelledby="intro-h">
         <div class="wrap">
           <div class="sec-head">
-            <h2 id="top-news-h">🆕 新着情報</h2>
-            <p>4コマ・コラム・野球ニュースの、いちばん新しい分だよ。</p>
+            <h2 id="intro-h">ぱぐおって、だれ</h2>
           </div>
-          <div class="entrances">
-            <a class="entrance" href="https://pug-o.jp/manga/ashi-tsumetaku-nai.html">
-              <span class="e-icon" aria-hidden="true">📚</span>
-              <h3>4コマ 最新話</h3>
-              <p>「あし、つめたくない？」</p>
-              <span class="e-go">この話を読む →</span>
-            </a>
-            <a class="entrance" href="https://pug-o.jp/column/pug-sanpo.html">
-              <span class="e-icon" aria-hidden="true">📝</span>
-              <h3>コラム</h3>
-              <p>パグの散歩、時間と距離の目安</p>
-              <span class="e-go">コラムを読む →</span>
-            </a>
-            <div class="entrance">
-              <span class="e-icon" aria-hidden="true">⚾</span>
-              <h3>野球ニュース</h3>
-              <p><a href="https://baseball.pug-o.jp/news/2026-11-29-kozono-kaito-first-event-free-agent.html">自由契約の小園海斗、退団後初のサイン会で笑顔　「野球で恩返しができるように」</a><br />
-<a href="https://baseball.pug-o.jp/news/2026-11-29-shinjo-ito-taikai-cheer.html">新庄監督、カブス入りの伊藤大海へ「一番のファンで一番の味方」　温かいエール</a><br />
-<a href="https://baseball.pug-o.jp/news/2026-11-29-kakefu-sato-30hr-order.html">阪神・掛布OB会長、カブス移籍の佐藤輝明に「30発指令」　「絶対クリアして」</a></p>
-              <span class="e-go"><a href="https://baseball.pug-o.jp/">野球サイトで読む →</a></span>
+          <div class="paguo-intro" style="margin-bottom:0">
+            <div class="big-img">
+              <img src="images/paguo-main.png" alt="伏せポーズのぱぐお" width="240" height="240" />
+              <p>「ねむいから そっとしといて」</p>
+            </div>
+            <div class="paguo-copy">
+              <h3>ねむそうな顔してるけど、<br />しっぽは正直なんだ。</h3>
+              <p>
+                ぱぐおは、白い体に黒い耳と背中の模様、まあるく巻いたしっぽを持つパグのキャラクターです。
+                口では「べつに」と言ってしまう<strong>素直になれない性格</strong>。
+                でも、うれしいときは、隠しても<strong>しっぽが先に揺れちゃう</strong>。
+              </p>
+              <p><a class="more-link" href="paguo/">ぱぐおについて、くわしく →</a></p>
             </div>
           </div>
         </div>
       </section>
-      <!-- TOP-NEWS:END -->
-      <p style="text-align:center;margin:20px 0 0">🔍 <a href="search/">サイト内検索で、4コマやコラムを探す →</a></p>
+
+      <!-- ===== あそぶ・読む ===== -->
+      <section class="block" aria-labelledby="play-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="play-h">あそぶ・読む</h2>
+            <p>占いとなでなでと、4コマ漫画。ぱぐおの遊び場です。</p>
+          </div>
+          <div class="entrances">
+            <a class="entrance" href="uranai/">
+              <span class="e-icon" aria-hidden="true">🔮</span>
+              <h3>ぱぐお占い</h3>
+              <p>今日のしっぽの様子で運勢を占うよ。結果は日替わり、毎日0時に変わります。</p>
+              <span class="e-go">今日の運勢を占う →</span>
+            </a>
+            <a class="entrance" href="nadenade/">
+              <span class="e-icon" aria-hidden="true">🐾</span>
+              <h3>ぱぐおをなでなで</h3>
+              <p>タップするたびにしっぽが揺れるカウンター。10回・50回・100回で特別なセリフも。</p>
+              <span class="e-go">なでなでする →</span>
+            </a>
+            <a class="entrance" href="manga/">
+              <span class="e-icon" aria-hidden="true">📚</span>
+              <h3>ぱぐおの4コマ図書館</h3>
+              <p>4コマ漫画の本館。公開済みの全話が、ここでまとめ読みできます。</p>
+              <span class="e-go">図書館で読む →</span>
+            </a>
+          </div>
+        </div>
+      </section>
 
       <!-- ===== 季節のおすすめ（クリスマス） ===== -->
       <section class="block" aria-labelledby="season-h" style="padding-top:36px">
@@ -195,6 +214,41 @@
           </article>
         </div>
       </section>
+
+      <!-- TOP-NEWS:START -->
+      <!-- ===== 新着情報（自動生成） ===== -->
+      <section class="block" aria-labelledby="top-news-h" style="padding-top:36px">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="top-news-h">🆕 ぱぐおの新着コンテンツ</h2>
+            <p>ぱぐおの4コマとコラムの最新作が中心だよ。野球ニュースは、飼い主の姉妹サイトからのおすそ分けだよ。</p>
+          </div>
+          <div class="entrances">
+            <a class="entrance" href="https://pug-o.jp/manga/tree-dare-ga-kazatta-no.html">
+              <span class="e-icon" aria-hidden="true">📚</span>
+              <h3>4コマ 最新話</h3>
+              <p>「ツリー、だれが飾ったの？」</p>
+              <span class="e-go">この話を読む →</span>
+            </a>
+            <a class="entrance" href="https://pug-o.jp/column/pug-sanpo.html">
+              <span class="e-icon" aria-hidden="true">📝</span>
+              <h3>コラム</h3>
+              <p>パグの散歩、時間と距離の目安</p>
+              <span class="e-go">コラムを読む →</span>
+            </a>
+            <div class="entrance">
+              <span class="e-icon" aria-hidden="true">⚾</span>
+              <h3>野球ニュース（姉妹サイト）</h3>
+              <p><a href="https://baseball.pug-o.jp/news/2026-11-30-orix-espinoza-machado-extension.html">オリックス、エスピノーザとマチャドの契約延長を発表　最多勝＆セーブ王の助っ人両輪が残留</a><br />
+<a href="https://baseball.pug-o.jp/news/2026-11-30-seibu-hirasawa-1700man-raise.html">西武・平沢大河、1700万円増の3100万円で更改　プロ11年目の飛躍、腰手術から復帰へ</a><br />
+<a href="https://baseball.pug-o.jp/news/2026-11-30-seibu-hamaya-500man-raise-no42.html">西武・浜屋将太、500万円増の1250万円で更改　背番号90から「42」へ</a></p>
+              <span class="e-go"><a href="https://baseball.pug-o.jp/">野球サイトで読む →</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- TOP-NEWS:END -->
+      <p style="text-align:center;margin:20px 0 0">🔍 <a href="search/">サイト内検索で、4コマやコラムを探す →</a></p>
 
       <style>
       .news-toggle{display:block;margin:14px auto 0;padding:8px 22px;border-radius:999px;border:2px solid #8a6d4b;background:#fff8ec;color:#5b4632;font-weight:700;cursor:pointer}
@@ -284,30 +338,6 @@
         </div>
       </section>
 
-      <!-- ===== ぱぐおの紹介（短く） ===== -->
-      <section class="block" aria-labelledby="intro-h">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 id="intro-h">ぱぐおって、だれ</h2>
-          </div>
-          <div class="paguo-intro" style="margin-bottom:0">
-            <div class="big-img">
-              <img src="images/paguo-main.png" alt="伏せポーズのぱぐお" width="240" height="240" />
-              <p>「ねむいから そっとしといて」</p>
-            </div>
-            <div class="paguo-copy">
-              <h3>ねむそうな顔してるけど、<br />しっぽは正直なんだ。</h3>
-              <p>
-                ぱぐおは、白い体に黒い耳と背中の模様、まあるく巻いたしっぽを持つパグのキャラクターです。
-                口では「べつに」と言ってしまう<strong>素直になれない性格</strong>。
-                でも、うれしいときは、隠しても<strong>しっぽが先に揺れちゃう</strong>。
-              </p>
-              <p><a class="more-link" href="paguo/">ぱぐおについて、くわしく →</a></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ===== スタンプ ピックアップ ===== -->
       <section class="block alt" aria-labelledby="pickup-h">
         <div class="wrap">
@@ -359,36 +389,6 @@
             </article>
           </div>
           <p style="margin-top:20px"><a class="more-link" href="products/">商品一覧で、くわしく見る →</a></p>
-        </div>
-      </section>
-
-      <!-- ===== あそぶ・読む ===== -->
-      <section class="block" aria-labelledby="play-h">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 id="play-h">あそぶ・読む</h2>
-            <p>占いとなでなでと、4コマ漫画。ぱぐおの遊び場です。</p>
-          </div>
-          <div class="entrances">
-            <a class="entrance" href="uranai/">
-              <span class="e-icon" aria-hidden="true">🔮</span>
-              <h3>ぱぐお占い</h3>
-              <p>今日のしっぽの様子で運勢を占うよ。結果は日替わり、毎日0時に変わります。</p>
-              <span class="e-go">今日の運勢を占う →</span>
-            </a>
-            <a class="entrance" href="nadenade/">
-              <span class="e-icon" aria-hidden="true">🐾</span>
-              <h3>ぱぐおをなでなで</h3>
-              <p>タップするたびにしっぽが揺れるカウンター。10回・50回・100回で特別なセリフも。</p>
-              <span class="e-go">なでなでする →</span>
-            </a>
-            <a class="entrance" href="manga/">
-              <span class="e-icon" aria-hidden="true">📚</span>
-              <h3>ぱぐおの4コマ図書館</h3>
-              <p>4コマ漫画の本館。公開済みの全話が、ここでまとめ読みできます。</p>
-              <span class="e-go">図書館で読む →</span>
-            </a>
-          </div>
         </div>
       </section>
 
