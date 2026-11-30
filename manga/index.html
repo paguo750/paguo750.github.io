@@ -289,6 +289,8 @@
 <p>湯たんぽが出てきた日。ぱぐおはすっかり湯たんぽの上に陣取って、「…独占して、ないし」と言いながら朝までそこにいる。冬の特等席は、ゆずらない話。</p>
 <a class="btn" href="yutanpo-wa-yuzuranai.html">この話を読む</a>
 </article>
+</div>
+<div class="ep-grid" id="season-more-grid" style="margin-top:14px;">
 <article class="ep-card">
 <a href="muffler-makaretashi.html"><img src="images/muffler-makaretashi-cover.webp" alt="ぱぐおの4コマ「マフラー、巻かれたし」のカバー" loading="lazy" /></a>
 <h3>「マフラー、巻かれたし」</h3>
@@ -308,6 +310,23 @@
 <a class="btn" href="kotatsu-kara-derarenai.html">この話を読む</a>
 </article>
 </div>
+<p style="margin:12px 0 0;"><button type="button" id="season-more-btn" aria-expanded="false" aria-controls="season-more-grid" style="display:none; background:#2e4a3a; color:#f5eeda; border:none; border-radius:999px; padding:10px 22px; font-size:0.95rem; font-weight:bold; cursor:pointer;">もっと見る（残り3話）</button></p>
+<script>
+(function(){
+  var btn = document.getElementById("season-more-btn");
+  var grid = document.getElementById("season-more-grid");
+  if (!btn || !grid) return;
+  grid.style.display = "none";
+  btn.style.display = "";
+  var openLabel = btn.textContent;
+  btn.addEventListener("click", function(){
+    var open = grid.style.display !== "none";
+    grid.style.display = open ? "none" : "";
+    btn.textContent = open ? openLabel : "閉じる";
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+  });
+})();
+</script>
 <h2 style="font-size:1.2rem; margin:30px 0 12px;">テーマで選ぶ</h2>
 <div class="ep-grid">
 <article class="ep-card">
@@ -335,6 +354,8 @@
 <p>おさんぽや映画。外に出たぱぐおの話を集めたよ。（全5話）</p>
 <a class="btn" href="theme-odekake.html">このテーマで読む</a>
 </article>
+</div>
+<div class="ep-grid" id="themes-more-grid" style="margin-top:14px;">
 <article class="ep-card">
 <h3>「映画の時間」</h3>
 <p>映画にまつわる話を、続けて読める特集だよ。（全4話）</p>
@@ -351,6 +372,23 @@
 <a class="btn" href="theme-ganbaru.html">このテーマで読む</a>
 </article>
 </div>
+<p style="margin:12px 0 0;"><button type="button" id="themes-more-btn" aria-expanded="false" aria-controls="themes-more-grid" style="display:none; background:#2e4a3a; color:#f5eeda; border:none; border-radius:999px; padding:10px 22px; font-size:0.95rem; font-weight:bold; cursor:pointer;">もっと見る（残り3テーマ）</button></p>
+<script>
+(function(){
+  var btn = document.getElementById("themes-more-btn");
+  var grid = document.getElementById("themes-more-grid");
+  if (!btn || !grid) return;
+  grid.style.display = "none";
+  btn.style.display = "";
+  var openLabel = btn.textContent;
+  btn.addEventListener("click", function(){
+    var open = grid.style.display !== "none";
+    grid.style.display = open ? "none" : "";
+    btn.textContent = open ? openLabel : "閉じる";
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+  });
+})();
+</script>
 <h2 style="font-size:1.2rem; margin:30px 0 12px;">もっと楽しむ</h2>
 <div style="background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:18px; max-width:640px; color:#26231f;">
 <p style="margin:0 0 12px; line-height:1.9;">読むだけじゃなく、参加もできるよ。好きな話に投票したり、感想を読んだり、掲示板でおしゃべりしたり。</p>
@@ -394,6 +432,8 @@
 <p>クリスマスの朝、かけていたくつしたがふくらんでいる。「…べつに、信じてたし」——期待していないと言っていたぱぐおが、実はサンタさんを信じていたと分かる朝の話。</p>
 <a class="btn" href="santa-san-kita-mitai.html">この話を読む</a>
 </article>
+</div>
+<div class="ep-grid" id="all-more-grid" style="margin-top:14px;">
 <article class="ep-card">
 <a href="rainen-no-mokuhyo-mo-tassei-shita.html"><img src="images/rainen-no-mokuhyo-mo-tassei-shita-cover.webp" alt="ぱぐおの4コマ「来年の目標、もう達成した？」のカバー" loading="lazy" /></a>
 <h3>「来年の目標、もう達成した？」</h3>
@@ -581,6 +621,24 @@
 <a class="btn" href="shippo-seijitsu.html">この話を読む</a>
 </article>
 </div>
+<p style="margin:12px 0 0;"><button type="button" id="all-more-btn" aria-expanded="false" aria-controls="all-more-grid" style="display:none; background:#2e4a3a; color:#f5eeda; border:none; border-radius:999px; padding:10px 22px; font-size:0.95rem; font-weight:bold; cursor:pointer;">もっと見る（残り31話）</button></p>
+<script>
+(function(){
+  var btn = document.getElementById("all-more-btn");
+  var grid = document.getElementById("all-more-grid");
+  if (!btn || !grid) return;
+  grid.style.display = "none";
+  btn.style.display = "";
+  var openLabel = btn.textContent;
+  btn.addEventListener("click", function(){
+    var open = grid.style.display !== "none";
+    grid.style.display = open ? "none" : "";
+    btn.textContent = open ? openLabel : "閉じる";
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+  });
+})();
+</script>
+
 <div class="ad-slot" style="display:none" aria-hidden="true"><!-- AdSense slot (enabled after approval) --></div>
 <p style="text-align:center; margin-top:26px; line-height:1.9;">新しい話は、note などで公開されしだい、ここにも追加されるよ。<br />
 <a class="btn btn-ghost" href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">noteで連載を追う</a></p>

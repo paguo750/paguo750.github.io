@@ -16,6 +16,22 @@
     <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
     <meta name="theme-color" content="#fff8cd" />
     <link rel="stylesheet" href="../style.css" />
+    <style>
+      /* products ページ内のみ：12月のおすすめ（第2弾クリスマス編）の強調 */
+      .product-card.is-season {
+        border: 2px solid color-mix(in srgb, #256d46 45%, var(--line));
+        background: color-mix(in srgb, #256d46 5%, var(--surface));
+        box-shadow: var(--shadow);
+      }
+      .product-card.is-season .p-img {
+        background: color-mix(in srgb, #256d46 10%, var(--pink-bg));
+      }
+      .p-badge {
+        display: inline-block; margin: 0 0 8px; padding: 3px 12px;
+        border-radius: 999px; background: #256d46; color: #fff;
+        font-size: 0.8rem; font-weight: 700;
+      }
+    </style>
     <title>ぱぐおの商品一覧（LINEスタンプ・グッズ・壁紙）| ぱぐのしっぽ</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -73,11 +89,12 @@
               </div>
             </article>
 
-            <article class="product-card">
+            <article class="product-card is-season">
               <div class="p-img">
                 <img src="../images/set2-main.png" alt="第2弾「ぱぐお 〜クリスマス編〜」メイン画像（サンタ帽のぱぐお）" width="240" height="240" />
               </div>
               <div>
+                <p class="p-badge">🎄 12月のおすすめ</p>
                 <h2>ぱぐお 〜クリスマス編〜</h2>
                 <p class="p-meta">第2弾 ／ 全16種 ／ ¥190</p>
                 <p class="p-desc">
@@ -102,6 +119,7 @@
                 <p class="p-desc">
                   日常のピンポイントな「あるある」に、クスッと笑えるセット。
                   その場面でしか使えない、でも刺さるひと言を集めました。
+                  ふだんの会話の、思わずうなずく場面にどうぞ。
                 </p>
                 <div class="p-actions">
                   <span class="status">販売中</span>
@@ -179,7 +197,7 @@
                 </p>
                 <div class="p-actions">
                   <span class="status">販売中</span>
-                  <a class="btn" href="https://pug-o.booth.pm/items/9187079" target="_blank" rel="noopener">無料のお試し版をもらう</a>
+                  <a class="btn btn-ghost" href="https://pug-o.booth.pm/items/9187079" target="_blank" rel="noopener">無料のお試し版をもらう</a>
                   <a class="btn" href="https://pug-o.booth.pm/" target="_blank" rel="noopener">BOOTHのショップを見る</a>
                 </div>
               </div>
