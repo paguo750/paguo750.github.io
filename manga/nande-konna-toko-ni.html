@@ -49,6 +49,9 @@
 .ep-nav a { flex:1 1 30%; text-align:center; background:#fffaf3; border:1px solid #e8ddd8; border-radius:12px; padding:12px 8px; color:#26231f; text-decoration:none; font-size:0.92rem; line-height:1.6; }
 .ep-nav a:hover { border-color:#c9a227; }
 .ep-nav a.off { opacity:0.35; pointer-events:none; }
+.ep-nav a { min-height:48px; display:flex; align-items:center; justify-content:center; }
+.ep-nav-top { margin:0 auto 18px; }
+.ep-nav-top a { padding:10px 6px; font-size:0.88rem; min-height:44px; }
 .cta-box { max-width:640px; margin:30px auto 0; background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:20px 18px; text-align:center; color:#26231f; }
 .cta-box p { line-height:1.9; margin:0 0 12px; }
 .cta-box .btn { margin:4px; }
@@ -80,12 +83,7 @@
 <a href="./" aria-current="page">4コマ</a>
 <a href="../products/">商品一覧</a>
 <a href="../recommend/">おすすめ</a>
-<a href="../uranai/">占い</a>
 <a href="../nadenade/">なでなで</a>
-<a href="../links/">リンク集</a>
-<a href="../privacy/">プライバシーポリシー</a>
-<a href="../copyright/">著作権・二次創作について</a>
-<a href="../contact/">お問い合わせ</a>
 </nav>
 </div>
 </header>
@@ -101,6 +99,11 @@
 </div>
 <section class="block" style="padding-top:28px">
 <div class="wrap">
+<nav class="ep-nav ep-nav-top" aria-label="話の移動（上部）">
+<a href="ame-no-hi-wa-denai.html">← 前の話</a>
+<a href="./">図書館トップ</a>
+<a href="amaetai-kedo-ienai.html">次の話 →</a>
+</nav>
 <div class="manga-fig">
 <img src="images/nande-konna-toko-ni.webp" alt="ぱぐおの4コマ「なんでこんなとこに！？」" width="960" height="2016" />
 </div>

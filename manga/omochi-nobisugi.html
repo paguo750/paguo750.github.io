@@ -49,6 +49,9 @@
 .ep-nav a { flex:1 1 30%; text-align:center; background:#fffaf3; border:1px solid #e8ddd8; border-radius:12px; padding:12px 8px; color:#26231f; text-decoration:none; font-size:0.92rem; line-height:1.6; }
 .ep-nav a:hover { border-color:#c9a227; }
 .ep-nav a.off { opacity:0.35; pointer-events:none; }
+.ep-nav a { min-height:48px; display:flex; align-items:center; justify-content:center; }
+.ep-nav-top { margin:0 auto 18px; }
+.ep-nav-top a { padding:10px 6px; font-size:0.88rem; min-height:44px; }
 .cta-box { max-width:640px; margin:30px auto 0; background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:20px 18px; text-align:center; color:#26231f; }
 .cta-box p { line-height:1.9; margin:0 0 12px; }
 .cta-box .btn { margin:4px; }
@@ -80,12 +83,7 @@
 <a href="./" aria-current="page">4コマ</a>
 <a href="../products/">商品一覧</a>
 <a href="../recommend/">おすすめ</a>
-<a href="../uranai/">占い</a>
 <a href="../nadenade/">なでなで</a>
-<a href="../links/">リンク集</a>
-<a href="../privacy/">プライバシーポリシー</a>
-<a href="../copyright/">著作権・二次創作について</a>
-<a href="../contact/">お問い合わせ</a>
 </nav>
 </div>
 </header>
@@ -101,10 +99,22 @@
 </div>
 <section class="block" style="padding-top:28px">
 <div class="wrap">
+<nav class="ep-nav ep-nav-top" aria-label="話の移動（上部）">
+<a href="tree-dare-ga-kazatta-no.html">← 前の話</a>
+<a href="./">図書館トップ</a>
+<a class="off" href="#">次の話 →</a>
+</nav>
 <div class="manga-fig">
 <img src="images/omochi-nobisugi.webp" alt="ぱぐおの4コマ「おもち、のびすぎじゃない？」" width="960" height="2016" />
 </div>
-
+<a class="next-ep-card" href="shippo-seijitsu.html">
+<img src="images/shippo-seijitsu-cover.webp" alt="ぱぐおの4コマ「しっぽは正直」のカバー" loading="lazy" />
+<span class="nx-body">
+<span class="nx-label">まとめ読みの入口</span>
+<span class="nx-title">最初の話「しっぽは正直」から読む</span>
+<span class="nx-btn">最初から読む</span>
+</span>
+</a>
 <div style="max-width:640px; margin:22px auto 0; line-height:1.9; color:var(--ink);">
 <p>「おもち、のびすぎじゃない？」の回だよ。</p>
 <p>「ぱぐおの4コマ」は、パグのキャラクター「ぱぐお」のゆるい日常を描く4コマ漫画。ねむくて、だらだらで、素直になれない。でも、しっぽだけは正直。そんな ぱぐお と飼い主の何気ない毎日を、1話ずつ届けているよ。このページは、ホームページ「ぱぐのしっぽ」の4コマ図書館にある最終確定版だよ。</p>

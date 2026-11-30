@@ -49,6 +49,9 @@
 .ep-nav a { flex:1 1 30%; text-align:center; background:#fffaf3; border:1px solid #e8ddd8; border-radius:12px; padding:12px 8px; color:#26231f; text-decoration:none; font-size:0.92rem; line-height:1.6; }
 .ep-nav a:hover { border-color:#c9a227; }
 .ep-nav a.off { opacity:0.35; pointer-events:none; }
+.ep-nav a { min-height:48px; display:flex; align-items:center; justify-content:center; }
+.ep-nav-top { margin:0 auto 18px; }
+.ep-nav-top a { padding:10px 6px; font-size:0.88rem; min-height:44px; }
 .cta-box { max-width:640px; margin:30px auto 0; background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:20px 18px; text-align:center; color:#26231f; }
 .cta-box p { line-height:1.9; margin:0 0 12px; }
 .cta-box .btn { margin:4px; }
@@ -80,12 +83,7 @@
 <a href="./" aria-current="page">4コマ</a>
 <a href="../products/">商品一覧</a>
 <a href="../recommend/">おすすめ</a>
-<a href="../uranai/">占い</a>
 <a href="../nadenade/">なでなで</a>
-<a href="../links/">リンク集</a>
-<a href="../privacy/">プライバシーポリシー</a>
-<a href="../copyright/">著作権・二次創作について</a>
-<a href="../contact/">お問い合わせ</a>
 </nav>
 </div>
 </header>
@@ -107,7 +105,17 @@
 <script src="today-data.js"></script>
 <script src="today-pick.js"></script>
 <script>if (window.PaguoToday) { PaguoToday.render(document.getElementById('paguo-today-lib'), ''); }</script>
-<h2 id="library-exclusive" style="font-size:1.2rem; margin:6px 0 12px;">図書館限定の話</h2>
+<h2 style="font-size:1.2rem; margin:6px 0 12px;">最初からまとめ読み</h2>
+<a class="next-ep-card" href="shippo-seijitsu.html" style="margin:0 auto 26px;">
+<img src="images/shippo-seijitsu-cover.webp" alt="ぱぐおの4コマ「しっぽは正直」のカバー" loading="lazy" />
+<span class="nx-body">
+<span class="nx-label">まとめ読みの入口</span>
+<span class="nx-title">最初の話「しっぽは正直」から読む</span>
+<span style="display:block; font-size:0.92rem; line-height:1.7; margin:0 0 10px;">1話1ページで、各話の終わりの「次の話」ボタンから順に進めるよ。全36話あるよ。</span>
+<span class="nx-btn">最初から読む</span>
+</span>
+</a>
+<h2 id="library-exclusive" style="font-size:1.2rem; margin:6px 0 12px;">図書館限定の話（全12話）</h2>
 <div style="background:#fdf6e3; border:1px solid #c9a227; border-radius:16px; padding:16px 18px; max-width:640px; color:#26231f; margin:0 0 14px;">
 <p style="margin:0 0 10px; line-height:1.9;">ここでしか読めない、図書館だけの特別な話だよ。noteやSNSには出していない、この図書館だけの棚だよ。</p>
 <p style="margin:0; line-height:1.9;">図書館限定の話には、ぱぐおの相棒のぬいぐるみ「あいつ」がたくさん登場するよ。あいつが主役の回もあるから、探してみてね。</p>
@@ -134,6 +142,8 @@
 <p>ぱぐおの相棒のぬいぐるみ「あいつ」の1日を追う話。朝は窓辺の日だまり、昼は静かに座って、夜はぱぐおに抱えられて眠る。ぱぐおのそばにいるあいつの、穏やかな1日。</p>
 <a class="btn" href="lib-aitsu-shuyaku.html">この話を読む</a>
 </article>
+</div>
+<div class="ep-grid" id="lib-more-grid" style="margin-top:14px;">
 <article class="ep-card">
 <a href="lib-shippo-nazo.html"><img src="images/lib-shippo-nazo-cover.webp" alt="ぱぐおの4コマ「しっぽって、なんで正直なの？」のカバー" loading="lazy" /></a>
 <span style="display:inline-block; background:#2e4a3a; color:#f5eeda; font-size:0.72rem; font-weight:bold; padding:2px 9px; border-radius:999px; margin:8px 0 0;">図書館限定</span>
@@ -198,6 +208,23 @@
 <a class="btn" href="lib-camera.html">この話を読む</a>
 </article>
 </div>
+<p style="margin:12px 0 0;"><button type="button" id="lib-more-btn" aria-expanded="false" aria-controls="lib-more-grid" style="display:none; background:#2e4a3a; color:#f5eeda; border:none; border-radius:999px; padding:10px 22px; font-size:0.95rem; font-weight:bold; cursor:pointer;">もっと見る（残り9話）</button></p>
+<script>
+(function(){
+  var btn = document.getElementById("lib-more-btn");
+  var grid = document.getElementById("lib-more-grid");
+  if (!btn || !grid) return;
+  grid.style.display = "none";
+  btn.style.display = "";
+  var openLabel = btn.textContent;
+  btn.addEventListener("click", function(){
+    var open = grid.style.display !== "none";
+    grid.style.display = open ? "none" : "";
+    btn.textContent = open ? openLabel : "閉じる";
+    btn.setAttribute("aria-expanded", open ? "false" : "true");
+  });
+})();
+</script>
 <h2 style="font-size:1.2rem; margin:6px 0 12px;">まず読んでほしい話</h2>
 <div class="ep-grid">
 <article class="ep-card">
