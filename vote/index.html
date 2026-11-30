@@ -302,6 +302,28 @@
   var API = 'https://paguo-waline.vercel.app/api/article';
   var grid = document.getElementById('vote-grid');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.vote-card'));
+  var foldOpen = false;
+  var foldBtn = document.createElement('button');
+  foldBtn.type = 'button';
+  foldBtn.className = 'sort-btn';
+  foldBtn.style.display = 'block';
+  foldBtn.style.margin = '14px auto 0';
+  foldBtn.setAttribute('aria-expanded', 'false');
+  foldBtn.setAttribute('aria-controls', 'vote-grid');
+  function applyFold() {
+    var ordered = Array.prototype.slice.call(grid.querySelectorAll('.vote-card'));
+    ordered.forEach(function (c, i) {
+      c.style.display = (!foldOpen && i >= 5) ? 'none' : '';
+    });
+    foldBtn.textContent = foldOpen ? '閉じる' : 'もっと見る（残り' + Math.max(0, ordered.length - 5) + '件）';
+    foldBtn.setAttribute('aria-expanded', String(foldOpen));
+  }
+  foldBtn.addEventListener('click', function () {
+    foldOpen = !foldOpen;
+    applyFold();
+  });
+  grid.after(foldBtn);
+  applyFold();
 
   function key(slug) { return 'paguo-voted-' + slug; }
   function isVoted(slug) {
@@ -387,6 +409,7 @@
       return parseInt(a.getAttribute('data-order'), 10) - parseInt(b.getAttribute('data-order'), 10);
     });
     sorted.forEach(function (c) { grid.appendChild(c); });
+    applyFold();
   }
   btnNew.addEventListener('click', function () { applySort('new'); });
   btnPop.addEventListener('click', function () { applySort('pop'); });
