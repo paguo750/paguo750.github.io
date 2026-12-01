@@ -7,7 +7,7 @@
   <url><loc>https://pug-o.jp/links/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/uranai/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/nadenade/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://pug-o.jp/vote/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/rally/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/voices/</loc><lastmod>2026-11-20</lastmod></url>
@@ -30,6 +30,7 @@
   <url><loc>https://pug-o.jp/column/pug-gohan.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-sanpo.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-samusa.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-kaikata.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/manga/shippo-seijitsu.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://pug-o.jp/manga/furokyan.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://pug-o.jp/manga/popcorn-ga-saki-ni-owatta.html</loc><lastmod>2026-11-19</lastmod></url>
@@ -66,27 +67,28 @@
   <url><loc>https://pug-o.jp/manga/ashi-tsumetaku-nai.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://pug-o.jp/manga/tree-dare-ga-kazatta-no.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://pug-o.jp/manga/omochi-nobisugi.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-yume.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-shippo-nazo.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-ichinichi.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-hon.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-kainushi.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-reizouko.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-sanbiki.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-tsureteku.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-hanashikake.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/lib-camera.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-mattari.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-tabemono.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-kisetsu.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-ouchi.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-odekake.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-eiga.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-asobi.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/manga/theme-ganbaru.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://pug-o.jp/en/manga/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/tv-mo-keshichauno.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-yume.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-shippo-nazo.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-ichinichi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-hon.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-kainushi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-reizouko.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-sanbiki.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-tsureteku.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-hanashikake.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-camera.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-mattari.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-tabemono.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-kisetsu.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-ouchi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-odekake.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-eiga.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-asobi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-ganbaru.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/shippo-seijitsu.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/furokyan.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/popcorn-ga-saki-ni-owatta.html</loc><lastmod>2026-11-19</lastmod></url>
@@ -123,4 +125,17 @@
   <url><loc>https://pug-o.jp/en/manga/ashi-tsumetaku-nai.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/tree-dare-ga-kazatta-no.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/omochi-nobisugi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/tv-mo-keshichauno.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-yume.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-chiisai.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-shippo-nazo.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-ichinichi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-hon.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-kainushi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-reizouko.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-sanbiki.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-tsureteku.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-hanashikake.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-camera.html</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
