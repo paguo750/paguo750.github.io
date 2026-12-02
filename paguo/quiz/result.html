@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ぱぐおクイズ 結果 | ぱぐのしっぽ</title>
+<meta name="description" content="ぱぐおクイズの結果ページです。">
+<link rel="stylesheet" href="../../style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-669BYPTSKL');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
+<style>
+.q-opts{display:grid;gap:10px;margin:16px 0}
+.q-opt{text-align:left;border:2px solid #e8ddd8;background:#fffdf8;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:1rem;width:100%}
+.q-opt.right{border-color:#3d9970;background:#eafaf1}
+.q-opt.wrong{border-color:#c0392b;background:#fdeceb}
+.q-exp{display:none;background:#fff8ec;border:1px solid #f0dcbb;border-radius:12px;padding:14px 16px;margin:14px 0;line-height:1.9}
+.q-next{display:none;text-align:center;margin:18px 0}
+</style>
+</head>
+<body>
+<header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="../../"><span class="curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a>
+        <nav class="main" aria-label="サイト内メニュー">
+<a href="../../">トップ</a>
+<a href="./" aria-current="page">ぱぐおについて</a>
+<a href="../../manga/">4コマ</a>
+<a href="../../products/">商品一覧</a>
+<a href="../../recommend/">おすすめ</a>
+<a href="../../nadenade/">なでなで</a>
+</nav>
+      </div>
+    </header>
+<main>
+<h1>ぱぐおクイズ 結果</h1>
+<p id="score" style="font-size:1.6rem; font-weight:bold; text-align:center;">…</p>
+<p id="msg" style="text-align:center;"></p>
+<p>答えの「証拠」は、ぜんぶこのサイトの話の中にあります。気になった話は、<a href="../../manga/">4コマ図書館</a>と<a href="../column/">ぱぐおコラム</a>で読めます。</p>
+<p style="text-align:center;"><a href="index.html">もう一度挑戦する</a>　／　<a href="../">ぱぐおについて へ戻る</a></p>
+</main>
+<footer class="site">
+      <div class="wrap">
+        <div class="footer-in">
+          <span class="footer-brand">ぱぐのしっぽ</span>
+          <span>pug-o.jp ― ぱぐおのホームページ</span>
+          <span>姉妹サイト：<a href="https://baseball.pug-o.jp/">飼い主の野球コメントスタジアム</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a></span>
+          <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+        </div>
+        <nav class="foot" aria-label="フッターメニュー">
+<a href="../../">トップ</a>
+<a href="./">ぱぐおについて</a>
+<a href="../../manga/">4コマ</a>
+<a href="../../products/">商品一覧</a>
+<a href="../../recommend/">おすすめ</a>
+<a href="../../uranai/">占い</a>
+<a href="../../nadenade/">なでなで</a>
+<a href="../../links/">リンク集</a>
+<a href="../../privacy/">プライバシーポリシー</a>
+<a href="../../copyright/">著作権・二次創作について</a>
+<a href="../../contact/">お問い合わせ</a>
+<a href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">ぱぐおのnote</a>
+</nav>
+        <p class="foot-note">X（ぱぐお）は <a href="https://x.com/pug_o_750" target="_blank" rel="noopener">@pug_o_750</a>、公式LINEは <a href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">@863opbiu</a> で発信中です。</p>
+      </div>
+    </footer>
+<script>
+(function(){
+  var KEY='paguo-quiz-score';
+  var s={}; try{ s=JSON.parse(localStorage.getItem(KEY) || '{}'); }catch(e){}
+  var total=0; Object.keys(s).forEach(function(k){ total += s[k]; });
+  var msg = total===8 ? '全問正解！　ぱぐおマスターだし。……べつに、すごいとか思ってないし。思ってるし。' :
+            total>=6 ? 'よく知ってる！　あと少しでマスターだし。' :
+            total>=4 ? '半分くらい分かった感じだし。証拠の話を読めば、もっと分かるし。' :
+                       'まだまだ知らない ぱぐお がいるし。図書館とコラムで予習してみてほしいし。';
+  document.getElementById('score').textContent = total + ' / 8 問正解';
+  document.getElementById('msg').textContent = msg;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+})();
+</script>
+</body>
+</html>
