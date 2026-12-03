@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>なつき Lv.20 ご褒美ページ｜ぱぐおのお部屋</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: #fdf6ec; color: #4a3728; padding: 24px 16px; max-width: 520px; margin: 0 auto; text-align: center; }
+  .gift { font-size: 16px; font-weight: bold; background: #fff3d6; border: 2px solid #ecd9a8; border-radius: 12px; padding: 12px; display: inline-block; margin-top: 12px; }
+  button { font-family: inherit; background: #ffb703; border: none; border-radius: 12px; padding: 14px 28px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #e09f00; margin-top: 20px; }
+  img { width: 230px; max-width: 70vw; border-radius: 16px; margin: 12px 0; }
+  p.msg { font-size: 15px; line-height: 1.9; margin: 10px 0; white-space: pre-line; }
+</style>
+</head>
+<body>
+<div style="font-size:44px;">🎉</div>
+<h1 id="title">なつき Lv.20 達成！</h1>
+<img src="../assets/paguo-main.png" alt="ぱぐお">
+<p class="msg">Lv.20…すごいし。
+ボクのこと、こんなに分かってくれるの、飼い主さんだけだし。</p>
+<p class="gift" id="gift">🎁 ご褒美：ボーナス 500 コイン</p>
+<br>
+<button onclick="location.href='../index.html'">お部屋に戻る</button>
+<script>
+"use strict";
+var SAVE_KEY = "paguo-ikusei-v1";
+var LV = 20, COINS = 500;
+function natsukiLevel(p){ return Math.floor(p/25)+1; }
+try {
+  var raw = localStorage.getItem(SAVE_KEY);
+  if (raw) {
+    var S = JSON.parse(raw);
+    if (!S.celebrated) S.celebrated = {};
+    if (natsukiLevel(S.natsuki||0) < LV) {
+      document.getElementById("title").textContent = "まだだし…";
+      document.getElementById("gift").textContent = "なつき Lv." + LV + " になったら開けるし。";
+    } else if (S.pendingReward === LV && !S.celebrated[LV]) {
+      S.celebrated[LV] = true; S.coins = (S.coins||0) + COINS; S.pendingReward = null;
+      if (!S.owned) S.owned = {}; S.owned["rainbowmuffler"] = true;
+      localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+      document.getElementById("gift").textContent = "🎁 ご褒美：ボーナス " + COINS + " コイン ＋ 限定アイテム「にじいろマフラー」をもらったし！";
+    } else {
+      document.getElementById("gift").textContent = "🎁 ご褒美：ボーナス " + COINS + " コイン（受け取り済み）";
+      if (S.pendingReward === LV) { S.pendingReward = null; localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }
+    }
+  }
+} catch(e) {}
+</script>
+
+<script>
+var _a = document.createElement("a");
+_a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title.replace("｜ぱぐおのお部屋","") + "を達成したし！ #ぱぐお") + "&url=" + encodeURIComponent("https://pug-o.jp/");
+_a.textContent = "𝕏 でシェアする"; _a.target = "_blank";
+_a.style.cssText = "display:inline-block;margin-top:16px;font-weight:bold;color:#4a3728;";
+document.body.appendChild(_a);
+</script>
+</body>
+</html>
