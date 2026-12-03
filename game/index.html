@@ -431,8 +431,8 @@ function applyDecay(hours){
     if (whole !== 0) { S[k] = Math.max(cfg[1], Math.min(cfg[2], S[k] + whole)); S.frac[k] -= whole; }
   });
 }
-(function decay(){
-  // 離れていた時間は10分刻みで「なつき精算→減衰」を繰り返し、閉じる直前の状態で全期間を精算しない
+function settleElapsed(){
+  // 経過時間は10分刻みで「なつき精算→減衰」を繰り返す（閉じる直前の状態で全期間を精算しない）
   var startLast = S.lastAccrue || Date.now();
   var totalMin = Math.max(0, (Date.now() - startLast) / 60000);
   var done = 0;
@@ -444,6 +444,9 @@ function applyDecay(hours){
     done += step;
   }
   S.lastAccrue = Date.now();
+}
+(function decay(){
+  settleElapsed();
   var hours = (Date.now() - (S.lastTime||Date.now())) / 3600000;
   if (hours > 0.02) { /* 減衰は上の刻みで適用済み（lastAccrueとlastTimeの差分は無視） */ }
   if (S.lastDay !== todayStr()) { S.days += 1; S.lastDay = todayStr(); S.natsukiToday = 0; }
@@ -1099,7 +1102,8 @@ function updateCooldowns(){
   });
 }
 setInterval(updateCooldowns, 20000);
-setInterval(function(){ accrueNatsuki(); applyDecay(1/60); save(); render(); }, 60000);
+setInterval(function(){ settleElapsed(); save(); render(); }, 60000);
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) { settleElapsed(); save(); render(); } });
 document.getElementById("aitsuBox").addEventListener("click", function(ev){
   ev.stopPropagation();
   var ab = document.getElementById("aitsuBox");
