@@ -159,7 +159,7 @@
   <div class="item"><span class="ico">❤️</span><span class="info"><span class="name">なつき度</span><br><span class="desc">いい状態を保つと貯まるし。絶対に減らないし。全部絶好調だと背景が虹色になってボーナスだし。レベルが上がるとご褒美ページと限定アイテムがもらえるし。</span></span></div>
   <div class="item"><span class="ico">🪙</span><span class="info"><span class="name">コインの貯め方</span><br><span class="desc">ミッション、サイトめぐり（ページを開くと「受け取り権利」が貯まるし）、スタンプラリー、あいつの訪問だし。</span></span></div>
   <div class="item"><span class="ico">📖</span><span class="info"><span class="name">もっとくわしく</span><br><span class="desc">コインの貯め方や、なつき度のコツはヒント集にあるし。<a href="hints/">ヒント集をひらく</a></span></span></div>
-  <div class="item"><span class="ico">💾</span><span class="info"><span class="name">データの注意</span><br><span class="desc">iPhoneだと、しばらく来ないと保存が消えることがあるし。「データ」からあいことばを発行して、メモに控えておくと安心だし。</span></span></div>
+  <div class="item"><span class="ico">💾</span><span class="info"><span class="name">データの注意</span><br><span class="desc">保存はこの端末の中にあるし。ホーム画面に追加して、そこから開くと保存が消えにくくなるし。あいことばは機種変更のときの保険だし。</span></span></div>
 </div>
 </div>
 
@@ -202,6 +202,7 @@
   <div class="item" id="visitorCard" style="margin-bottom:10px;"></div>
   <input id="friendCode" type="text" placeholder="フレンドのあいことば（PAG1-…）" style="width:100%;padding:10px;border:1px solid #e3d3bd;border-radius:10px;font-family:inherit;margin-bottom:8px;">
   <button id="btnVisit" style="width:100%;margin-bottom:14px;">🎀 フレンドのぱぐおを呼ぶ</button>
+  <p id="persistState" style="font-size:11px;color:#a08b76;margin:0 0 6px;">保存の状態：確認中だし…</p>
   <button id="btnExport">あいことばを発行する</button>
   <textarea id="codeBox" rows="3" placeholder="あいことばはここに出るし。引き継ぐときはここに貼って下のボタンを押すし。"></textarea>
   <div><img id="codeQr" alt="あいことばQR" style="display:none;width:180px;height:180px;margin:8px auto;border-radius:12px;">
@@ -1101,6 +1102,13 @@ function updateCooldowns(){
     btn.disabled = left > 0;
     cd.textContent = left > 0 ? "あと" + fmtLeft(left) : (COOLDOWNS[k[1]]===0 ? "いつでもOK" : COOLDOWNS[k[1]] + "分に1回");
   });
+}
+// 保存の永続化リクエスト（ブラウザに「消さないで」と申請する。対応環境でのみ効く）
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().then(function(ok){
+    var el = document.getElementById("persistState");
+    if (el) el.textContent = ok ? "保存の状態：永続化が許可されているし（消えにくい状態だし）" : "保存の状態：ブラウザ任せだし（ホーム画面から開くと消えにくくなるし）";
+  }).catch(function(){});
 }
 setInterval(updateCooldowns, 20000);
 setInterval(function(){ settleElapsed(); save(); render(); }, 60000);
