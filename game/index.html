@@ -379,12 +379,86 @@ var PV_MISSIONS = [
   { id:"pv_column", key:"column", ico:"📝", name:"ぱぐおコラムを読む", target:1, reward:15, link:"https://pug-o.jp/paguo/column/", count:function(m){ return (m.pv && m.pv.column) ? 1 : 0; } },
   { id:"pv_travel", key:"travel", ico:"✈️", name:"旅行サイトをのぞいてみる", target:1, reward:15, link:"https://travel.pug-o.jp/", count:function(m){ return (m.pv && m.pv.travel) ? 1 : 0; } }
 ];
+var EPISODES = [
+  { slug:"aitsu-sentaku-chu", title:"あいつ、せんたく中" },
+  { slug:"amaetai-kedo-ienai", title:"甘えたいけど、言えない" },
+  { slug:"ame-no-hi-wa-denai", title:"雨の日は、でない" },
+  { slug:"ashi-tsumetaku-nai", title:"あし、つめたくない？" },
+  { slug:"atarashii-omocha", title:"新しいおもちゃ" },
+  { slug:"boku-no-shigoto-koko-ni-irukoto", title:"ボクの仕事は、ここにいること" },
+  { slug:"calendar-ato-ichimai", title:"カレンダー、あと1枚だし" },
+  { slug:"carry-case-no-kehai", title:"キャリーケースの気配" },
+  { slug:"furokyan", title:"風呂キャン" },
+  { slug:"gohan-mada", title:"ごはん、まだ？" },
+  { slug:"grandprix", title:"ぱぐお大賞" },
+  { slug:"happa-no-fune-shukkou", title:"はっぱの船、出航" },
+  { slug:"hatsuyuki-samuishi", title:"はつ雪、さむいし" },
+  { slug:"hinatabokko-no-tokuseki", title:"日向ぼっこの特等席" },
+  { slug:"illumination-mabushiku-nai", title:"イルミネーション、まぶしくない？" },
+  { slug:"kaerimichi-mo-eiga", title:"帰り道も、映画だし" },
+  { slug:"kairo-mo-ikko-iru", title:"カイロ、もう1個いる？" },
+  { slug:"kankoki-wa-tatakai", title:"換毛期は、戦い" },
+  { slug:"kawaii-eiga-ja-nakatta", title:"かわいい映画じゃ、なかったし" },
+  { slug:"kotatsu-kara-derarenai", title:"こたつから出られない" },
+  { slug:"kutsushita-kaketashi", title:"くつした、かけたし" },
+  { slug:"lib-aitsu-shuyaku", title:"あいつ、今日は主役だし" },
+  { slug:"lib-camera", title:"見られてるの、知ってるし" },
+  { slug:"lib-chiisai", title:"ボクが小さくなったら、どうなる？" },
+  { slug:"lib-hanashikake", title:"あいつに、話しかけてないし" },
+  { slug:"lib-hon", title:"本の中、入ってみたし" },
+  { slug:"lib-ichinichi", title:"ボクの1日、見てみる？" },
+  { slug:"lib-kainushi", title:"今日はボクが、飼い主だし" },
+  { slug:"lib-reizouko", title:"真夜中の冷蔵庫、開けたことある？" },
+  { slug:"lib-rum-raisin", title:"ラムレーズンで、酔っちゃった？" },
+  { slug:"lib-sanbiki", title:"ボクが3匹いたら、どうなる？" },
+  { slug:"lib-shippo-nazo", title:"しっぽって、なんで正直なの？" },
+  { slug:"lib-tsureteku", title:"あいつも、連れてくし" },
+  { slug:"lib-yume", title:"夢の中では、走れるし" },
+  { slug:"mado-ni-nikukyu-stamp", title:"窓に、肉球スタンプ" },
+  { slug:"mikan-no-hako-saiko", title:"みかんの箱が、最高だし" },
+  { slug:"muchu-ninaruto-me-ga-mawaru", title:"夢中になると、目が回るし" },
+  { slug:"muffler-makaretashi", title:"マフラー、巻かれたし" },
+  { slug:"nabe-no-yuge-sugoku-nai", title:"鍋の湯気、すごくない？" },
+  { slug:"nande-konna-toko-ni", title:"なんでこんなとこに！？" },
+  { slug:"nengajo-boku-no-bun-wa", title:"年賀状、ボクの分は？" },
+  { slug:"neochi-sanbyo-mae", title:"寝落ち3秒前" },
+  { slug:"nisa-hajimeta", title:"NISA、はじめたし" },
+  { slug:"omochi-nobisugi", title:"おもち、のびすぎじゃない？" },
+  { slug:"orusuban-no-pro", title:"お留守番のプロ" },
+  { slug:"osanpo-ikitakunaishi", title:"おさんぽ、いきたくないし" },
+  { slug:"osoji-kara-kakurerushi", title:"大掃除から、かくれるし" },
+  { slug:"popcorn-ga-saki-ni-owatta", title:"ポップコーンが、先に終わったし" },
+  { slug:"rainen-no-mokuhyo-mo-tassei-shita", title:"来年の目標、もう達成した？" },
+  { slug:"santa-san-kita-mitai", title:"サンタさん、来たみたいだし" },
+  { slug:"seidenki-kowaku-nai", title:"静電気、こわくない？" },
+  { slug:"shippo-seijitsu", title:"しっぽは正直" },
+  { slug:"stove-no-mae-yuzureru", title:"ストーブの前、ゆずれる？" },
+  { slug:"tebukuro-doko-itta-no", title:"手袋、どこいったの？" },
+  { slug:"theme-asobi", title:"あそび・夢中" },
+  { slug:"theme-eiga", title:"映画の時間" },
+  { slug:"theme-ganbaru", title:"がんばる・挑戦" },
+  { slug:"theme-kisetsu", title:"季節と天気" },
+  { slug:"theme-mattari", title:"お昼寝・まったり" },
+  { slug:"theme-odekake", title:"おでかけ" },
+  { slug:"theme-ouchi", title:"おうち時間" },
+  { slug:"theme-tabemono", title:"たべもの" },
+  { slug:"tree-dare-ga-kazatta-no", title:"ツリー、だれが飾ったの？" },
+  { slug:"tv-mo-keshichauno", title:"テレビ、もう消しちゃうの？" },
+  { slug:"yukidaruma-dare-ni-niteru", title:"雪だるま、だれに似てる？" },
+  { slug:"yutanpo-wa-yuzuranai", title:"湯たんぽは、ゆずらない" }
+];
+function todaysRec(){
+  var now = new Date();
+  var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var ep = EPISODES[dayNum % EPISODES.length];
+  return { id:"rec_manga", key:"rec", ico:"⭐", name:"今日のおすすめ4コマ『" + ep.title + "』", target:1, reward:15, link:"https://pug-o.jp/manga/" + ep.slug + ".html", count:function(m){ return (m.pv && m.pv.rec) ? 1 : 0; } };
+}
 function todaysMissions(){
   var now = new Date();
   var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   var picks = [];
   [0, 2, 4].forEach(function(off){ picks.push(PV_MISSIONS[(dayNum + off) % PV_MISSIONS.length]); });
-  return FIXED_MISSIONS.concat(picks);
+  return FIXED_MISSIONS.concat([todaysRec()]).concat(picks);
 }
 var ALL_CLEAR_BONUS = 30;
 var STAMPS = [
