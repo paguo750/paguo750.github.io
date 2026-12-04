@@ -76,6 +76,11 @@
   .menu button { background: #fff; border: 2px solid #f0dfc2; border-radius: 14px; padding: 10px 4px; font-size: 13px; font-weight: bold; color: #7a5c3e; cursor: pointer; font-family: inherit; }
   .menu button.open { background: #ffb703; border-color: #ffb703; color: #4a3728; }
   .panel { margin-bottom: 8px; }
+.wishbar { background:#fff7ea; color:#4a3728; border:2px dashed #e8b4b8; border-radius:12px; padding:8px 12px; font-size:13px; margin:10px 0 2px; }
+#greatFx { display:none; position:absolute; inset:0; align-items:center; justify-content:center; font-size:30px; font-weight:bold; color:#e8873a; text-shadow:0 2px 0 #fff; z-index:5; pointer-events:none; }
+#choiceFx { display:none; position:fixed; inset:0; background:rgba(60,40,20,.45); z-index:50; align-items:center; justify-content:center; }
+#choiceFx .card { background:#fffaf0; color:#4a3728; border-radius:16px; padding:20px; max-width:320px; width:88%; text-align:center; }
+#choiceFx .card button { display:block; width:100%; margin:8px 0; padding:12px; font-size:15px; font-family:inherit; }
 </style>
 </head>
 <body>
@@ -92,6 +97,7 @@
   <div><span class="rainbow-badge" id="rainbowBadge">🌈 虹色ぱぐお！ぜんぶ絶好調だし！</span></div>
   <div class="tail" id="tailText">しっぽ：ぴこぴこ</div>
   <div class="zzz" id="zzzBox">💤 Zzz…</div>
+  <div id="greatFx">✨ 大成功！ ✨</div>
   <div id="outingBoard" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;font-size:17px;font-weight:bold;color:#7a6a9c;background:rgba(255,248,238,.55);z-index:4;text-align:center;">🚶 おでかけ中だし…<br><span id="outingLeft" style="font-size:13px;"></span></div>
   <div class="visitor" id="visitorBox" style="display:none;position:absolute;left:10px;bottom:8px;text-align:center;z-index:3;">
     <img id="visitorImg" src="assets/paguo-main.png" alt="フレンドのぱぐお" style="width:92px;border-radius:10px;">
@@ -118,6 +124,8 @@
   <div class="stat"><span class="label">❤️ なつき度 Lv.<span id="natsukiLv">1</span></span><div class="bar"><div class="fill-natsuki" id="barNatsuki"></div></div><span id="valNatsuki"></span></div>
   <div style="font-size:11px;color:#a08b76;text-align:right;" id="natsukiNote"></div>
 </div>
+
+<div class="wishbar" id="wishBar"></div>
 
 <div class="actions">
   <button id="btnFeed"><span class="ico">🍚</span>ごはん<span class="cd" id="cdFeed"></span></button>
@@ -147,6 +155,7 @@
   <button data-panel="panelRank">👑 ランキング</button>
   <button data-panel="panelAlbum">📸 アルバム</button>
   <button data-panel="panelCalendar">📅 出席簿</button>
+  <button data-panel="panelLines">💬 セリフ図鑑</button>
 </div>
 
 
@@ -167,6 +176,11 @@
 <div class="panel" id="panelCalendar" style="display:none;">
 <h2>📅 出席簿</h2>
 <div id="calBox"></div>
+</div>
+
+<div class="panel" id="panelLines" style="display:none;">
+<h2>💬 セリフ図鑑</h2>
+<div id="linesList"></div>
 </div>
 
 <div class="panel" id="panelAlbum" style="display:none;">
@@ -237,6 +251,11 @@
 <p class="note">試作版：データはこのブラウザに自動保存されるし。<br>なつき度は絶対に減らないし。離れてもぱぐおは弱らないし。</p>
 
 
+<div id="choiceFx"><div class="card"><div id="choiceTitle" style="font-weight:bold;margin-bottom:10px;"></div>
+<button onclick="chooseReward('coins')">🪙 コイン +60</button>
+<button onclick="chooseReward('food')">🍮 おやつ ランダム×2</button>
+<button onclick="chooseReward('heal')">💗 ごきげん全回復</button>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -477,7 +496,7 @@ function freshRally(){ return { period: rallyPeriod(), stamps:{}, bonus:false };
 function freshMissions(){ return { date:todayStr(), care:0, pet:0, play:0, food:0, pv:{}, claimed:{}, allClaimed:false }; }
 var COOLDOWNS = { feed:0, pet:0, play:30, sleep:300 }; // 分（ごはん・なでなではいつでもOK／お昼寝は5時間に1回）
 function defaultState(){
-  return { v:2, memories:[], memKeys:{}, wall:null, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
+  return { v:2, memories:[], memKeys:{}, wall:null, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
     owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", missions:freshMissions(),
     lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0 };
 }
@@ -624,6 +643,135 @@ function memOnce(key, text){
   var d = new Date();
   S.memories.push({ d: d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate(), text: text });
 }
+var RARE_LINES = [
+  { id:"rf1", kind:"feed", text:"んまっ…！今の、もう一回ほしいし。" },
+  { id:"rf2", kind:"feed", text:"ほっぺが落ちるって、こういうことだし。" },
+  { id:"rf3", kind:"feed", text:"今日のごはん、特別だし。…気のせいじゃないし。" },
+  { id:"rp1", kind:"pet", text:"そこ…！いちばん好きな所だし。" },
+  { id:"rp2", kind:"pet", text:"しっぽが止まらないし。勝手に動くし。" },
+  { id:"rp3", kind:"pet", text:"なでなで、極上だし。" },
+  { id:"rl1", kind:"play", text:"もう一回！もう一回だし！" },
+  { id:"rl2", kind:"play", text:"今のキャッチ、完璧だったし。" },
+  { id:"rl3", kind:"play", text:"遊ぶの、天才かもしれないし。" },
+  { id:"rs1", kind:"sleep", text:"すやぁ…（最高の寝顔だし）" },
+  { id:"rs2", kind:"sleep", text:"夢の中でも、しっぽ振ってるし。" },
+  { id:"rs3", kind:"sleep", text:"ぐっすり寝て、充電完了だし。" }
+];
+function onLevelUp(before, after){
+  toast("❤ なつき度が Lv." + after + " になったし！"); sfx("level");
+  if (!S.celebrated) S.celebrated = {};
+  var crossed = MILESTONES.filter(function(m){ return before < m.lv && after >= m.lv && !S.celebrated[m.lv]; });
+  if (crossed.length) {
+    var m = crossed[crossed.length - 1];
+    save();
+    setTimeout(function(){ showReward(m, false); }, 800);
+  } else if (!S.pendingChoice) {
+    S.pendingChoice = after;
+  }
+}
+function addNatsukiPts(n){
+  var before = natsukiLevel(S.natsuki);
+  S.natsuki += n; S.natsukiToday += n;
+  var after = natsukiLevel(S.natsuki);
+  if (after > before) onLevelUp(before, after);
+}
+function ensureWish(){
+  if (S.wish && S.wish.date === todayStr()) return S.wish;
+  var now = new Date();
+  var dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var pool = [];
+  ["hoshigaki","pudding","onigiri","milk","coffee"].forEach(function(fid){ pool.push({ type:"food", id:fid, n:1 }); });
+  pool.push({ type:"pet", n:3 });
+  pool.push({ type:"play", n:2 });
+  pool.push({ type:"feed", n:2 });
+  ITEMS.filter(function(i){ return i.type==="wear" && S.owned[i.id]; }).forEach(function(it){ pool.push({ type:"wear", id:it.id, n:1 }); });
+  var pick = pool[dayNum % pool.length];
+  S.wish = { date: todayStr(), type: pick.type, id: pick.id || null, n: pick.n, prog: 0, done: false };
+  return S.wish;
+}
+function wishText(w){
+  if (w.type === "food") { var it = ITEMS.filter(function(i){ return i.id===w.id; })[0]; return "今日は『" + (it ? it.name : "") + "』が食べたいし"; }
+  if (w.type === "wear") { var it2 = ITEMS.filter(function(i){ return i.id===w.id; })[0]; return "『" + (it2 ? it2.name : "") + "』を着てみたいし"; }
+  if (w.type === "pet") return "なでなで、いっぱいしてほしいし";
+  if (w.type === "play") return "今日はいっぱい遊びたいし";
+  return "ごはん、もりもり食べたいし";
+}
+function wishProgress(kind, id){
+  var w = ensureWish();
+  if (w.done) return;
+  var hit = false;
+  if (w.type === "food" && kind === "feed" && id === w.id) hit = true;
+  else if (w.type === "feed" && kind === "feed") hit = true;
+  else if (w.type === "pet" && kind === "pet") hit = true;
+  else if (w.type === "play" && kind === "play") hit = true;
+  else if (w.type === "wear" && kind === "wear" && id === w.id) hit = true;
+  if (!hit) return;
+  w.prog += 1;
+  if (w.prog >= w.n) {
+    w.done = true;
+    document.getElementById("speech").textContent = "お願い、叶えてくれたし…！うれしいし。大好きだし。";
+    toast("💭 お願い達成！なつき +5pt だし");
+    addNatsukiPts(5);
+  }
+  save();
+}
+function tryGreat(kind){
+  if (Math.random() >= 0.12) return;
+  var pool = RARE_LINES.filter(function(r){ return r.kind === kind; });
+  if (!pool.length) return;
+  var r = pool[Math.floor(Math.random()*pool.length)];
+  if (!S.lineBook) S.lineBook = {};
+  var isNew = !S.lineBook[r.id];
+  S.lineBook[r.id] = true;
+  S.gokigen = clamp(S.gokigen + 5);
+  document.getElementById("speech").textContent = r.text;
+  var fx = document.getElementById("greatFx");
+  if (fx) { fx.style.display = "flex"; setTimeout(function(){ fx.style.display = "none"; }, 1600); }
+  toast(isNew ? "✨ 大成功！レアセリフをセリフ図鑑に記録したし" : "✨ 大成功だし！");
+  sfx("coin");
+}
+function renderWish(){
+  var el = document.getElementById("wishBar");
+  if (!el) return;
+  var w = ensureWish();
+  el.textContent = w.done ? "💭 今日のお願い：叶えてもらったし！ありがとうだし ✓" : "💭 今日のお願い：" + wishText(w) + "（" + w.prog + " / " + w.n + "）";
+}
+function renderLines(){
+  var box = document.getElementById("linesList");
+  if (!box) return;
+  if (!S.lineBook) S.lineBook = {};
+  var got = RARE_LINES.filter(function(r){ return S.lineBook[r.id]; }).length;
+  var kindName = { feed:"ごはん", pet:"なでなで", play:"あそぶ", sleep:"お昼寝" };
+  var html = '<div class="item"><span class="info"><span class="name">集めたセリフ ' + got + ' / ' + RARE_LINES.length + '</span><br><span class="desc">お世話で「大成功」が出ると、特別なセリフが記録されるし。</span></span></div>';
+  RARE_LINES.forEach(function(r){
+    var has = !!S.lineBook[r.id];
+    html += '<div class="item"><span class="ico">' + (has ? "💬" : "🔒") + '</span><span class="info"><span class="name">' + (has ? r.text : "？？？") + '</span><br><span class="desc">' + kindName[r.kind] + 'の大成功で記録されるし</span></span></div>';
+  });
+  box.innerHTML = html;
+}
+function showChoiceIfPending(){
+  var fx = document.getElementById("choiceFx");
+  if (!fx) return;
+  if (S.pendingChoice) {
+    document.getElementById("choiceTitle").textContent = "❤ なつき Lv." + S.pendingChoice + " おめでとうだし！ご褒美を選んでほしいし";
+    fx.style.display = "flex";
+  } else fx.style.display = "none";
+}
+function chooseReward(type){
+  if (!S.pendingChoice) return;
+  S.pendingChoice = 0;
+  if (type === "coins") { S.coins += 60; toast("🪙 コイン +60 だし！"); }
+  else if (type === "food") {
+    var foods = ["hoshigaki","pudding","onigiri","milk","coffee"];
+    if (!S.foodStock) S.foodStock = {};
+    var names = [];
+    for (var i=0;i<2;i++){ var fid = foods[Math.floor(Math.random()*foods.length)]; S.foodStock[fid] = (S.foodStock[fid]||0)+1; var it = ITEMS.filter(function(x){ return x.id===fid; })[0]; names.push(it.ico + it.name); }
+    toast("🍮 おやつをもらったし：" + names.join("、"));
+  } else if (type === "heal") { S.gokigen = 100; toast("💗 ごきげん全回復だし！"); }
+  sfx("coin");
+  save(); render();
+}
+
 function say(kind){
   var arr = LINES[kind] || LINES.idle;
   var line = arr[Math.floor(Math.random()*arr.length)];
@@ -668,18 +816,9 @@ function accrueNatsuki(nowOverride){
   var before = natsukiLevel(S.natsuki);
   S.natsuki += add; S.natsukiToday += add;
   var after = natsukiLevel(S.natsuki);
-  if (after > before) {
-    toast("❤️ なつき度が Lv." + after + " になったし！特別アイテムをチェックだし。"); sfx("level");
-    if (!S.celebrated) S.celebrated = {};
-    var crossed = MILESTONES.filter(function(m){ return before < m.lv && after >= m.lv && !S.celebrated[m.lv]; });
-    if (crossed.length) {
-      var m = crossed[crossed.length - 1];
-      save();
-      setTimeout(function(){ showReward(m, false); }, 800);
-    }
-  }
+  if (after > before) onLevelUp(before, after);
 }
-function render(){ renderItems(); renderRank(); renderRepeat();
+function render(){ renderItems(); renderRank(); renderRepeat(); renderWish(); renderLines(); showChoiceIfPending();
   document.getElementById("coins").textContent = S.coins;
   document.getElementById("days").textContent = S.days;
   var map = [["Onaka",S.onaka],["Gokigen",S.gokigen],["Nemusa",S.nemusa]];
@@ -989,6 +1128,7 @@ function renderItems(){
     var id = b.getAttribute("data-equip");
     S.wearing = (S.wearing === id ? null : id);
     if (S.wearing === id) memOnce("first_wear", "初めての着せ替えをした日");
+    if (S.wearing === id) wishProgress("wear", id);
     save(); render(); bounce();
     if (S.wearing === id) { var it = ITEMS.filter(function(i){ return i.id===id; })[0]; document.getElementById("speech").textContent = it.name + "、似合うし？ しっぽは正直だし。"; }
   }); });
@@ -1009,6 +1149,8 @@ function feedWith(id){
   if (it.id === "hoshigaki") { document.getElementById("speech").textContent = "干し柿…そんなに好きじゃないし。（しっぽはぶんぶん揺れている）"; }
   else if (it.id === "coffee") { document.getElementById("speech").textContent = "に、にがいし…。でも、目がぱっちりだし。"; }
   else say("feed");
+  wishProgress("feed", it.id);
+  tryGreat("feed");
   toast(it.ico + " " + it.name + "をあげたし！");
   save(); render(); renderFood();
 }
@@ -1026,6 +1168,8 @@ function care(kind){
   var careNames = { pet:"初めてなでなでした日", play:"初めて一緒に遊んだ日", sleep:"初めてお昼寝させた日" };
   if (careNames[kind]) memOnce("first_" + kind, careNames[kind]);
   say(kind); bounce(); sfx("pop");
+  wishProgress(kind, null);
+  tryGreat(kind);
   if (Math.random() < (S.owned["aitsucushion"] ? 0.12 : 0.05)) { var ab = document.getElementById("aitsuBox"); ab.classList.add("show"); ab.classList.add("tappable"); ab.dataset.claimed = ""; memOnce("first_aitsu", "あいつが初めて遊びに来た日"); setTimeout(function(){ toast("あいつが遊びに来たし。タップしてみてほしいし。"); }, 350); }
   save(); render();
 }
