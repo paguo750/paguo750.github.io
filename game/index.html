@@ -247,6 +247,7 @@ var ITEMS = [
   { id:"pudding", ico:"🍮", name:"プリン", desc:"おやつ／ごきげんアップ", price:40, type:"food", onaka:15, gokigen:20 },
   { id:"onigiri", ico:"🍙", name:"おにぎり", desc:"おやつ／おなかしっかり", price:30, type:"food", onaka:25, gokigen:5 },
   { id:"milk", ico:"🥛", name:"ホットミルク", desc:"おやつ／ねむくなる", price:35, type:"food", onaka:10, gokigen:10, nemusa:20 },
+  { id:"coffee", ico:"☕", name:"めざましコーヒー", desc:"おやつ／ねむさが下がる", price:45, type:"food", onaka:0, gokigen:5, nemusa:-35 },
   { id:"ribbon", ico:"🎀", name:"赤いリボン", desc:"着せ替え", price:100, type:"wear", img:"assets/wear-ribbon.webp" },
   { id:"muffler", ico:"🧣", name:"マフラー", desc:"着せ替え／巻かれたし", price:150, type:"wear", img:"assets/wear-muffler.webp" },
   { id:"hat", ico:"👒", name:"麦わら帽子", desc:"着せ替え", price:200, type:"wear", img:"assets/wear-hat.webp" },
@@ -932,6 +933,7 @@ function feedWith(id){
   S.onaka = clamp(S.onaka + (it.onaka||0)); S.gokigen = clamp(S.gokigen + (it.gokigen||0)); S.nemusa = clamp(S.nemusa + (it.nemusa||0));
   bounce();
   if (it.id === "hoshigaki") { document.getElementById("speech").textContent = "干し柿…そんなに好きじゃないし。（しっぽはぶんぶん揺れている）"; }
+  else if (it.id === "coffee") { document.getElementById("speech").textContent = "に、にがいし…。でも、目がぱっちりだし。"; }
   else say("feed");
   toast(it.ico + " " + it.name + "をあげたし！");
   save(); render(); renderFood();
