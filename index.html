@@ -15,7 +15,7 @@
     <link rel="icon" href="images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <meta name="theme-color" content="#fff8cd" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261205c1" />
     <title>ぱぐお公式サイト｜ぱぐのしっぽ（4コマ漫画・LINEスタンプ・グッズ）</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7738139416541721" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -82,15 +82,6 @@
     </nav>
       </div>
 </div>
-<!-- ===== 今日のぱぐお（日替わり集約バンド） ===== -->
-<section class="block today-band" aria-labelledby="band-h" style="padding-top:30px">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="band-h">☀️ 今日のぱぐお</h2>
-      <p>今日の1話は、ここでそのまま読めます。お部屋の様子もここに届きます。</p>
-    </div>
-    <div class="band-grid">
-      <div class="band-main">
 <!-- TODAY:START -->
 <section class="cover-hero">
   <div class="wrap">
@@ -188,50 +179,7 @@
 })();
 </script>
 <!-- TODAY:END -->
-      </div>
-      <div class="band-side">
-        <div class="room-card">
-          <p class="room-tag">育成ゲーム「ぱぐおのお部屋」</p>
-          <p class="room-head">今のお部屋</p>
-          <div id="room-live"><p class="room-note">まだお部屋に行ったことがない端末では、はじめましての案内が出ます。</p></div>
-          <a class="btn btn-pink" href="game/">お部屋であそぶ →</a>
-        </div>
-        <div class="check-card">
-          <p class="check-head">今日のチェック</p>
-          <ul>
-            <li id="today-check-manga">今日の1話を選んでいます…</li>
-            <li id="today-check-room">お部屋のミッションは、お部屋で確認できます</li>
-            <li><a href="#season-h">12月の季節のおすすめ</a></li>
-            <li><a href="#news-h">新着・お知らせ</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-(function () {
-  try {
-    var raw = localStorage.getItem('paguo-ikusei-v1');
-    var el = document.getElementById('room-live');
-    if (!raw) {
-      el.innerHTML = '<p class="room-note">ぱぐおとまったり暮らす育成ゲーム。お世話と着せ替え収集が中心で、弱ったりはしません。まずは会いに行ってみて。</p>';
-      return;
-    }
-    var S = JSON.parse(raw);
-    var lv = Math.floor((S.natsuki || 0) / 25) + 1;
-    var today = new Date(Date.now() + 9 * 3600 * 1000);
-    var tstr = today.getUTCFullYear() + '-' + ('0' + (today.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + today.getUTCDate()).slice(-2);
-    var m = (S.missions && S.missions.date === tstr) ? S.missions : null;
-    var cleared = m ? Object.keys(m.claimed || {}).length : 0;
-    var html = '<p class="room-stats">なつき度 Lv.' + lv + ' ／ コイン ' + (S.coins || 0) + ' ／ お世話 ' + (S.days || 1) + '日目</p>';
-    html += '<p class="room-note">' + (m ? (m.allClaimed ? '今日のミッションは全クリア！ おつかれさま。' : '今日のミッション：' + cleared + '件クリア済み。続きはお部屋で。') : '今日のミッションは、まだこれから。お部屋で待ってるよ。') + '</p>';
-    el.innerHTML = html;
-    var cr = document.getElementById('today-check-room');
-    if (cr) cr.textContent = m ? ('お部屋：今日のミッション ' + cleared + '件クリア済み') : 'お部屋：今日のミッションはこれから';
-  } catch (e) { /* 読めない端末では案内のまま */ }
-})();
-</script>
+
 <!-- ===== 4コマ図書館（最優先の入口） ===== -->
       <section class="block" aria-labelledby="lib-h" style="padding-top:36px">
         <div class="wrap">
