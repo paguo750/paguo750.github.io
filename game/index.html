@@ -762,14 +762,21 @@ var RARE_LINES = [
   { id:"ri2", kind:"idle", text:"あいつが置いていったし…！" },
   { id:"ri3", kind:"idle", text:"ほしくず、きらきらだし…" }
 ];
+function grantMilestone(m){
+  S.coins += m.coins;
+  if (m.gift && !S.owned[m.gift]) S.owned[m.gift] = true;
+  if (!S.celebrated) S.celebrated = {};
+  S.celebrated[m.lv] = true;
+}
 function onLevelUp(before, after){
   gaEvent("level_up", { level: after });
   toast("❤ なつき度が Lv." + after + " になったし！"); sfx("level");
   if (!S.celebrated) S.celebrated = {};
   var crossed = MILESTONES.filter(function(m){ return before < m.lv && after >= m.lv && !S.celebrated[m.lv]; });
   if (crossed.length) {
+    crossed.forEach(grantMilestone);
     var m = crossed[crossed.length - 1];
-    save();
+    save(); render();
     setTimeout(function(){ showReward(m, false); }, 800);
   } else if (!S.pendingChoice) {
     S.pendingChoice = after;
@@ -1829,6 +1836,18 @@ if (S.loginBonusDay !== todayStr()) {
     (function(g, st){ setTimeout(function(){ toast("🔥 " + st + "日連続ログイン！ ご褒美 +" + g + "コインだし！"); sfx("coin"); }, 1500); })(_gift, _streak);
   }
 }
+// なつきご褒美の未受け取り分を補填（過去に到達したのに受け取れていなかった分）
+(function milestoneBackfill(){
+  if (!S.celebrated) S.celebrated = {};
+  var lv = natsukiLevel(S.natsuki);
+  var due = MILESTONES.filter(function(m){ return lv >= m.lv && !S.celebrated[m.lv]; });
+  if (due.length) {
+    var total = 0;
+    due.forEach(function(m){ total += m.coins; grantMilestone(m); });
+    save();
+    setTimeout(function(){ toast("🎁 過去のなつきご褒美を受け取ったし！ +" + total + "コイン" + (due.some(function(m){ return m.gift; }) ? " と限定アイテム" : "") + "だし！"); sfx("coin"); }, 2600);
+  }
+})();
 // いつでもコイン（回数制限なし）：他ページからのギフトリンク ?gift=NN&src=XX で何度でも受け取れる
 (function giftFromPage(){
   try {
