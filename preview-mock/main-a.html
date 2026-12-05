@@ -4,89 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>モック 本体A｜ぱぐのしっぽ デザイン案</title>
+<title>モック 本体A（寄せ切り版）｜ぱぐのしっぽ デザイン案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { background: #e8e4de; }
-  body { max-width: 480px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,.18); }
-  body { font-family: 'Noto Sans JP', sans-serif; color: #2b2118; background: #fffdf8; line-height: 1.6; }
+  body { max-width: 480px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,.18); font-family: 'Noto Sans JP', sans-serif; color: #2b2118; background: #fffdf8; line-height: 1.6; }
   .mock-note { background: #2b2118; color: #fff; font-size: 12px; text-align: center; padding: 8px 16px; letter-spacing: .08em; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 0; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px 0; }
   .logo { font-weight: 900; font-size: 20px; letter-spacing: .06em; }
-  .logo small { display: block; font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .32em; color: #c2607e; }
+  .logo small { display: block; font-family: 'Poppins', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: .34em; color: #c2607e; }
   nav { font-family: 'Poppins', sans-serif; font-size: 11px; letter-spacing: .18em; color: #8a7a68; }
-  .hero { padding: 64px 20px 72px; }
-  .kicker { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .24em; color: #c2607e; margin-bottom: 24px; }
-  .hero h1 { font-size: 40px; font-weight: 900; line-height: 1.25; letter-spacing: .04em; }
-  .hero h1 .thin { display: block; font-size: 20px; font-weight: 500; color: #8a7a68; margin-top: 16px; letter-spacing: .08em; }
-  .hero-img { margin: 48px -20px 0; }
+  .kicker { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .26em; color: #c2607e; margin-bottom: 28px; }
+  .hero { padding: 88px 20px 96px; }
+  .hero h1 { font-size: 46px; font-weight: 900; line-height: 1.28; letter-spacing: .03em; }
+  .hero h1 .en { font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .hero .sub { font-size: 15px; font-weight: 500; color: #8a7a68; letter-spacing: .08em; margin-top: 32px; line-height: 1.9; }
+  .hero-img { margin: 0; }
   .hero-img img { width: 100%; display: block; }
-  .stats { display: flex; gap: 32px; padding: 0 20px 64px; }
-  .stat .num { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600; line-height: 1; }
-  .stat .num span { font-size: 14px; }
-  .stat .lab { font-size: 12px; color: #8a7a68; letter-spacing: .1em; margin-top: 8px; }
-  section { padding: 64px 20px; }
+  .hero-img figcaption { padding: 14px 20px 0; font-family: 'Poppins', sans-serif; font-size: 11px; letter-spacing: .16em; color: #8a7a68; }
+  section { padding: 96px 20px; }
   section.alt { background: #faf3e7; }
-  .sec-kicker { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .24em; color: #c2607e; margin-bottom: 16px; }
-  h2 { font-size: 28px; font-weight: 900; line-height: 1.35; letter-spacing: .04em; margin-bottom: 16px; }
-  .lead { font-size: 15px; color: #5c4f42; margin-bottom: 40px; }
-  .covers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .cover { text-decoration: none; color: inherit; }
-  .cover img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; box-shadow: 0 6px 15px rgba(0,0,0,.15); display: block; }
-  .cover .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #c2607e; margin: 14px 0 4px; }
-  .cover .ttl { font-size: 16px; font-weight: 700; line-height: 1.45; }
-  .more { display: block; text-align: center; margin-top: 48px; font-family: 'Poppins', sans-serif; font-size: 13px; letter-spacing: .18em; color: #2b2118; text-decoration: none; border: 1px solid #2b2118; padding: 16px; border-radius: 999px; }
-  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .shelf a { text-decoration: none; color: inherit; font-size: 11px; font-weight: 500; line-height: 1.4; }
-  .shelf img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; box-shadow: 0 6px 15px rgba(0,0,0,.12); display: block; margin-bottom: 6px; }
-  footer { padding: 64px 20px 48px; font-size: 12px; color: #8a7a68; letter-spacing: .08em; }
+  .sec-kicker { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .26em; color: #c2607e; margin-bottom: 20px; }
+  h2 { font-size: 30px; font-weight: 900; line-height: 1.4; letter-spacing: .04em; }
+  .statement { font-size: 21px; font-weight: 700; line-height: 2.0; letter-spacing: .04em; margin-top: 8px; }
+  .statement .big { font-family: 'Poppins', sans-serif; font-size: 44px; font-weight: 700; color: #c2607e; vertical-align: -6px; }
+  .covers { margin-top: 56px; }
+  .cover-main { display: block; text-decoration: none; color: inherit; margin-bottom: 48px; }
+  .cover-main img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; box-shadow: 0 6px 15px rgba(0,0,0,.15); }
+  .cover-main .tag { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .22em; color: #c2607e; margin-top: 20px; }
+  .cover-main .ttl { font-size: 22px; font-weight: 900; margin-top: 6px; }
+  .cover-main .hook { font-size: 14px; color: #8a7a68; margin-top: 6px; }
+  .cover-sub { display: flex; gap: 16px; text-decoration: none; color: inherit; align-items: center; }
+  .cover-sub img { width: 132px; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 15px rgba(0,0,0,.12); }
+  .cover-sub .tag { font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .22em; color: #c2607e; }
+  .cover-sub .ttl { font-size: 16px; font-weight: 700; margin-top: 4px; line-height: 1.5; }
+  .more { display: block; text-align: center; margin-top: 64px; font-family: 'Poppins', sans-serif; font-size: 13px; letter-spacing: .2em; color: #2b2118; text-decoration: none; border: 1px solid #2b2118; padding: 18px; border-radius: 999px; }
+  .room-img img { width: 100%; display: block; box-shadow: 0 6px 15px rgba(0,0,0,.15); }
+  .room-nums { display: flex; gap: 36px; margin-top: 40px; }
+  .room-nums .num { font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 600; line-height: 1; }
+  .room-nums .lab { font-size: 12px; color: #8a7a68; letter-spacing: .1em; margin-top: 8px; }
+  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+  .shelf img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; box-shadow: 0 6px 15px rgba(0,0,0,.12); }
+  footer { padding: 72px 20px 56px; }
+  footer .f-logo { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .3em; color: #8a7a68; }
+  footer p { font-size: 12px; color: #8a7a68; letter-spacing: .08em; margin-top: 12px; }
 </style>
 </head>
 <body>
-<div class="mock-note">DESIGN MOCK — 本体 案A「大きなコピーと余白」／ 実装前の検討用</div>
+<div class="mock-note">DESIGN MOCK — 本体 案A（寄せ切り版）／ 実装前の検討用</div>
 <header>
   <div class="logo">ぱぐのしっぽ<small>PUG-O.JP</small></div>
   <nav>LIBRARY&nbsp;&nbsp;ROOM&nbsp;&nbsp;GOODS</nav>
 </header>
 
 <div class="hero">
-  <p class="kicker">EVERY DAY, TWO STORIES</p>
-  <h1>まいにち、<br>ぱぐおと2話。<span class="thin">4コマ図書館と、育成ゲーム「お部屋」のホームページ</span></h1>
-  <div class="hero-img"><img src="https://pug-o.jp/manga/images/yutanpo-wa-yuzuranai-cover.webp" alt="今日の話の表紙"></div>
+  <p class="kicker">A PUG, EVERY DAY</p>
+  <h1>まいにち、<br>ぱぐおと<br>2話。</h1>
+  <p class="sub">パグのキャラクター「ぱぐお」の4コマ図書館と、<br>育成ゲーム「ぱぐおのお部屋」。</p>
 </div>
 
-<div class="stats">
-  <div class="stat"><div class="num">168<span>話</span></div><div class="lab">4コマ図書館</div></div>
-  <div class="stat"><div class="num">2<span>回/日</span></div><div class="lab">朝6時・夜6時に新作</div></div>
-  <div class="stat"><div class="num">7<span>サイト</span></div><div class="lab">姉妹サイト</div></div>
-</div>
+<figure class="hero-img">
+  <img src="https://pug-o.jp/manga/images/yutanpo-wa-yuzuranai-cover.webp" alt="今日の話の表紙">
+  <figcaption>TODAY'S STORY — 「湯たんぽは、ゆずらない」</figcaption>
+</figure>
+
+<section>
+  <p class="sec-kicker">ABOUT</p>
+  <p class="statement">図書館には、いま <span class="big">168</span> 話。<br>朝6時と夜6時、毎日 <span class="big">2</span> 話ずつ増えていく。<br>SNSより1日早く、ここで読める。</p>
+</section>
 
 <section class="alt">
   <p class="sec-kicker">TODAY'S STORIES</p>
   <h2>今日の2話</h2>
-  <p class="lead">図書館から今日の表紙に選びました。SNSより1日早く、ここで先行公開しています。</p>
   <div class="covers">
-    <a class="cover" href="#"><img src="https://pug-o.jp/manga/images/kotatsu-kara-derarenai-cover.webp" alt=""><span class="tag">朝の話</span><div class="ttl">「こたつから出られない」</div></a>
-    <a class="cover" href="#"><img src="https://pug-o.jp/manga/images/hatsuyuki-samuishi-cover.webp" alt=""><span class="tag">夕の話</span><div class="ttl">「はつ雪、さむいし」</div></a>
+    <a class="cover-main" href="#">
+      <img src="https://pug-o.jp/manga/images/kotatsu-kara-derarenai-cover.webp" alt="">
+      <div class="tag">MORNING — 朝の話</div>
+      <div class="ttl">「こたつから出られない」</div>
+      <p class="hook">出る理由より、出ない理由のほうが多い日もある。</p>
+    </a>
+    <a class="cover-sub" href="#">
+      <img src="https://pug-o.jp/manga/images/hatsuyuki-samuishi-cover.webp" alt="">
+      <div><div class="tag">EVENING — 夕の話</div><div class="ttl">「はつ雪、さむいし」</div></div>
+    </a>
   </div>
   <a class="more" href="#">READ IN LIBRARY →</a>
 </section>
 
 <section>
+  <p class="sec-kicker">THE ROOM</p>
+  <h2>お部屋の窓</h2>
+  <div class="room-img" style="margin-top:40px"><img src="https://pug-o.jp/images/paguo-main.png" alt="お部屋のぱぐお"></div>
+  <div class="room-nums">
+    <div><div class="num">Lv.4</div><div class="lab">なつき度</div></div>
+    <div><div class="num">128</div><div class="lab">コイン</div></div>
+    <div><div class="num">12</div><div class="lab">お世話日数</div></div>
+  </div>
+  <a class="more" href="#">VISIT THE ROOM →</a>
+</section>
+
+<section class="alt">
   <p class="sec-kicker">LIBRARY SHELF</p>
-  <h2>本棚から選ぶ</h2>
+  <h2>本棚</h2>
   <div class="shelf">
-    <a href="#"><img src="https://pug-o.jp/manga/images/santa-san-kita-mitai-cover.webp" alt="">サンタさん、来たみたいだし</a>
-    <a href="#"><img src="https://pug-o.jp/manga/images/muffler-makaretashi-cover.webp" alt="">マフラー、巻かれたし</a>
-    <a href="#"><img src="https://pug-o.jp/manga/images/tree-dare-ga-kazatta-no-cover.webp" alt="">ツリー、だれが飾ったの？</a>
-    <a href="#"><img src="https://pug-o.jp/manga/images/omochi-nobisugi-cover.webp" alt="">おもち、のびすぎじゃない？</a>
-    <a href="#"><img src="https://pug-o.jp/manga/images/nengajo-boku-no-bun-wa-cover.webp" alt="">年賀状、ボクの分は？</a>
-    <a href="#"><img src="https://pug-o.jp/manga/images/furokyan-cover.webp" alt="">風呂キャン</a>
+    <img src="https://pug-o.jp/manga/images/santa-san-kita-mitai-cover.webp" alt="">
+    <img src="https://pug-o.jp/manga/images/muffler-makaretashi-cover.webp" alt="">
+    <img src="https://pug-o.jp/manga/images/tree-dare-ga-kazatta-no-cover.webp" alt="">
+    <img src="https://pug-o.jp/manga/images/omochi-nobisugi-cover.webp" alt="">
+    <img src="https://pug-o.jp/manga/images/nengajo-boku-no-bun-wa-cover.webp" alt="">
+    <img src="https://pug-o.jp/manga/images/furokyan-cover.webp" alt="">
   </div>
 </section>
 
-<footer>PUG-O.JP — ぱぐのしっぽ（モック）</footer>
+<footer>
+  <div class="f-logo">PUG-O.JP</div>
+  <p>ぱぐのしっぽ — ぱぐおのホームページ（モック）</p>
+</footer>
 </body>
 </html>
