@@ -541,7 +541,7 @@ var COOLDOWNS = { feed:0, pet:0, play:30, sleep:180 }; // 分（ごはん・な�
 function defaultState(){
   return { v:2, memories:[], memKeys:{}, wall:null, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
     owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", missions:freshMissions(),
-    lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0, randomJumps:0, gachaCount:0 };
+    lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0, randomJumps:0, gachaCount:0, lastStartDay:"" };
 }
 function cooldownLeft(kind){
   if (!S.lastCare) return 0;
@@ -1423,7 +1423,7 @@ document.getElementById("btnExport").addEventListener("click", function(){
   var qrImg = document.getElementById("codeQr");
   qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(location.origin + location.pathname + "#code=" + encodeURIComponent(fullCode));
   qrImg.style.display = "block";
-  gaEvent("save_code_issued", {});
+  gaEvent("save_code_issued", {}); gaEvent("save_done", {});
   toast("あいことばを発行したし。メモしておくし。");
 });
 document.getElementById("btnImport").addEventListener("click", function(){
@@ -1536,8 +1536,8 @@ if (S.loginBonusDay !== todayStr()) {
 save(); render();
 
 if (S.souvenirNote) { toast(S.souvenirNote); document.getElementById("speech").textContent = "ただいまだし。お土産あるし。"; S.souvenirNote = null; save(); }
-if (isNewPlayer) gaEvent("game_start", {});
-setTimeout(function(){ gaEvent("session_5min", {}); }, 5*60*1000);
+if (S.lastStartDay !== todayStr()) { S.lastStartDay = todayStr(); save(); gaEvent("game_start", { first_time: !!isNewPlayer }); }
+setTimeout(function(){ gaEvent("session_5min", {}); gaEvent("play_5min", {}); }, 5*60*1000);
 if (!S.guideSeen) {
   S.guideSeen = true; save();
   var gp = document.getElementById("panelGuide");
