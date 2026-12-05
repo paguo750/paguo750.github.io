@@ -34,7 +34,6 @@
   .room-window.night::before { background:#f5eeda; box-shadow: 30px 30px 0 -8px #ffffff, 8px 44px 0 -9px #ffffff; }
   .room-rug { position:absolute; bottom:34px; left:50%; transform:translateX(-50%); width:62%; height:30px; border-radius:50%; background:#f6c9d4; border:3px solid #eda9bc; z-index:0; }
   .room-floor { position:absolute; left:4px; right:4px; bottom:2px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:0 2px; font-size:32px; line-height:1.05; z-index:1; pointer-events:none; }
-  .room-items { display:none; }
   .paguo-wrap { z-index:1; }
   .tail, .rainbow-badge { position:relative; z-index:1; }
 
@@ -122,7 +121,6 @@
   <div class="room-items" id="roomItems"></div>
   <div class="room-window" id="roomWindow"></div>
   <div class="room-rug"></div>
-  <div class="room-floor" id="roomFloor"></div>
   <div class="paguo-wrap" id="paguoWrap">
     <img src="assets/paguo-main.png" alt="ぱぐお" id="paguoImg">
     <div class="wear" id="wearSlot"></div>
@@ -909,7 +907,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
   roomEl.style.background = isRainbow ? "" : (WALL_BG[S.wall] || "");
   document.getElementById("rainbowBadge").classList.toggle("show", isRainbow);
   document.getElementById("wearSlot").textContent = (wear && !wear.img) ? wear.ico : "";
-  document.getElementById("roomFloor").textContent = ITEMS.filter(function(i){ return i.type==="room" && S.owned[i.id]; }).map(function(i){ return i.ico; }).join(" ");
+  document.getElementById("roomItems").textContent = ITEMS.filter(function(i){ return i.type==="room" && S.owned[i.id]; }).map(function(i){ return i.ico; }).join(" ");
   var winEl = document.getElementById("roomWindow"); if (winEl) winEl.classList.toggle("night", S.wall === "wallnight");
   var deco = document.getElementById("aitsuDeco"); if (deco) deco.style.display = S.owned["aitsuribbon"] ? "block" : "none";
   renderVisitor(); renderOuting();
