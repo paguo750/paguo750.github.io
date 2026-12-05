@@ -372,3 +372,32 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 .pillar-go { display: block; font-weight: 700; color: #cf6280; padding: 6px 20px 18px; }
 .pillar-game .pillar-go { color: #a86f1c; }
 .entrance .e-thumb { width: 100%; height: 110px; object-fit: cover; display: block; border-radius: 12px; margin-bottom: 10px; }
+
+/* ===== top redesign 2026-12-05 stage 2: 今日のぱぐおバンド＋絵本の質感 ===== */
+.today-band { background: #fffaf3; border-top: 2px dashed #ecd9a8; border-bottom: 2px dashed #ecd9a8; }
+.band-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) { .band-grid { grid-template-columns: 1.5fr 1fr; } }
+.reader-card { background: #fff; border: 1px solid #f0d9de; border-radius: 20px; padding: 20px 18px; box-shadow: 0 2px 5px rgba(120,60,70,.07), 0 16px 34px rgba(120,60,70,.09); color: #26231f; }
+.reader-date { margin: 0 0 4px; font-size: .86rem; color: #b06a28; font-weight: 700; letter-spacing: .05em; }
+.reader-reason { margin: 0 0 12px; line-height: 1.9; font-size: .92rem; }
+.reader-img { width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto; border-radius: 12px; border: 1px solid #eee2da; }
+.reader-title { text-align: center; font-weight: 800; font-size: 1.08rem; margin: 12px 0 10px; }
+.reader-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.reader-btn { background: #fdf3e3; border: 1px solid #ecd9a8; color: #7a5210; font-weight: 700; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: .9rem; }
+.reader-page-link { font-size: .88rem; color: #cf6280; font-weight: 700; }
+.reader-next-big { display: block; width: 100%; margin-top: 14px; background: #cf6280; color: #fff; border: none; font-weight: 800; font-size: 1rem; border-radius: 999px; padding: 13px 10px; cursor: pointer; }
+.reader-count { text-align: center; font-size: .78rem; color: #8a6d72; margin: 10px 0 0; }
+.band-side { display: flex; flex-direction: column; gap: 14px; }
+.room-card { background: linear-gradient(135deg, #fff3d6, #ffe9a8); border: 2px solid #ecd9a8; border-radius: 20px; padding: 20px 22px; color: #4a3728; }
+.room-tag { font-size: .74rem; font-weight: 700; letter-spacing: .08em; margin: 0 0 4px; color: #a86f1c; }
+.room-head { font-size: 1.3rem; font-weight: 800; margin: 0 0 10px; }
+.room-stats { font-weight: 700; margin: 0 0 6px; }
+.room-note { line-height: 1.85; margin: 0 0 14px; font-size: .92rem; }
+.check-card { background: #fff; border: 1px solid #f0d9de; border-radius: 20px; padding: 18px 22px; color: #4a3436; }
+.check-head { font-weight: 800; margin: 0 0 8px; }
+.check-card ul { margin: 0; padding-left: 1.2em; line-height: 2; font-size: .92rem; }
+.footer-cols { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 10px 0 4px; }
+@media (min-width: 760px) { .footer-cols { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
+.footer-col { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.footer-col-head { font-weight: 800; margin: 0 0 4px; }
+.footer-col a { text-decoration: none; }

@@ -80,24 +80,111 @@
     <nav class="jump-nav jump-nav-light">
       <a href="#lib-h">4コマ図書館</a><a href="game/">お部屋であそぶ</a><a href="#news-h">新着・お知らせ</a><a href="#sisters-h">姉妹サイト</a><a href="products/">グッズ・スタンプ</a>
     </nav>
-    <div class="pillars">
-      <a class="pillar pillar-game" href="game/">
-        <img src="images/paguo-main.png" alt="伏せてくつろぐパグのキャラクター「ぱぐお」">
-        <span class="pillar-tag">育成ゲーム</span>
-        <span class="pillar-head">ぱぐおのお部屋</span>
-        <span class="pillar-desc">ぱぐおとまったり暮らす育成ゲーム。お世話と着せ替え収集が中心で、弱ったりはしないから、たまに会いに来るだけでも大丈夫。デイリーミッションでコインを貯めて、アイテムを集めよう。</span>
-        <span class="pillar-go">お部屋であそぶ →</span>
-      </a>
-      <a class="pillar pillar-lib" href="manga/">
-        <img src="images/4koma-01.jpg" alt="ぱぐおの4コマ漫画">
-        <span class="pillar-tag">4コマ漫画の本館</span>
-        <span class="pillar-head">ぱぐおの4コマ図書館</span>
-        <span class="pillar-desc">全168話をまとめて読める本館。新作はSNSより<strong>1日早く先行公開</strong>しています。毎朝6時と夕方6時に追加。</span>
-        <span class="pillar-go">図書館で読む →</span>
-      </a>
+      </div>
+</div>
+<!-- ===== 今日のぱぐお（日替わり集約バンド） ===== -->
+<section class="block today-band" aria-labelledby="band-h" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="band-h">☀️ 今日のぱぐお</h2>
+      <p>今日の1話は、ここでそのまま読めます。お部屋の様子もここに届きます。</p>
+    </div>
+    <div class="band-grid">
+      <div class="band-main">
+<!-- TODAY:START -->
+      <!-- ===== 今日の1話リーダー（枠は自動生成・選択はブラウザ側JS） ===== -->
+      <div class="reader-card">
+        <p class="reader-date" id="reader-date"></p>
+        <p class="reader-reason" id="reader-reason"></p>
+        <img class="reader-img" id="reader-img" alt="">
+        <p class="reader-title" id="reader-title"></p>
+        <div class="reader-nav">
+          <button type="button" class="reader-btn" id="reader-prev">← 前の話</button>
+          <a class="reader-page-link" id="reader-page-link" href="manga/">この話のページへ</a>
+          <button type="button" class="reader-btn" id="reader-next">次の話 →</button>
+        </div>
+        <button type="button" class="reader-next-big" id="reader-next-big">読み終わったら、次の話を読む →</button>
+        <p class="reader-count" id="reader-count"></p>
+      </div>
+      <script src="manga/today-data.js"></script>
+      <script src="manga/today-pick.js"></script>
+      <script>
+      (function () {
+        if (!window.PaguoToday || !window.PAGUO_TODAY_DATA) return;
+        var eps = window.PAGUO_TODAY_DATA.episodes || [];
+        if (!eps.length) return;
+        var now = new Date(Date.now() + 9 * 3600 * 1000);
+        var r = PaguoToday.pick(window.PAGUO_TODAY_DATA, now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCDay());
+        if (!r) return;
+        var idx = eps.indexOf(r.ep);
+        if (idx < 0) idx = 0;
+        var todayIdx = idx;
+        var WD = ['日', '月', '火', '水', '木', '金', '土'];
+        document.getElementById('reader-date').textContent = (now.getUTCMonth() + 1) + '月' + now.getUTCDate() + '日（' + WD[now.getUTCDay()] + '）の1話';
+        function show(i) {
+          idx = (i + eps.length) % eps.length;
+          var ep = eps[idx];
+          var img = document.getElementById('reader-img');
+          img.src = 'manga/images/' + ep.slug + '.webp';
+          img.alt = 'ぱぐおの4コマ「' + ep.title + '」';
+          document.getElementById('reader-title').textContent = '「' + ep.title + '」';
+          document.getElementById('reader-reason').textContent = idx === todayIdx ? r.reason : (ep.hook || '');
+          document.getElementById('reader-page-link').href = 'manga/' + ep.slug + '.html';
+          document.getElementById('reader-count').textContent = '図書館の ' + eps.length + ' 話から（全168話は図書館で）';
+          var tc = document.getElementById('today-check-manga');
+          if (tc && idx === todayIdx) tc.textContent = '今日の1話は「' + ep.title + '」';
+        }
+        document.getElementById('reader-prev').addEventListener('click', function () { show(idx - 1); });
+        document.getElementById('reader-next').addEventListener('click', function () { show(idx + 1); });
+        document.getElementById('reader-next-big').addEventListener('click', function () { show(idx + 1); document.getElementById('reader-img').scrollIntoView({ block: 'center' }); });
+        show(idx);
+      })();
+      </script>
+      <!-- TODAY:END -->
+      </div>
+      <div class="band-side">
+        <div class="room-card">
+          <p class="room-tag">育成ゲーム「ぱぐおのお部屋」</p>
+          <p class="room-head">今のお部屋</p>
+          <div id="room-live"><p class="room-note">まだお部屋に行ったことがない端末では、はじめましての案内が出ます。</p></div>
+          <a class="btn btn-pink" href="game/">お部屋であそぶ →</a>
+        </div>
+        <div class="check-card">
+          <p class="check-head">今日のチェック</p>
+          <ul>
+            <li id="today-check-manga">今日の1話を選んでいます…</li>
+            <li id="today-check-room">お部屋のミッションは、お部屋で確認できます</li>
+            <li><a href="#season-h">12月の季節のおすすめ</a></li>
+            <li><a href="#news-h">新着・お知らせ</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
-</div>
+</section>
+<script>
+(function () {
+  try {
+    var raw = localStorage.getItem('paguo-ikusei-v1');
+    var el = document.getElementById('room-live');
+    if (!raw) {
+      el.innerHTML = '<p class="room-note">ぱぐおとまったり暮らす育成ゲーム。お世話と着せ替え収集が中心で、弱ったりはしません。まずは会いに行ってみて。</p>';
+      return;
+    }
+    var S = JSON.parse(raw);
+    var lv = Math.floor((S.natsuki || 0) / 25) + 1;
+    var today = new Date(Date.now() + 9 * 3600 * 1000);
+    var tstr = today.getUTCFullYear() + '-' + ('0' + (today.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + today.getUTCDate()).slice(-2);
+    var m = (S.missions && S.missions.date === tstr) ? S.missions : null;
+    var cleared = m ? Object.keys(m.claimed || {}).length : 0;
+    var html = '<p class="room-stats">なつき度 Lv.' + lv + ' ／ コイン ' + (S.coins || 0) + ' ／ お世話 ' + (S.days || 1) + '日目</p>';
+    html += '<p class="room-note">' + (m ? (m.allClaimed ? '今日のミッションは全クリア！ おつかれさま。' : '今日のミッション：' + cleared + '件クリア済み。続きはお部屋で。') : '今日のミッションは、まだこれから。お部屋で待ってるよ。') + '</p>';
+    el.innerHTML = html;
+    var cr = document.getElementById('today-check-room');
+    if (cr) cr.textContent = m ? ('お部屋：今日のミッション ' + cleared + '件クリア済み') : 'お部屋：今日のミッションはこれから';
+  } catch (e) { /* 読めない端末では案内のまま */ }
+})();
+</script>
 <!-- ===== 4コマ図書館（最優先の入口） ===== -->
       <section class="block" aria-labelledby="lib-h" style="padding-top:36px">
         <div class="wrap">
@@ -135,21 +222,7 @@
         </div>
       </section>
 
-      <!-- TODAY:START -->
-      <!-- ===== 今日の1話（枠は自動生成・選択はブラウザ側JS） ===== -->
-      <section class="block" aria-labelledby="today-h" style="padding-top:36px">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2 id="today-h">☀️ 今日の1話</h2>
-            <p>今日という日にぴったりの4コマを、1話だけ選んだよ。日付が変わると切り替わるよ。</p>
-          </div>
-          <div id="paguo-today-top"></div>
-        </div>
-      </section>
-      <script src="manga/today-data.js"></script>
-      <script src="manga/today-pick.js"></script>
-      <script>if (window.PaguoToday) { PaguoToday.render(document.getElementById('paguo-today-top'), 'manga/'); }</script>
-      <!-- TODAY:END -->
+      
 
       <!-- ===== ぱぐおの紹介（短く） ===== -->
       <section class="block" aria-labelledby="intro-h">
@@ -508,11 +581,33 @@
 
     <footer class="site">
       <div class="wrap">
-        <div class="footer-in">
-          <span class="footer-brand">ぱぐのしっぽ</span>
-          <span>pug-o.jp ― ぱぐおのホームページ</span>
-          <span>姉妹サイト：<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">お風呂でぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a></span>
-          <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span class="footer-brand">ぱぐのしっぽ</span>
+            <span>pug-o.jp ― ぱぐおのホームページ</span>
+            <span>© 2026 ぱぐお（ぱぐのしっぽ）</span>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-head">二本柱</p>
+            <a href="manga/">ぱぐおの4コマ図書館</a>
+            <a href="game/">ぱぐおのお部屋（育成ゲーム）</a>
+            <a href="products/">グッズ・LINEスタンプ</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-head">姉妹サイト</p>
+            <a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a>
+            <a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a>
+            <a href="https://invest.pug-o.jp/">投資のしっぽ</a>
+            <a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a>
+            <a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a>
+            <a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-head">公式</p>
+            <a href="https://lin.ee/oo0LmqKr">ぱぐお公式LINE（友だち追加）</a>
+            <a href="paguo/">ぱぐおについて</a>
+            <a href="paguo/world.html">ぱぐおの世界と設定</a>
+          </div>
         </div>
         <nav class="foot" aria-label="フッターメニュー">
 <a href="./">トップ</a>
