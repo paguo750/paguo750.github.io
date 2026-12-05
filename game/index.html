@@ -553,9 +553,12 @@ function fmtLeft(ms){
   if (m >= 60) return Math.floor(m/60) + "時間" + (m%60 ? (m%60)+"分" : "");
   return m + "分";
 }
+function gaEvent(n, p){ try { if (window.gtag) gtag("event", n, p || {}); } catch(e) {} }
+var isNewPlayer = false;
 var S = defaultState();
 try {
   var raw = localStorage.getItem(SAVE_KEY);
+  isNewPlayer = !raw;
   if (raw) { S = mergeSave(JSON.parse(raw)); }
 } catch(e) {}
 // ステータスの時間変化（1時間あたり：おなか-20／ごきげん-12／ねむさ+16、下限・上限あり・ペナルティなし）
@@ -701,6 +704,7 @@ var RARE_LINES = [
   { id:"rs3", kind:"sleep", text:"ぐっすり寝て、充電完了だし。" }
 ];
 function onLevelUp(before, after){
+  gaEvent("level_up", { level: after });
   toast("❤ なつき度が Lv." + after + " になったし！"); sfx("level");
   if (!S.celebrated) S.celebrated = {};
   var crossed = MILESTONES.filter(function(m){ return before < m.lv && after >= m.lv && !S.celebrated[m.lv]; });
@@ -1082,11 +1086,13 @@ function claimMission(id){
   if (id === "__all") {
     if (S.missions.allClaimed) return;
     S.missions.allClaimed = true; S.coins += ALL_CLEAR_BONUS;
+    gaEvent("mission_complete", { mission_id: "all_clear" });
     toast("🎁 全クリアボーナス +" + ALL_CLEAR_BONUS + "コインだし！");
   } else {
     var ms = todaysMissions().filter(function(x){ return x.id===id; })[0];
     if (!ms || S.missions.claimed[id] || ms.count(S.missions) < ms.target) return;
     S.missions.claimed[id] = true; S.coins += ms.reward;
+    gaEvent("mission_complete", { mission_id: id });
     toast("📋 ミッションクリア！ +" + ms.reward + "コインだし。");
   }
   save(); render();
@@ -1187,6 +1193,7 @@ function feedWith(id){
   S.foodStock[id] -= 1;
   if (!S.lastCare) S.lastCare = { feed:0, pet:0, play:0, sleep:0 };
   S.lastCare.feed = Date.now();
+  gaEvent("care_action", { action: "feed", item: id });
   if (S.missions) S.missions.care += 1;
   S.onaka = clamp(S.onaka + (it.onaka||0)); S.gokigen = clamp(S.gokigen + (it.gokigen||0)); S.nemusa = clamp(S.nemusa + (it.nemusa||0));
   bounce();
@@ -1204,6 +1211,7 @@ function care(kind){
   if (left > 0) { toast("まだだし…あと " + fmtLeft(left) + " だし。"); return; }
   if (!S.lastCare) S.lastCare = { feed:0, pet:0, play:0, sleep:0 };
   S.lastCare[kind] = Date.now();
+  gaEvent("care_action", { action: kind });
   if (S.missions) { S.missions.care += 1; if (kind === "pet") S.missions.pet += 1; if (kind === "play") S.missions.play += 1; }
   if (kind === "feed") { S.onaka = clamp(S.onaka+25); S.gokigen = clamp(S.gokigen+5); }
   if (kind === "pet") { S.gokigen = clamp(S.gokigen+1); }
@@ -1308,6 +1316,7 @@ function pullGacha(){
   if (!inTier.length) inTier = pool;
   var it = inTier[Math.floor(Math.random() * inTier.length)];
   var isNew = !S.owned[it.id];
+  gaEvent("gacha_pull", { rarity: itemRare(it), item_id: it.id, is_new: isNew });
   var back = 0;
   if (isNew) { S.owned[it.id] = true; memOnce("gacha", "はじめてガチャを引いた"); }
   else { back = DUPE_BACK[itemRare(it)] || 5; S.coins += back; }
@@ -1414,6 +1423,7 @@ document.getElementById("btnExport").addEventListener("click", function(){
   var qrImg = document.getElementById("codeQr");
   qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(location.origin + location.pathname + "#code=" + encodeURIComponent(fullCode));
   qrImg.style.display = "block";
+  gaEvent("save_code_issued", {});
   toast("あいことばを発行したし。メモしておくし。");
 });
 document.getElementById("btnImport").addEventListener("click", function(){
@@ -1526,6 +1536,8 @@ if (S.loginBonusDay !== todayStr()) {
 save(); render();
 
 if (S.souvenirNote) { toast(S.souvenirNote); document.getElementById("speech").textContent = "ただいまだし。お土産あるし。"; S.souvenirNote = null; save(); }
+if (isNewPlayer) gaEvent("game_start", {});
+setTimeout(function(){ gaEvent("session_5min", {}); }, 5*60*1000);
 if (!S.guideSeen) {
   S.guideSeen = true; save();
   var gp = document.getElementById("panelGuide");
