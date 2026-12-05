@@ -475,3 +475,4 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
   .cv4-cover-sub img { width: 100%; }
   .cv4-shelf { grid-template-columns: repeat(4, 1fr); }
 }
+.cv4-room-nums[hidden] { display: none; }
