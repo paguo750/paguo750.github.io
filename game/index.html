@@ -7,8 +7,6 @@
 <meta name="theme-color" content="#fdf6ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ぱぐおのお部屋">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: #fdf6ec; color: #4a3728; padding: 16px; max-width: 520px; margin: 0 auto; }
@@ -21,6 +19,27 @@
   .paguo-wrap.bounce { animation: bounce .5s ease; }
   .zzz { position:absolute; top:10px; right:16%; font-size:21px; font-weight:bold; color:#7a6a9c; opacity:0; transition:opacity .5s; pointer-events:none; z-index:5; }
   .zzz.show { opacity:1; animation: zfloat 2.4s ease-in-out infinite; }
+  .paguo-wrap.anim-eat img { animation: animEat .9s ease; }
+  .paguo-wrap.anim-pet img { animation: animPet .9s ease; }
+  .paguo-wrap.anim-play img { animation: animPlay .9s ease; }
+  .paguo-wrap.anim-nod img { animation: animNod 1.6s ease; }
+  .paguo-wrap.anim-roll img { animation: animRoll 1.4s ease; }
+  @keyframes animEat { 0%,100%{transform:scale(1,1)} 25%{transform:scale(1.04,.94)} 50%{transform:scale(1,1)} 75%{transform:scale(1.04,.94)} }
+  @keyframes animPet { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-3deg)} 60%{transform:rotate(3deg)} }
+  @keyframes animPlay { 0%{transform:translateY(0)} 35%{transform:translateY(-26px) rotate(-4deg)} 70%{transform:translateY(0)} 85%{transform:translateY(-10px)} 100%{transform:translateY(0)} }
+  @keyframes animNod { 0%,100%{transform:rotate(0)} 30%,60%{transform:rotate(2.5deg) translateY(3px)} }
+  @keyframes animRoll { 0%,100%{transform:rotate(0)} 30%{transform:rotate(-6deg)} 65%{transform:rotate(5deg)} }
+  .float-fx { position:absolute; font-size:27px; z-index:6; pointer-events:none; animation: floatUp 1.15s ease-out forwards; text-shadow: 0 1px 2px rgba(255,255,255,.85); }
+  @keyframes floatUp { 0%{opacity:0; transform:translateY(6px) scale(.7)} 20%{opacity:1} 100%{opacity:0; transform:translateY(-58px) scale(1.15)} }
+  #mgArea { position:relative; height:230px; border-radius:14px; overflow:hidden; background: linear-gradient(#dff3ff 62%, #ffe9c9 62%); border:2px solid #e8d5bd; touch-action:none; margin-top:8px; }
+  .mg-fall { position:absolute; font-size:30px; transform:translateX(-50%); pointer-events:none; }
+  #mgPug { position:absolute; bottom:2px; font-size:36px; transform:translateX(-50%); pointer-events:none; }
+  .ev-box { background:#fff3f3; border:2px solid #e88ca0; border-radius:12px; padding:10px; margin-bottom:10px; }
+  #tutBox { position:fixed; inset:0; background:rgba(70,45,25,.45); z-index:90; display:none; align-items:flex-end; justify-content:center; padding:14px; box-sizing:border-box; }
+  #tutBox.mini { background:transparent; align-items:flex-start; pointer-events:none; }
+  .tut-card { background:#fffaf2; border:3px solid #e8b4c8; border-radius:16px; padding:16px; max-width:430px; width:100%; margin-bottom:10px; box-sizing:border-box; }
+  #shareBox img { max-width:100%; border-radius:12px; margin-top:8px; }
+
   @keyframes zfloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
   #paguoImg.sleeping { filter: brightness(.93); }
   .room.rainbow-bg { background: linear-gradient(124deg, #ff9a9a, #ffd28a, #fff79a, #9aff9a, #8ac8ff, #c89aff, #ff9ad5); background-size: 400% 400%; animation: rainbowBg 6s ease infinite; }
@@ -103,7 +122,7 @@
 </script>
 </head>
 <body>
-<a href="../" style="position:fixed;top:10px;left:10px;z-index:60;background:#fff;border:2px solid #e3d3bd;color:#4a3728;text-decoration:none;font-weight:bold;font-size:13px;padding:7px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);">← ホームに戻る</a>
+<a href="https://pug-o.jp/" style="position:fixed;top:10px;left:10px;z-index:60;background:#fff;border:2px solid #e3d3bd;color:#4a3728;text-decoration:none;font-weight:bold;font-size:13px;padding:7px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);">← ホームに戻る</a>
 <h1>🐾 ぱぐおのお部屋</h1>
 <p class="sub">ぱぐおとまったり暮らす、育成ゲームだし。</p>
 
@@ -161,12 +180,21 @@
   <button id="btnOuting" style="width:100%;">🚶 おでかけに行く（2時間）</button>
   <div id="outingInfo" style="font-size:12px;color:#7d6650;text-align:center;margin-top:4px;"></div>
 </div>
+<div id="tutBox"><div class="tut-card">
+  <div id="tutTitle" style="font-weight:bold;font-size:17px;margin-bottom:8px;"></div>
+  <div id="tutBody" style="font-size:14px;line-height:1.7;color:#5b4632;"></div>
+  <div style="margin-top:12px;display:flex;gap:8px;">
+    <button id="tutBtn" style="flex:1;"></button>
+    <button id="tutSkip">スキップ</button>
+  </div>
+</div></div>
 <div class="menu">
   <button data-panel="panelGuide">❓ ガイド</button>
   <button data-panel="panelMissions">📋 ミッション</button>
   <button data-panel="panelItems">🎒 アイテム</button>
   <button data-panel="panelShop">🛒 ショップ</button>
   <button data-panel="panelGacha">🎰 ガチャ</button>
+  <button data-panel="panelGame">🎮 ミニゲーム</button>
   <button data-panel="panelZukan">📖 図鑑</button>
   <button data-panel="panelRally">🗺️ ラリー</button>
   <button data-panel="panelReward">🎁 ご褒美</button>
@@ -186,9 +214,9 @@
   <div class="item"><span class="ico">🍚</span><span class="info"><span class="name">お世話</span><br><span class="desc">ごはん（おやつはショップで買ってから）／なでなで／あそぶ／お昼寝。ステータスは時間でゆっくり減るし。</span></span></div>
   <div class="item"><span class="ico">❤️</span><span class="info"><span class="name">なつき度</span><br><span class="desc">いい状態を保つと貯まるし。絶対に減らないし。全部絶好調だと背景が虹色になってボーナスだし。レベルが上がるとご褒美ページと限定アイテムがもらえるし。</span></span></div>
   <div class="item"><span class="ico">🪙</span><span class="info"><span class="name">コインの貯め方</span><br><span class="desc">ミッション、サイトめぐり（ページを開くと「受け取り権利」が貯まるし）、スタンプラリー、あいつの訪問だし。</span></span></div>
-  <div class="item"><span class="ico">📖</span><span class="info"><span class="name">もっとくわしく</span><br><span class="desc">コインの貯め方や、なつき度のコツはヒント集にあるし。<a href="hints/">ヒント集をひらく</a></span></span></div></span></span></div>
-  <div class="item"><span class="ico">📮</span><span class="info"><span class="name">ご意見・不具合の報告</span><br><span class="desc">「こうしてほしい」という要望や、エラーの報告はここから送れるし。<a href="report.html">報告ページをひらく</a></span></span></div>
-  <div class="item"><span class="ico">🔰</span><span class="info"><span class="name">セーブ方法ガイド</span><br><span class="desc">データの保存と引き継ぎを、初心者向けに丁寧に説明してあるし。<a href="save.html">セーブ方法ガイドをひらく</a></span></span></div>
+  <div class="item"><span class="ico">📖</span><span class="info"><span class="name">もっとくわしく</span><br><span class="desc">コインの貯め方や、なつき度のコツはヒント集にあるし。<a href="https://pug-o.jp/game/hints/">ヒント集をひらく</a></span></span></div></span></span></div>
+  <div class="item"><span class="ico">📮</span><span class="info"><span class="name">ご意見・不具合の報告</span><br><span class="desc">「こうしてほしい」という要望や、エラーの報告はここから送れるし。<a href="https://pug-o.jp/game/report.html">報告ページをひらく</a></span></span></div>
+  <div class="item"><span class="ico">🔰</span><span class="info"><span class="name">セーブ方法ガイド</span><br><span class="desc">データの保存と引き継ぎを、初心者向けに丁寧に説明してあるし。<a href="https://pug-o.jp/game/save.html">セーブ方法ガイドをひらく</a></span></span></div>
   <div class="item"><span class="ico">💾</span><span class="info"><span class="name">データの注意</span><br><span class="desc">保存はこの端末の中にあるし。ホーム画面に追加して、そこから開くと保存が消えにくくなるし。あいことばは機種変更のときの保険だし。</span></span></div>
 </div>
 </div>
@@ -228,6 +256,12 @@
 <div class="shop" id="gachaBox"></div>
 </div>
 
+<div class="panel" id="panelGame" style="display:none;">
+  <h3>🎮 ミニゲーム「おやつキャッチ」</h3>
+  <p class="desc" style="font-size:13px;color:#7d6650;">30秒間、落ちてくるおやつをバスケットでキャッチだし（指で動かす）。⭐は+3点、🧦は-2点。1日3回まで、スコア×2コイン（最大50）もらえるし。</p>
+  <div id="mgArea"><div id="mgPug">🧺</div></div>
+  <div class="item"><span class="info"><span class="name" id="mgInfo">スコア 0 ／ 残り 30秒</span></span><button id="btnMgStart">スタート</button></div>
+</div>
 <div class="panel" id="panelZukan" style="display:none;">
 <h2>📖 コレクション図鑑（<span id="zukanRate">0</span>%）</h2>
 <div class="zukan" id="zukan"></div>
@@ -244,7 +278,7 @@
   <input id="friendCode" type="text" placeholder="フレンドのあいことば（PAG1-…）" style="width:100%;padding:10px;border:1px solid #e3d3bd;border-radius:10px;font-family:inherit;margin-bottom:8px;">
   <button id="btnVisit" style="width:100%;margin-bottom:14px;">🎀 フレンドのぱぐおを呼ぶ</button>
   <p id="persistState" style="font-size:12.5px;color:#7d6650;margin:0 0 6px;">保存の状態：確認中だし…</p>
-  <p style="font-size:12.5px;color:#7d6650;margin:0 0 8px;">セーブのしくみと引き継ぎ方は、<a href="save.html">セーブ方法ガイド</a>に丁寧に書いてあるし。</p><button id="btnExport">あいことばを発行する</button>
+  <p style="font-size:12.5px;color:#7d6650;margin:0 0 8px;">セーブのしくみと引き継ぎ方は、<a href="https://pug-o.jp/game/save.html">セーブ方法ガイド</a>に丁寧に書いてあるし。</p><button id="btnExport">あいことばを発行する</button>
   <textarea id="codeBox" rows="3" placeholder="あいことばはここに出るし。引き継ぐときはここに貼って下のボタンを押すし。"></textarea>
   <div><img id="codeQr" alt="あいことばQR" style="display:none;width:180px;height:180px;margin:8px auto;border-radius:12px;">
   <p style="font-size:12.5px;color:#7d6650;">あいことばを発行するとQRコードも出るし。新しい端末でこのページを開いてカメラで読むと、貼り付けの手間がないし。（QRの生成には外部サービスを使うし）</p></div>
@@ -277,7 +311,15 @@
 
 <p class="note">試作版：データはこのブラウザに自動保存されるし。<br>なつき度は絶対に減らないし。離れてもぱぐおは弱らないし。</p>
 
-
+<div id="rewardPage" style="display:none; position:fixed; inset:0; background:#fdf6ec; z-index:50; overflow:auto; padding:24px 16px; text-align:center;">
+  <div style="font-size:44px;">🎉</div>
+  <h1 id="rewardTitle" style="margin:8px 0;"></h1>
+  <img id="rewardImg" src="assets/paguo-main.png" alt="ぱぐお" style="width:230px; max-width:70vw; border-radius:16px; margin:10px 0;">
+  <p id="rewardMsg" style="font-size:15px; line-height:1.8; margin:10px 0;"></p>
+  <p id="rewardGift" style="font-size:16px; font-weight:bold; background:#fff3d6; border:2px solid #ecd9a8; border-radius:12px; padding:10px; display:inline-block;"></p>
+  <br><br>
+  <button id="btnRewardBack" style="font-family:inherit; background:#ffb703; border:none; border-radius:12px; padding:14px 28px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow:0 3px 0 #e09f00;">お部屋に戻る</button>
+</div>
 <div id="choiceFx"><div class="card"><div id="choiceTitle" style="font-weight:bold;margin-bottom:10px;"></div>
 <button onclick="chooseReward('coins')">🪙 コイン +60</button>
 <button onclick="chooseReward('food')">🍮 おやつ ランダム×2</button>
@@ -337,7 +379,15 @@ var ITEMS = [
   { id:"game", ico:"🎮", name:"ゲーム機", desc:"部屋", price:520, type:"room", rare:3 },
   { id:"guitar", ico:"🎸", name:"ギター", desc:"部屋", price:700, type:"room", rare:4 },
   { id:"telescope", ico:"🔭", name:"望遠鏡", desc:"部屋", price:750, type:"room", rare:4 },
-  { id:"aitsutoy", ico:"🪀", name:"あいつ用おもちゃ", desc:"あいつへのプレゼント", price:170, type:"aitsu", rare:2 }
+  { id:"aitsutoy", ico:"🪀", name:"あいつ用おもちゃ", desc:"あいつへのプレゼント", price:170, type:"aitsu", rare:2 },
+  { id:"bgtatami", ico:"🟩", name:"たたみのお部屋", desc:"お部屋の背景", price:300, type:"bg", rare:3 },
+  { id:"bgnight", ico:"🌙", name:"よるのお部屋", desc:"お部屋の背景", price:300, type:"bg", rare:3 },
+  { id:"shell", ico:"🐚", name:"きれいな貝がら", desc:"海辺のお土産", type:"room", rare:2, souvenir:true },
+  { id:"pinecone", ico:"🌲", name:"ちいさな松ぼっくり", desc:"山のお土産", type:"room", rare:2, souvenir:true },
+  { id:"marble", ico:"🔵", name:"おしゃれビー玉", desc:"街のお土産", type:"room", rare:2, souvenir:true },
+  { id:"onsentowel", ico:"♨️", name:"おんせんタオル", desc:"温泉のお土産", type:"room", rare:2, souvenir:true },
+  { id:"clover", ico:"🍀", name:"よつ葉のクローバー", desc:"公園のお土産", type:"room", rare:3, souvenir:true },
+  { id:"bell", ico:"🔔", name:"サンタのベル", desc:"クリスマスイベントの景品", type:"room", rare:4, eventOnly:true }
 ];
 var LINES = {
   feed: ["もぐもぐ…おいしいし。", "ごはんは正義だし。", "もう一個ほしい…気がするし。", "ほっぺに付いてる？ 気のせいだし。", "食べるの、集中しちゃうし。", "これ、好きな味だし。"],
@@ -380,10 +430,14 @@ var MILESTONES = [
   { lv:100, coins:3000, msg:"Lv.100…言葉が出ないし。\nボクの全部、飼い主さんのものだし。" }
 ];
 function showReward(m, revisit){
-  if (revisit) { location.href = "reward/lv" + m.lv + ".html"; return; }
-  memOnce("ms" + m.lv, "なつき Lv." + m.lv + " になった日");
-  S.pendingReward = m.lv; save();
-  location.href = "reward/lv" + m.lv + ".html";
+  if (!revisit) memOnce("ms" + m.lv, "なつき Lv." + m.lv + " になった日");
+  document.getElementById("rewardTitle").textContent = "なつき Lv." + m.lv + " 達成！";
+  document.getElementById("rewardMsg").innerText = m.msg;
+  var giftName = "";
+  if (m.gift) { var gi = ITEMS.filter(function(x){ return x.id===m.gift; })[0]; if (gi) giftName = " ＋ 景品「" + gi.name + "」"; }
+  document.getElementById("rewardGift").textContent = revisit ? "🎁 ご褒美：ボーナス " + m.coins + " コイン" + giftName + "（受け取り済み）" : "🎁 ご褒美：ボーナス " + m.coins + " コインをもらったし！" + (giftName ? " 限定アイテム" + giftName + " も届いたし！" : "");
+  document.getElementById("rewardPage").style.display = "block";
+  window.scrollTo(0, 0);
 }
 function ensureRally(){ if (!S.rally || S.rally.period !== rallyPeriod()) S.rally = freshRally(); }
 function applyStamp(id, silent){
@@ -540,7 +594,7 @@ function freshRally(){ return { period: rallyPeriod(), stamps:{}, bonus:false };
 function freshMissions(){ return { date:todayStr(), care:0, pet:0, play:0, food:0, pv:{}, claimed:{}, allClaimed:false }; }
 var COOLDOWNS = { feed:0, pet:0, play:30, sleep:180 }; // 分（ごはん・なでなではいつでもOK／お昼寝は5時間に1回）
 function defaultState(){
-  return { v:2, memories:[], memKeys:{}, wall:null, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
+  return { v:2, memories:[], memKeys:{}, wall:null, bgskin:null, xmas:null, mgDay:"", mgPlays:0, rareDay:"", tutStep:0, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
     owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", missions:freshMissions(),
     lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0, randomJumps:0, gachaCount:0, lastStartDay:"" };
 }
@@ -677,6 +731,7 @@ var WEAR_LINES = {
   oni: ["鬼役だし。豆は…ほどほどにしてほしいし。", "ツノ、似合うし？ 怖くないし。"],
   antler: ["トナカイ役だし。そりは引けないし。", "ツノ、似合うし？"]
 };
+var BG_IMG = { bgtatami: "assets/room-bg-tatami.webp", bgnight: "assets/room-bg-night.webp" };
 var WALL_BG = {
   wallsky: "linear-gradient(180deg,#dff3ff,#f6fbff)",
   wallsakura: "linear-gradient(180deg,#ffe4ee,#fff7fa)",
@@ -702,7 +757,10 @@ var RARE_LINES = [
   { id:"rl3", kind:"play", text:"遊ぶの、天才かもしれないし。" },
   { id:"rs1", kind:"sleep", text:"すやぁ…（最高の寝顔だし）" },
   { id:"rs2", kind:"sleep", text:"夢の中でも、しっぽ振ってるし。" },
-  { id:"rs3", kind:"sleep", text:"ぐっすり寝て、充電完了だし。" }
+  { id:"rs3", kind:"sleep", text:"ぐっすり寝て、充電完了だし。" },
+  { id:"ri1", kind:"idle", text:"あ、よつ葉だし！ラッキーだし。" },
+  { id:"ri2", kind:"idle", text:"あいつが置いていったし…！" },
+  { id:"ri3", kind:"idle", text:"ほしくず、きらきらだし…" }
 ];
 function onLevelUp(before, after){
   gaEvent("level_up", { level: after });
@@ -790,7 +848,7 @@ function renderLines(){
   if (!S.lineBook) S.lineBook = {};
   var got = RARE_LINES.filter(function(r){ return S.lineBook[r.id]; }).length;
   var kindName = { feed:"ごはん", pet:"なでなで", play:"あそぶ", sleep:"お昼寝" };
-  var html = '<div class="item"><span class="info"><span class="name">集めたセリフ ' + got + ' / ' + RARE_LINES.length + '</span><br><span class="desc">お世話で「大成功」が出ると、特別なセリフが記録されるし。</span></span></div>';
+  var html = '<div class="item"><span class="info"><span class="name">集めたセリフ ' + got + ' / ' + RARE_LINES.length + '</span><br><span class="desc">お世話の「大成功」や、レアな行動で記録されるし。</span></span></div>';
   RARE_LINES.forEach(function(r){
     var has = !!S.lineBook[r.id];
     html += '<div class="item"><span class="ico">' + (has ? "💬" : "🔒") + '</span><span class="info"><span class="name">' + (has ? r.text : "？？？") + '</span><br><span class="desc">' + kindName[r.kind] + 'の大成功で記録されるし</span></span></div>';
@@ -890,7 +948,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
   if (isRainbow) memOnce("first_rainbow", "お部屋が虹色になった日");
   var roomEl = document.getElementById("roomBox");
   roomEl.classList.toggle("rainbow-bg", isRainbow);
-  roomEl.style.background = isRainbow ? "" : (WALL_BG[S.wall] || "");
+  roomEl.style.background = isRainbow ? "" : ((S.bgskin && BG_IMG[S.bgskin]) ? ('url("' + BG_IMG[S.bgskin] + '") center bottom / cover no-repeat') : (WALL_BG[S.wall] || ""));
   document.getElementById("rainbowBadge").classList.toggle("show", isRainbow);
   document.getElementById("wearSlot").textContent = (wear && !wear.img) ? wear.ico : "";
   var deco = document.getElementById("aitsuDeco"); if (deco) deco.style.display = S.owned["aitsuribbon"] ? "block" : "none";
@@ -915,6 +973,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
     if (it.type === "food") btn = '<button data-buy="'+it.id+'" '+(S.coins<it.price?"disabled":"")+'>買う 🪙'+it.price+'</button>';
     else if (owned && it.type === "wear") btn = '<button data-wear="'+it.id+'" class="'+(S.wearing===it.id?"wearing":"")+'">'+(S.wearing===it.id?"着てるし ✓":"着せる")+'</button>';
     else if (owned && it.type === "wall") btn = '<button data-wallset="'+it.id+'" class="'+(S.wall===it.id?"wearing":"")+'">'+(S.wall===it.id?"この壁紙だし ✓":"この壁紙にする")+'</button>';
+    else if (owned && it.type === "bg") btn = '<button data-bgset="'+it.id+'" class="'+(S.bgskin===it.id?"wearing":"")+'">'+(S.bgskin===it.id?"この背景だし ✓":"この背景にする")+'</button>';
     else if (owned) btn = '<button disabled>お部屋にあるし ✓</button>';
     else if (locked) btn = '<button disabled>なつきLv.'+it.natsuki+'で解放</button>';
     else if (it.souvenir) btn = '<button disabled>🚶 おでかけのお土産</button>';
@@ -927,6 +986,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
   shop.querySelectorAll("[data-buy]").forEach(function(b){ b.addEventListener("click", function(){ buy(b.getAttribute("data-buy")); }); });
   shop.querySelectorAll("[data-wear]").forEach(function(b){ b.addEventListener("click", function(){ S.wearing = (S.wearing===b.getAttribute("data-wear") ? null : b.getAttribute("data-wear")); save(); render(); bounce(); }); });
   shop.querySelectorAll("[data-wallset]").forEach(function(b){ b.addEventListener("click", function(){ S.wall = (S.wall===b.getAttribute("data-wallset") ? null : b.getAttribute("data-wallset")); save(); render(); }); });
+  shop.querySelectorAll("[data-bgset]").forEach(function(b){ b.addEventListener("click", function(){ S.bgskin = (S.bgskin===b.getAttribute("data-bgset") ? null : b.getAttribute("data-bgset")); if (S.bgskin) S.wall = null; save(); render(); }); });
   // 図鑑
   var z = document.getElementById("zukan"); z.innerHTML = "";
   var have = 0;
@@ -953,8 +1013,12 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
 
 
 function zukanCelebrate(){
-  S.pendingZukan = true; save();
-  location.href = "reward/zukan.html";
+  S.coins += 1000; save(); sfx("level");
+  document.getElementById("rewardTitle").textContent = "📖 図鑑コンプリート！";
+  document.getElementById("rewardMsg").innerText = "ぜんぶ集まったし！\nすごいし、ありがとうだし。これからも一緒だし。";
+  document.getElementById("rewardGift").textContent = "🎁 ご褒美：ボーナス 1000 コインをもらったし！";
+  document.getElementById("rewardPage").style.display = "block";
+  window.scrollTo(0, 0); render();
 }
 function checkZukan(){
   var total = ITEMS.filter(function(i){ return i.type!=="food"; }).length;
@@ -984,13 +1048,17 @@ function renderAlbum(){
 
 function settleOuting(){
   if (S.outing && Date.now() >= S.outing.until) {
+    var odest = OUT_DESTS.filter(function(d){ return d.id === S.outing.dest; })[0];
     S.outing = null;
     var r = Math.random();
-    if (r < 0.55) { var c = 30 + Math.floor(Math.random()*41); S.coins += c; S.souvenirNote = "🧳 おかえりだし！お土産に " + c + " コインを持って帰ったし。"; }
+    var sv = odest ? ITEMS.filter(function(i){ return i.id===odest.souvenir; })[0] : null;
+    if (sv && !S.owned[sv.id] && r < 0.45) { S.owned[sv.id] = true; S.souvenirNote = "🧳 おかえりだし！" + odest.name + "のお土産「" + sv.ico + sv.name + "」を持って帰ったし。図鑑に登録だし！"; }
+    else if (r < 0.55) { var c = 30 + Math.floor(Math.random()*41); S.coins += c; S.souvenirNote = "🧳 おかえりだし！お土産に " + c + " コインを持って帰ったし。"; }
     else if (r < 0.9) { var foods = ["hoshigaki","pudding","onigiri","milk"]; var fid = foods[Math.floor(Math.random()*foods.length)]; if (!S.foodStock) S.foodStock = {}; S.foodStock[fid] = (S.foodStock[fid]||0) + 1; var fn = ITEMS.filter(function(i){ return i.id===fid; })[0]; S.souvenirNote = "🧳 おかえりだし！お土産に " + fn.ico + fn.name + " を持って帰ったし。"; }
-    else if (!S.owned["flower"]) { S.owned["flower"] = true; S.souvenirNote = "🧳 おかえりだし！なんと「💐 小さな花束」を持って帰ったし。お部屋に飾ったし。"; }
+    else if (!S.owned["flower"]) { S.owned["flower"] = true; S.souvenirNote = "🧳 おかえりだし！なんと「💐 小さな花束」を持って帰ったし。"; }
     else { S.coins += 100; S.souvenirNote = "🧳 おかえりだし！お土産に 100 コインを持って帰ったし。"; }
     memOnce("first_outing", "初めておでかけした日");
+    xmasProgress("outing");
     save();
   }
 }
@@ -1003,7 +1071,8 @@ function renderOuting(){
     if (away) {
       var leftMs = S.outing.until - Date.now();
       var h = Math.floor(leftMs / 3600000), m = Math.ceil((leftMs % 3600000) / 60000);
-      document.getElementById("outingLeft").textContent = "あと " + (h > 0 ? h + "時間" : "") + (h > 0 && m === 60 ? "" : m + "分") + " くらいで帰るし";
+      var od = OUT_DESTS.filter(function(d){ return d.id === (S.outing && S.outing.dest); })[0];
+      document.getElementById("outingLeft").textContent = (od ? od.ico + " " + od.name + "へおでかけ中。" : "") + "あと " + (h > 0 ? h + "時間" : "") + (h > 0 && m === 60 ? "" : m + "分") + " くらいで帰るし";
     }
   }
   var btn = document.getElementById("btnOuting");
@@ -1053,6 +1122,21 @@ function renderMissions(){
   if (!S.missions || S.missions.date !== todayStr()) S.missions = freshMissions();
   if (!S.rally || S.rally.period !== rallyPeriod()) S.rally = freshRally();
   var box = document.getElementById("missions"); box.innerHTML = "";
+  if (xmasActive()) {
+    xmasInit();
+    var ev = document.createElement("div"); ev.className = "ev-box";
+    var xtasks = [["お世話（ごはん・なでなで・あそぶ・お昼寝）", S.xmas.care, 5], ["ガチャを引く", S.xmas.gacha, 1], ["おでかけから帰る", S.xmas.outing, 1]];
+    var xall = xtasks.every(function(t){ return t[1] >= t[2]; });
+    var eh = '<span class="name">🎄 クリスマスイベント（12/20〜12/25）</span><br>';
+    xtasks.forEach(function(t){ eh += '<span class="desc">' + (t[1] >= t[2] ? "✅" : "⬜") + " " + t[0] + "　" + Math.min(t[1], t[2]) + " / " + t[2] + '</span><br>'; });
+    if (S.xmas.claimed) eh += '<span class="desc">景品「🔔 サンタのベル」＋100コイン 受取済み ✓</span>';
+    else if (xall) eh += '<button data-xmas-claim="1">🎁 景品を受け取る（🔔 サンタのベル＋100コイン）</button>';
+    else eh += '<span class="desc">全部クリアで限定「🔔 サンタのベル」＋100コインだし。</span>';
+    ev.innerHTML = eh;
+    box.appendChild(ev);
+    var xcb = ev.querySelector("[data-xmas-claim]");
+    if (xcb) xcb.addEventListener("click", function(){ S.xmas.claimed = true; S.owned["bell"] = true; S.coins += 100; save(); render(); toast("🎄 限定「🔔 サンタのベル」をゲットだし！"); });
+  }
   todaysMissions().forEach(function(ms){
     var cur = Math.min(ms.count(S.missions), ms.target);
     var done = cur >= ms.target, claimed = !!S.missions.claimed[ms.id];
@@ -1101,7 +1185,7 @@ function buy(id){
   accrueNatsuki();
   memOnce("first_buy", "初めてお買い物をした日");
   var it = ITEMS.filter(function(i){ return i.id===id; })[0];
-  if (!it || it.gift || it.souvenir || S.coins < it.price) return;
+  if (!it || it.gift || it.souvenir || it.eventOnly || S.coins < it.price) return;
   S.coins -= it.price;
   if (it.type === "food") {
     if (S.missions) S.missions.food += 1;
@@ -1161,10 +1245,17 @@ function renderItems(){
     wr.innerHTML = '<span class="ico">'+it.ico+'</span><span class="info"><span class="name">'+it.name+'</span><br><span class="desc">'+(cur ? 'いまの壁紙だし ✓' : 'タップで壁紙にするし')+'</span></span><button data-wallset="'+it.id+'">'+(cur ? 'もどす' : '変える')+'</button>';
     box.appendChild(wr);
   });
+  var bgs = ITEMS.filter(function(i){ return i.type==="bg" && S.owned[i.id]; });
+  bgs.forEach(function(it){
+    var br = document.createElement("div"); br.className = "item";
+    var cur2 = S.bgskin === it.id;
+    br.innerHTML = '<span class="ico">'+it.ico+'</span><span class="info"><span class="name">'+it.name+'</span><br><span class="desc">'+(cur2 ? 'いまの背景だし ✓' : 'タップで背景にするし')+'</span></span><button data-bgset="'+it.id+'">'+(cur2 ? 'もどす' : '変える')+'</button>';
+    box.appendChild(br);
+  });
   var rooms = ITEMS.filter(function(i){ return i.type==="room" && S.owned[i.id]; });
   if (rooms.length) {
     var r = document.createElement("div"); r.className = "item";
-    r.innerHTML = '<span class="info"><span class="name">🏠 お部屋のアイテム</span><br><span class="desc">' + rooms.map(function(i){ return i.ico + i.name; }).join("、") + '（設置中）</span></span>';
+    r.innerHTML = '<span class="info"><span class="name">🏠 お部屋のアイテム</span><br><span class="desc">' + rooms.map(function(i){ return i.ico + i.name; }).join("、") + '</span></span>';
     box.appendChild(r);
   }
   var foods = ITEMS.filter(function(i){ return i.type==="food" && S.foodStock && S.foodStock[i.id] > 0; });
@@ -1174,6 +1265,7 @@ function renderItems(){
     box.appendChild(f);
   }
   box.querySelectorAll("[data-wallset]").forEach(function(b){ b.addEventListener("click", function(){ S.wall = (S.wall===b.getAttribute("data-wallset") ? null : b.getAttribute("data-wallset")); save(); render(); }); });
+  box.querySelectorAll("[data-bgset]").forEach(function(b){ b.addEventListener("click", function(){ S.bgskin = (S.bgskin===b.getAttribute("data-bgset") ? null : b.getAttribute("data-bgset")); if (S.bgskin) S.wall = null; save(); render(); }); });
   box.querySelectorAll("[data-equip]").forEach(function(b){ b.addEventListener("click", function(){
     var id = b.getAttribute("data-equip");
     S.wearing = (S.wearing === id ? null : id);
@@ -1183,6 +1275,214 @@ function renderItems(){
     if (S.wearing === id) { var it = ITEMS.filter(function(i){ return i.id===id; })[0]; document.getElementById("speech").textContent = it.name + "、似合うし？ しっぽは正直だし。"; }
   }); });
 }
+
+function careAnim(kind){
+  var w = document.getElementById("paguoWrap"); if (!w) return;
+  var cls = { feed:"anim-eat", pet:"anim-pet", play:"anim-play", sleep:"anim-nod" }[kind] || "anim-pet";
+  w.classList.remove("anim-eat","anim-pet","anim-play","anim-nod","anim-roll");
+  void w.offsetWidth;
+  w.classList.add(cls);
+  setTimeout(function(){ w.classList.remove(cls); }, 1000);
+}
+function floatFx(txt){
+  var room = document.getElementById("roomBox"); if (!room) return;
+  var sp = document.createElement("span"); sp.className = "float-fx"; sp.textContent = txt;
+  sp.style.left = (38 + Math.random()*24) + "%"; sp.style.top = "34%";
+  room.appendChild(sp); setTimeout(function(){ sp.remove(); }, 1250);
+}
+function addLineBook(id){
+  if (!S.lineBook) S.lineBook = {};
+  if (!S.lineBook[id]) { S.lineBook[id] = true; toast("💬 レアなセリフを図鑑に記録したし！"); }
+}
+var IDLE_ACTIONS = [
+  { anim:"anim-nod", fx:"🥱", line:"あくび出ちゃったし…ねむくないけど。" },
+  { anim:"anim-roll", fx:"🌀", line:"ごろごろ…きもちいいし。" },
+  { anim:"", fx:"👀", line:"外、いい天気だし。お散歩日和だし。" },
+  { anim:"", fx:"👃", line:"くんくん…なんかいい匂いしないし？" },
+  { anim:"anim-nod", fx:"😪", line:"ねむ…くないし！起きてるし！" },
+  { anim:"anim-roll", fx:"🐾", line:"しっぽが勝手にぴこぴこだし。" }
+];
+function doIdleAction(a){
+  var w = document.getElementById("paguoWrap");
+  if (a.anim && w) { w.classList.remove("anim-eat","anim-pet","anim-play","anim-nod","anim-roll"); void w.offsetWidth; w.classList.add(a.anim); setTimeout(function(){ w.classList.remove(a.anim); }, 1700); }
+  if (a.fx) floatFx(a.fx);
+  document.getElementById("speech").textContent = a.line;
+}
+function rareIdle(){
+  var kind = ["clover_find","aitsu_gift","stardust"][Math.floor(Math.random()*3)];
+  if (kind === "clover_find") {
+    if (S.rareDay === todayStr()) { doIdleAction(IDLE_ACTIONS[0]); return; }
+    S.rareDay = todayStr(); S.coins += 5; addLineBook("ri1"); floatFx("🍀");
+    document.getElementById("speech").textContent = "あ、よつ葉だし！ラッキーだし（+5コイン）。";
+  } else if (kind === "aitsu_gift") {
+    var foods = ["hoshigaki","pudding","onigiri","milk","coffee"]; var fid = foods[Math.floor(Math.random()*foods.length)];
+    if (!S.foodStock) S.foodStock = {}; S.foodStock[fid] = (S.foodStock[fid]||0)+1;
+    addLineBook("ri2"); floatFx("🎁");
+    var fn = ITEMS.filter(function(i){ return i.id===fid; })[0];
+    document.getElementById("speech").textContent = "あいつが置いていったし…！" + fn.ico + fn.name + "をもらったし。";
+  } else {
+    S.natsuki += 3; addLineBook("ri3"); floatFx("🌟");
+    document.getElementById("speech").textContent = "ほしくず、きらきらだし…なつきが深まった気がするし。";
+  }
+  save(); render();
+}
+function idleAct(){
+  if (document.hidden || S.outing) return;
+  var gf = document.getElementById("gachaFx"); if (gf && gf.style.display === "flex") return;
+  var tb = document.getElementById("tutBox"); if (tb && tb.style.display === "flex" && !tb.classList.contains("mini")) return;
+  if (Math.random() < 0.12) { rareIdle(); return; }
+  doIdleAction(IDLE_ACTIONS[Math.floor(Math.random()*IDLE_ACTIONS.length)]);
+}
+setInterval(function(){ if (Math.random() < 0.4) idleAct(); }, 20000);
+setTimeout(function(){ idleAct(); }, 9000);
+var OUT_DESTS = [
+  { id:"umi", name:"海辺", ico:"🌊", souvenir:"shell" },
+  { id:"yama", name:"山", ico:"⛰️", souvenir:"pinecone" },
+  { id:"machi", name:"街", ico:"🏙️", souvenir:"marble" },
+  { id:"onsen", name:"温泉", ico:"♨️", souvenir:"onsentowel" },
+  { id:"koen", name:"公園", ico:"🌳", souvenir:"clover" }
+];
+function xmasActive(){ var n = new Date(); return n.getMonth() === 11 && n.getDate() >= 20 && n.getDate() <= 25; }
+function xmasInit(){ var y = new Date().getFullYear(); if (!S.xmas || S.xmas.y !== y) S.xmas = { y:y, care:0, gacha:0, outing:0, claimed:false }; }
+function xmasProgress(kind){
+  if (!xmasActive()) return;
+  xmasInit();
+  if (kind === "care") S.xmas.care += 1; else if (kind === "gacha") S.xmas.gacha += 1; else if (kind === "outing") S.xmas.outing += 1;
+  save(); renderMissions();
+}
+var TUT_TEXTS = {
+  1: { title:"🐾 ようこそ、ぱぐおのお部屋へ", body:"ここは育成ゲームだし。お世話して、なついてもらうのが目的だし。かんたんな流れを案内するし。", btn:"はじめる" },
+  2: { title:"① なでなでしてみよう", body:"下の「✋ なでなで」ボタンを押してみてほしいし。", btn:null },
+  3: { title:"② ごはんをあげてみよう", body:"「🍚 ごはん」から食べ物を選んであげてほしいし。おにぎりを1個プレゼントしたし。", btn:null },
+  4: { title:"③ ミッションを見てみよう", body:"「📋 ミッション」のボタンを開いてみてほしいし。ミッションをクリアするとコインが貯まるし。", btn:null },
+  5: { title:"🎉 準備完了だし！", body:"あとは自由にまったりだし。コインで着せ替えやガチャ、なつきが上がると景品もあるし。ご褒美に30コインあげるし。データはこの端末に保存されるし、引っ越しは「💾 データ」のあいことばだし。", btn:"お部屋へ" }
+};
+function showTut(){
+  var step = S.tutStep || 1;
+  var t = TUT_TEXTS[step]; if (!t) return;
+  var box = document.getElementById("tutBox"); if (!box) return;
+  document.getElementById("tutTitle").textContent = t.title;
+  document.getElementById("tutBody").textContent = t.body;
+  var btn = document.getElementById("tutBtn");
+  btn.style.display = t.btn ? "" : "none"; btn.textContent = t.btn || "";
+  document.getElementById("tutSkip").style.display = step >= 5 ? "none" : "";
+  box.classList.toggle("mini", step >= 2 && step <= 4);
+  box.style.display = "flex";
+}
+function tutProgress(kind){
+  if (!S.tutStep) return;
+  if (S.tutStep === 2 && kind === "pet") {
+    S.tutStep = 3;
+    if (!S.foodStock) S.foodStock = {};
+    if (!foodTotal()) S.foodStock["onigiri"] = (S.foodStock["onigiri"]||0) + 1;
+    save(); showTut();
+  } else if (S.tutStep === 3 && kind === "feed") { S.tutStep = 4; save(); showTut(); }
+  else if (S.tutStep === 4 && kind === "panelMissions") { S.tutStep = 5; save(); showTut(); }
+}
+document.getElementById("tutBtn").addEventListener("click", function(){
+  if (S.tutStep === 1) { S.tutStep = 2; save(); showTut(); }
+  else if (S.tutStep === 5) {
+    S.guideSeen = true; S.tutStep = 0; S.coins += 30;
+    document.getElementById("tutBox").style.display = "none";
+    save(); render(); toast("🎉 チュートリアル完了だし！+30コイン");
+  }
+});
+document.getElementById("tutSkip").addEventListener("click", function(){
+  S.guideSeen = true; S.tutStep = 0;
+  document.getElementById("tutBox").style.display = "none";
+  save();
+});
+var MG = { on:false, score:0, left:30, x:50 };
+function mgResetDay(){ var t = todayStr(); if (S.mgDay !== t) { S.mgDay = t; S.mgPlays = 0; } }
+function mgInfo(){ var el = document.getElementById("mgInfo"); if (el) el.textContent = "スコア " + MG.score + " ／ 残り " + Math.max(0, MG.left) + "秒 ／ 今日 " + (S.mgPlays||0) + "/3回"; }
+function mgStart(){
+  mgResetDay();
+  if (S.mgPlays >= 3) { toast("今日のミニゲームは3回までだし。また明日だし。"); return; }
+  if (MG.on) return;
+  MG.on = true; MG.score = 0; MG.left = 30; MG.x = 50;
+  S.mgPlays += 1; save();
+  var area = document.getElementById("mgArea");
+  area.querySelectorAll(".mg-fall").forEach(function(e){ e.remove(); });
+  document.getElementById("btnMgStart").disabled = true;
+  document.getElementById("mgPug").style.left = "50%";
+  mgInfo();
+  MG.spawnT = setInterval(mgSpawn, 520);
+  MG.tickT = setInterval(function(){ MG.left -= 1; mgInfo(); if (MG.left <= 0) mgEnd(); }, 1000);
+  gaEvent("minigame_play", {});
+}
+function mgSpawn(){
+  var area = document.getElementById("mgArea"); if (!area) return;
+  var r = Math.random();
+  var kind = r < 0.12 ? "star" : r < 0.24 ? "bad" : "treat";
+  var ico = kind === "star" ? "⭐" : kind === "bad" ? "🧦" : ["🍮","🍙","🍪","🍰","🍩"][Math.floor(Math.random()*5)];
+  var el = document.createElement("div"); el.className = "mg-fall"; el.textContent = ico;
+  var x = 6 + Math.random()*88; el.style.left = x + "%"; el.style.top = "-36px";
+  area.appendChild(el);
+  var y = -36; var speed = 2.4 + Math.random()*1.8;
+  var iv = setInterval(function(){
+    if (!MG.on) { clearInterval(iv); el.remove(); return; }
+    y += speed; el.style.top = y + "px";
+    if (y > area.clientHeight - 52) {
+      if (Math.abs(x - MG.x) < 11) {
+        if (kind === "star") MG.score += 3; else if (kind === "bad") MG.score = Math.max(0, MG.score - 2); else MG.score += 1;
+        mgInfo();
+      }
+      clearInterval(iv); el.remove();
+    }
+  }, 24);
+}
+function mgEnd(){
+  MG.on = false; clearInterval(MG.spawnT); clearInterval(MG.tickT);
+  var gain = Math.min(50, MG.score * 2);
+  S.coins += gain; save(); render();
+  document.getElementById("btnMgStart").disabled = false;
+  toast("🎮 終了だし！スコア " + MG.score + " → " + gain + " コインだし。");
+  mgInfo();
+}
+(function(){
+  var area = document.getElementById("mgArea"); if (!area) return;
+  function move(cx){ var r = area.getBoundingClientRect(); MG.x = Math.max(4, Math.min(96, (cx - r.left) / r.width * 100)); document.getElementById("mgPug").style.left = MG.x + "%"; }
+  area.addEventListener("pointermove", function(e){ move(e.clientX); });
+  area.addEventListener("pointerdown", function(e){ move(e.clientX); });
+  document.getElementById("mgPug").style.left = "50%";
+  document.getElementById("btnMgStart").addEventListener("click", mgStart);
+})();
+(function(){
+  var pd = document.getElementById("panelData"); if (!pd) return;
+  var wrap = document.createElement("div"); wrap.className = "item";
+  wrap.innerHTML = '<span class="info"><span class="name">📸 お部屋の写真をシェア</span><br><span class="desc">今のお部屋の写真を作るし。保存してSNSに貼れるし。</span></span><button id="btnShareRoom">写真を作る</button>';
+  pd.appendChild(wrap);
+  var out = document.createElement("div"); out.id = "shareBox"; out.style.display = "none";
+  out.innerHTML = '<canvas id="shareCanvas" width="1200" height="900" style="display:none;"></canvas><img id="shareImg" alt="お部屋の写真"><div style="margin-top:8px;display:flex;gap:8px;"><a id="shareDl" download="paguo-room.png"><button>画像を保存</button></a><a id="shareX" target="_blank" rel="noopener"><button>Xでポスト</button></a></div>';
+  pd.appendChild(out);
+  document.getElementById("btnShareRoom").addEventListener("click", makeSharePhoto);
+})();
+function makeSharePhoto(){
+  var cv = document.getElementById("shareCanvas"); if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var bgSrc = (S.bgskin === "bgtatami") ? "assets/room-bg-tatami.webp" : (S.bgskin === "bgnight") ? "assets/room-bg-night.webp" : "assets/room-bg.webp";
+  var bg = new Image(); var pg = new Image(); var done = 0;
+  function fin(){
+    if (++done < 2) return;
+    try { ctx.drawImage(bg, 0, 0, 1200, 900); } catch(e) { ctx.fillStyle = "#fdf3e3"; ctx.fillRect(0, 0, 1200, 900); }
+    var pw = 560, ph = pw * ((pg.naturalHeight || 3) / (pg.naturalWidth || 4));
+    try { ctx.drawImage(pg, (1200 - pw) / 2, 900 - ph - 110, pw, ph); } catch(e) {}
+    var wear = ITEMS.filter(function(i){ return i.id === S.wearing; })[0];
+    if (wear && !wear.img) { ctx.font = "110px serif"; ctx.textAlign = "center"; ctx.fillText(wear.ico, 770, 320); }
+    ctx.fillStyle = "rgba(255,250,242,.94)"; ctx.fillRect(0, 816, 1200, 84);
+    ctx.fillStyle = "#7d4a2d"; ctx.font = "bold 38px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("🐾 " + (S.nickname || "わたし") + " のぱぐお　なつきLv." + natsukiLevel(S.natsuki) + "　|　ぱぐおのお部屋", 600, 872);
+    var url; try { url = cv.toDataURL("image/png"); } catch(e) { toast("写真が作れなかったし…"); return; }
+    document.getElementById("shareImg").src = url;
+    document.getElementById("shareDl").href = url;
+    document.getElementById("shareX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent("ぱぐおのお部屋でまったり中だし🐾 なつきLv." + natsukiLevel(S.natsuki) + "\nhttps://pug-o.jp/game/");
+    document.getElementById("shareBox").style.display = "block";
+    toast("📸 写真ができたし！保存してSNSに貼ってほしいし。");
+  }
+  bg.onload = fin; bg.onerror = fin; pg.onload = fin; pg.onerror = fin;
+  bg.src = bgSrc; pg.src = document.getElementById("paguoImg").src;
+}
+
 function feedWith(id){
   memOnce("first_feed", "初めてごはんをあげた日");
   accrueNatsuki();
@@ -1195,8 +1495,9 @@ function feedWith(id){
   S.lastCare.feed = Date.now();
   gaEvent("care_action", { action: "feed", item: id });
   if (S.missions) S.missions.care += 1;
+  xmasProgress("care"); tutProgress("feed");
   S.onaka = clamp(S.onaka + (it.onaka||0)); S.gokigen = clamp(S.gokigen + (it.gokigen||0)); S.nemusa = clamp(S.nemusa + (it.nemusa||0));
-  bounce();
+  careAnim("feed"); floatFx(it.ico);
   if (it.id === "hoshigaki") { document.getElementById("speech").textContent = "干し柿…そんなに好きじゃないし。（しっぽはぶんぶん揺れている）"; }
   else if (it.id === "coffee") { document.getElementById("speech").textContent = "に、にがいし…。でも、目がぱっちりだし。"; }
   else say("feed");
@@ -1213,13 +1514,14 @@ function care(kind){
   S.lastCare[kind] = Date.now();
   gaEvent("care_action", { action: kind });
   if (S.missions) { S.missions.care += 1; if (kind === "pet") S.missions.pet += 1; if (kind === "play") S.missions.play += 1; }
+  xmasProgress("care"); tutProgress(kind);
   if (kind === "feed") { S.onaka = clamp(S.onaka+25); S.gokigen = clamp(S.gokigen+5); }
   if (kind === "pet") { S.gokigen = clamp(S.gokigen+1); }
   if (kind === "play") { S.gokigen = clamp(S.gokigen+20); }
   if (kind === "sleep") { S.nemusa = clamp(S.nemusa-60); S.gokigen = clamp(S.gokigen+10); }
   var careNames = { pet:"初めてなでなでした日", play:"初めて一緒に遊んだ日", sleep:"初めてお昼寝させた日" };
   if (careNames[kind]) memOnce("first_" + kind, careNames[kind]);
-  say(kind); bounce(); sfx("pop");
+  say(kind); careAnim(kind); floatFx({ pet:"💗", play:"⭐", sleep:"🌙", feed:"🍖" }[kind] || "💗"); sfx("pop");
   wishProgress(kind, null);
   tryGreat(kind);
   if (Math.random() < (S.owned["aitsucushion"] ? 0.12 : 0.05)) { var ab = document.getElementById("aitsuBox"); ab.classList.add("show"); ab.classList.add("tappable"); ab.dataset.claimed = ""; memOnce("first_aitsu", "あいつが初めて遊びに来た日"); setTimeout(function(){ toast("あいつが遊びに来たし。タップしてみてほしいし。"); }, 350); }
@@ -1240,7 +1542,7 @@ document.querySelectorAll(".menu [data-panel]").forEach(function(b){
     var willOpen = target.style.display === "none";
     document.querySelectorAll(".panel").forEach(function(p){ p.style.display = "none"; });
     document.querySelectorAll(".menu [data-panel]").forEach(function(x){ x.classList.remove("open"); });
-    if (willOpen) { target.style.display = "block"; b.classList.add("open"); }
+    if (willOpen) { target.style.display = "block"; b.classList.add("open"); tutProgress(id); }
   });
 });
 document.getElementById("btnPlay").addEventListener("click", function(){ care("play"); });
@@ -1279,7 +1581,8 @@ function itemFx(it){
   if (it.type === "wall") return "効果：部屋の背景が変わる";
   if (it.type === "aitsu") return it.id === "aitsuribbon" ? "効果：あいつがリボンを付けて遊びに来るようになる" : "効果：あいつが喜ぶプレゼント";
   if (it.id === "aitsucushion") return "効果：あいつが遊びに来やすくなる";
-  if (it.type === "room") return "効果：部屋に飾られる（インテリア）";
+  if (it.type === "bg") return "効果：部屋の背景イラストが変わる";
+  if (it.type === "room") return "効果：コレクション（図鑑に登録される）";
   return "";
 }
 var GACHA_COST = 20;
@@ -1296,7 +1599,7 @@ function seasonOnFor(it){
   if (it.set === "setsubun") return (n.getMonth() === 0 && n.getDate() >= 15) || (n.getMonth() === 1 && n.getDate() <= 3);
   return true;
 }
-function gachaPool(){ return ITEMS.filter(function(it){ return it.type !== "food" && !it.gift && !it.souvenir && seasonOnFor(it); }); }
+function gachaPool(){ return ITEMS.filter(function(it){ return it.type !== "food" && !it.gift && !it.souvenir && !it.eventOnly && seasonOnFor(it); }); }
 function renderGacha(){
   var box = document.getElementById("gachaBox"); if (!box) return;
   box.innerHTML = "";
@@ -1310,6 +1613,7 @@ function pullGacha(){
   if (S.coins < GACHA_COST) return;
   var pool = gachaPool(); if (!pool.length) return;
   S.coins -= GACHA_COST; S.gachaCount = (S.gachaCount || 0) + 1;
+  xmasProgress("gacha");
   var roll = Math.random() * 100, acc = 0, tier = 1;
   for (var i = 0; i < GACHA_RATES.length; i++) { acc += GACHA_RATES[i][1]; if (roll < acc) { tier = GACHA_RATES[i][0]; break; } }
   var inTier = pool.filter(function(it){ return itemRare(it) === tier; });
@@ -1393,8 +1697,9 @@ document.getElementById("btnShare").addEventListener("click", function(){
 
 document.getElementById("btnOuting").addEventListener("click", function(){
   if (S.outing) return;
-  S.outing = { until: Date.now() + 2 * 3600 * 1000 };
-  document.getElementById("speech").textContent = "いってくるし。お土産、期待してほしいし。";
+  var dest = OUT_DESTS[Math.floor(Math.random()*OUT_DESTS.length)];
+  S.outing = { until: Date.now() + 2 * 3600 * 1000, dest: dest.id };
+  document.getElementById("speech").textContent = dest.ico + " " + dest.name + "へいってくるし。お土産、期待してほしいし。";
   save(); render(); sfx("pop");
 });
 
@@ -1485,6 +1790,9 @@ document.getElementById("paguoWrap").addEventListener("click", function(){
   if (h < 5) line = GREETINGS[4].line;
   document.getElementById("speech").textContent = line;
 })();
+document.getElementById("btnRewardBack").addEventListener("click", function(){
+  document.getElementById("rewardPage").style.display = "none";
+});
 document.getElementById("btnStamp").addEventListener("click", function(){
   var w = document.getElementById("stampWord").value.trim();
   var st = STAMPS.filter(function(x){ return x.word === w; })[0];
@@ -1538,9 +1846,9 @@ if (S.souvenirNote) { toast(S.souvenirNote); document.getElementById("speech").t
 if (S.lastStartDay !== todayStr()) { S.lastStartDay = todayStr(); save(); gaEvent("game_start", { first_time: !!isNewPlayer }); }
 setTimeout(function(){ gaEvent("session_5min", {}); gaEvent("play_5min", {}); }, 5*60*1000);
 if (!S.guideSeen) {
-  S.guideSeen = true; save();
-  var gp = document.getElementById("panelGuide");
-  if (gp) { gp.style.display = "block"; var gb = document.querySelector('[data-panel="panelGuide"]'); if (gb) gb.classList.add("open"); }
+  if (!S.tutStep) S.tutStep = 1;
+  save();
+  setTimeout(showTut, 600);
 }
 
 if (location.hash.indexOf("#code=") === 0) {
