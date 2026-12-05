@@ -114,7 +114,6 @@
   </div>
   <div><span class="rainbow-badge" id="rainbowBadge">🌈 虹色ぱぐお！ぜんぶ絶好調だし！</span></div>
   <div class="tail" id="tailText">しっぽ：ぴこぴこ</div>
-  <div class="zzz" id="zzzBox">💤 Zzz…</div>
   <div id="greatFx">✨ 大成功！ ✨</div>
   <div id="gachaFx"><div class="card"><div id="gachaStage"></div><div id="gachaBtns" style="margin-top:14px;"></div></div></div>
   <div id="outingBoard" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;font-size:17px;font-weight:bold;color:#7a6a9c;background:rgba(255,248,238,.55);z-index:4;text-align:center;">🚶 おでかけ中だし…<br><span id="outingLeft" style="font-size:13px;"></span></div>
@@ -1443,8 +1442,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
   S = defaultState(); save(); render(); toast("最初からになったし。よろしくだし。");
 });
 function updateCooldowns(){
-  var zzz = document.getElementById("zzzBox");
-  if (zzz) { var sleeping = cooldownLeft("sleep") > 0; zzz.classList.toggle("show", sleeping); document.getElementById("paguoImg").classList.toggle("sleeping", sleeping); }
+  document.getElementById("paguoImg").classList.toggle("sleeping", cooldownLeft("sleep") > 0);
   var kinds = [["Feed","feed"],["Pet","pet"],["Play","play"],["Sleep","sleep"]];
   if (S.outing) { kinds.forEach(function(k){ var b2 = document.getElementById("btn"+k[0]); if (b2) b2.disabled = true; }); return; }
   kinds.forEach(function(k){
