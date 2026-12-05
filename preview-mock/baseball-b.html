@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>モック 野球B｜ぱぐスタ デザイン案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; color: #101c28; background: #0d1f33; line-height: 1.6; }
+  .mock-note { background: #f9d616; color: #101c28; font-size: 12px; font-weight: 700; text-align: center; padding: 8px 16px; letter-spacing: .08em; }
+  header { padding: 22px 20px; display: flex; justify-content: space-between; align-items: baseline; color: #fff; }
+  .logo { font-size: 22px; font-weight: 900; letter-spacing: .06em; }
+  .logo small { font-family: 'Poppins', sans-serif; font-size: 9px; letter-spacing: .3em; color: #c9a227; display: block; }
+  .date { font-family: 'Poppins', sans-serif; font-size: 12px; letter-spacing: .14em; color: #9fb4c6; }
+  .hero { padding: 24px 20px 64px; color: #fff; }
+  .kicker { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .26em; color: #f9d616; margin-bottom: 18px; }
+  .hero h1 { font-size: 34px; font-weight: 900; line-height: 1.3; letter-spacing: .02em; }
+  .hero .deck { color: #c3d2df; font-size: 15px; margin-top: 18px; line-height: 1.75; }
+  .scoreboard { margin-top: 44px; background: #081627; border: 1px solid #27435f; border-radius: 8px; padding: 22px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .scoreboard .num { font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 700; color: #f9d616; line-height: 1; }
+  .scoreboard .lab { font-size: 11px; color: #9fb4c6; letter-spacing: .12em; margin-top: 8px; }
+  .board { background: #f4f6f8; padding: 56px 20px 64px; border-radius: 24px 24px 0 0; }
+  .sec-kicker { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .24em; color: #c23a32; margin-bottom: 12px; }
+  h2 { font-size: 25px; font-weight: 900; letter-spacing: .03em; margin-bottom: 20px; }
+  .feature { display: block; text-decoration: none; color: inherit; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,.12); }
+  .feature .visual { height: 150px; background: #f9d616; display: flex; align-items: center; justify-content: center; font-size: 84px; font-weight: 900; color: #101c28; }
+  .feature .body { padding: 20px; }
+  .feature .ttl { font-size: 19px; font-weight: 900; line-height: 1.45; }
+  .feature .sum { font-size: 13px; color: #5a6b7a; margin-top: 8px; }
+  .rail { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 12px; }
+  .rail a { flex: 0 0 220px; text-decoration: none; color: inherit; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,.1); }
+  .rail .visual { height: 84px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; color: #fff; }
+  .rail .body { padding: 14px 16px 16px; }
+  .rail .name { font-weight: 900; font-size: 16px; }
+  .rail .meta { font-family: 'Poppins', sans-serif; font-size: 11px; color: #c23a32; font-weight: 600; letter-spacing: .08em; margin-top: 4px; }
+  footer { background: #f4f6f8; padding: 0 20px 48px; font-size: 12px; color: #8a97a3; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="mock-note">DESIGN MOCK — 野球 案B「球場の電光掲示板」／ 実装前の検討用</div>
+<header>
+  <div class="logo">ぱぐスタ<small>PUG BASEBALL STADIUM</small></div>
+  <div class="date">DEC 5 — FRI</div>
+</header>
+
+<div class="hero">
+  <p class="kicker">TODAY AT THE STADIUM</p>
+  <h1>野球好きの、<br>もうひとつの球場。</h1>
+  <p class="deck">ニュース、データ、ゲーム、カード、ファン交流。野球の楽しさを、ひとつの場所に。</p>
+  <div class="scoreboard">
+    <div><div class="num">26</div><div class="lab">今日のニュース</div></div>
+    <div><div class="num">848</div><div class="lab">ニュース総数</div></div>
+    <div><div class="num">6</div><div class="lab">投票を受付中</div></div>
+  </div>
+</div>
+
+<div class="board">
+  <p class="sec-kicker">TOP STORY</p>
+  <h2>今日の最大の話題</h2>
+  <a class="feature" href="#">
+    <div class="visual">ソ</div>
+    <div class="body">
+      <div class="ttl">森下暢仁、ホークス入団会見「開幕ローテを掴む」</div>
+      <p class="sum">広島からFA移籍した右腕が移籍後初めて公の場に。先発陣の顔ぶれと注目点を整理した。</p>
+    </div>
+  </a>
+
+  <p class="sec-kicker" style="margin-top:56px">FOCUS PLAYERS</p>
+  <h2>推し特集</h2>
+  <div class="rail">
+    <a href="#"><div class="visual" style="background:#0d1f33">前</div><div class="body"><div class="name">前田悠伍</div><div class="meta">13 ARTICLES</div></div></a>
+    <a href="#"><div class="visual" style="background:#c23a32">柴</div><div class="body"><div class="name">柴田獅子</div><div class="meta">3 ARTICLES</div></div></a>
+    <a href="#"><div class="visual" style="background:#f9d616;color:#101c28">森</div><div class="body"><div class="name">森下暢仁</div><div class="meta">18 ARTICLES</div></div></a>
+  </div>
+</div>
+
+<footer>PUG BASEBALL STADIUM — ぱぐスタ（モック）</footer>
+</body>
+</html>
