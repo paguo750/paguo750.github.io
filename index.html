@@ -69,7 +69,7 @@
   <div class="wrap">
     <p class="domain">PUG-O.JP</p>
     <h1>ぱぐのしっぽ</h1>
-    <p class="lead">パグのキャラクター<strong>「ぱぐお」</strong>のホームページ。柱は2つ——毎日読める<strong>4コマ図書館</strong>と、まったり育てる<strong>「ぱぐおのお部屋」</strong>です。</p>
+    <p class="lead">パグのキャラクター<strong>「ぱぐお」</strong>のホームページ。毎日読める<strong>4コマ図書館</strong>と、まったり育てる<strong>「ぱぐおのお部屋」</strong>の2本柱です。</p>
     <div class="stat-strip">
       <div class="stat-cell"><span class="stat-num">168話</span><span class="stat-lab">4コマ図書館</span></div>
       <div class="stat-cell"><span class="stat-num">毎日2回</span><span class="stat-lab">朝6時・夜6時に新作</span></div>
@@ -92,56 +92,102 @@
     <div class="band-grid">
       <div class="band-main">
 <!-- TODAY:START -->
-      <!-- ===== 今日の1話リーダー（枠は自動生成・選択はブラウザ側JS） ===== -->
-      <div class="reader-card">
-        <p class="reader-date" id="reader-date"></p>
-        <p class="reader-reason" id="reader-reason"></p>
-        <img class="reader-img" id="reader-img" alt="">
-        <p class="reader-title" id="reader-title"></p>
-        <div class="reader-nav">
-          <button type="button" class="reader-btn" id="reader-prev">← 前の話</button>
-          <a class="reader-page-link" id="reader-page-link" href="manga/">この話のページへ</a>
-          <button type="button" class="reader-btn" id="reader-next">次の話 →</button>
-        </div>
-        <button type="button" class="reader-next-big" id="reader-next-big">読み終わったら、次の話を読む →</button>
-        <p class="reader-count" id="reader-count"></p>
+<section class="cover-hero">
+  <div class="wrap">
+    <div class="ch-head">
+      <p class="ch-date">12月5日（土）の表紙</p>
+      <h2>今日のぱぐお、2話。</h2>
+      <p class="ch-lead">図書館から、今日の表紙に2話を選びました。SNSより1日早く、図書館で先行公開しています。</p>
+    </div>
+    <div class="ch-grid">
+      <div class="ch-covers">
+    <a class="cover-card" href="manga/tv-mo-keshichauno.html">
+      <span class="cover-tag">朝の話</span>
+      <img src="manga/images/tv-mo-keshichauno-cover.webp" alt="ぱぐお4コマ「テレビ、もう消しちゃうの？」の表紙">
+      <span class="cover-title">「テレビ、もう消しちゃうの？」</span>
+      <span class="cover-hook">テレビの番組が終わる時間。</span>
+      <span class="cover-go">この話を読む →</span>
+    </a>
+    <a class="cover-card" href="manga/calendar-ato-ichimai.html">
+      <span class="cover-tag">夕の話</span>
+      <img src="manga/images/calendar-ato-ichimai-cover.webp" alt="ぱぐお4コマ「カレンダー、あと1枚だし」の表紙">
+      <span class="cover-title">「カレンダー、あと1枚だし」</span>
+      <span class="cover-hook">カレンダーが最後の1枚になった。</span>
+      <span class="cover-go">この話を読む →</span>
+    </a>
       </div>
-      <script src="manga/today-data.js"></script>
-      <script src="manga/today-pick.js"></script>
-      <script>
-      (function () {
-        if (!window.PaguoToday || !window.PAGUO_TODAY_DATA) return;
-        var eps = window.PAGUO_TODAY_DATA.episodes || [];
-        if (!eps.length) return;
-        var now = new Date(Date.now() + 9 * 3600 * 1000);
-        var r = PaguoToday.pick(window.PAGUO_TODAY_DATA, now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCDay());
-        if (!r) return;
-        var idx = eps.indexOf(r.ep);
-        if (idx < 0) idx = 0;
-        var todayIdx = idx;
-        var WD = ['日', '月', '火', '水', '木', '金', '土'];
-        document.getElementById('reader-date').textContent = (now.getUTCMonth() + 1) + '月' + now.getUTCDate() + '日（' + WD[now.getUTCDay()] + '）の1話';
-        function show(i) {
-          idx = (i + eps.length) % eps.length;
-          var ep = eps[idx];
-          var img = document.getElementById('reader-img');
-          img.src = 'manga/images/' + ep.slug + '.webp';
-          img.alt = 'ぱぐおの4コマ「' + ep.title + '」';
-          document.getElementById('reader-title').textContent = '「' + ep.title + '」';
-          document.getElementById('reader-reason').textContent = idx === todayIdx ? r.reason : (ep.hook || '');
-          document.getElementById('reader-page-link').href = 'manga/' + ep.slug + '.html';
-          document.getElementById('reader-count').textContent = '図書館の ' + eps.length + ' 話から（全168話は図書館で）';
-          var tc = document.getElementById('today-check-manga');
-          if (tc && idx === todayIdx) tc.textContent = '今日の1話は「' + ep.title + '」';
-        }
-        document.getElementById('reader-prev').addEventListener('click', function () { show(idx - 1); });
-        document.getElementById('reader-next').addEventListener('click', function () { show(idx + 1); });
-        document.getElementById('reader-next-big').addEventListener('click', function () { show(idx + 1); document.getElementById('reader-img').scrollIntoView({ block: 'center' }); });
-        show(idx);
-        document.addEventListener('DOMContentLoaded', function () { show(idx); });
-      })();
-      </script>
-      <!-- TODAY:END -->
+      <div class="ch-side">
+        <div class="room-window">
+          <div class="rw-frame"><img src="images/paguo-main.png" alt="ぱぐおのお部屋の窓から見えるぱぐお"></div>
+          <h3>お部屋の窓</h3>
+          <div id="room-live" hidden>
+            <div class="room-stats">
+              <div><span class="rs-num" id="rw-lv">-</span><span class="rs-lab">なつき度</span></div>
+              <div><span class="rs-num" id="rw-coins">-</span><span class="rs-lab">コイン</span></div>
+              <div><span class="rs-num" id="rw-days">-</span><span class="rs-lab">お世話日数</span></div>
+              <div><span class="rs-num" id="rw-missions">-</span><span class="rs-lab">今日のミッション</span></div>
+            </div>
+          </div>
+          <p id="room-invite">育成ゲーム「ぱぐおのお部屋」の窓です。遊んでいる端末では、いまのお部屋の様子がここに出ます。</p>
+          <a class="btn" href="game/">お部屋へ行く →</a>
+        </div>
+        <div class="today-check">
+          <h3>今日のチェック</h3>
+          <ul>
+            <li>今日の表紙は「テレビ、もう消しちゃうの？」と「カレンダー、あと1枚だし」</li>
+            <li id="today-check-room">お部屋のミッションは <a href="game/">ゲームのページ</a>で確認できます</li>
+            <li>季節のおすすめ：<a href="manga/kotatsu-kara-derarenai.html">こたつから出られない</a>（冬の話）</li>
+            <li>新着の話は <a href="manga/">4コマ図書館</a> のいちばん上に並んでいます</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="shelf-sec">
+  <div class="wrap">
+    <h2 class="shelf-title">図書館の本棚</h2>
+    <p class="shelf-lead">表紙で選ぶ、ぱぐおの4コマ。人気の話と、今日の棚替え分を並べています。</p>
+    <div class="shelf-grid">
+    <a class="shelf-card" href="manga/atarashii-omocha.html"><img src="manga/images/atarashii-omocha-cover.webp" alt="ぱぐお4コマ「新しいおもちゃ」" loading="lazy"><span>「新しいおもちゃ」</span></a>
+    <a class="shelf-card" href="manga/carry-case-no-kehai.html"><img src="manga/images/carry-case-no-kehai-cover.webp" alt="ぱぐお4コマ「キャリーケースの気配」" loading="lazy"><span>「キャリーケースの気配」</span></a>
+    <a class="shelf-card" href="manga/hinatabokko-no-tokuseki.html"><img src="manga/images/hinatabokko-no-tokuseki-cover.webp" alt="ぱぐお4コマ「日向ぼっこの特等席」" loading="lazy"><span>「日向ぼっこの特等席」</span></a>
+    <a class="shelf-card" href="manga/kankoki-wa-tatakai.html"><img src="manga/images/kankoki-wa-tatakai-cover.webp" alt="ぱぐお4コマ「換毛期は、戦い」" loading="lazy"><span>「換毛期は、戦い」</span></a>
+    <a class="shelf-card" href="manga/nengajo-boku-no-bun-wa.html"><img src="manga/images/nengajo-boku-no-bun-wa-cover.webp" alt="ぱぐお4コマ「年賀状、ボクの分は？」" loading="lazy"><span>「年賀状、ボクの分は？」</span></a>
+    <a class="shelf-card" href="manga/furokyan.html"><img src="manga/images/furokyan-cover.webp" alt="ぱぐお4コマ「風呂キャン」" loading="lazy"><span>「風呂キャン」</span></a>
+    <a class="shelf-card" href="manga/kotatsu-kara-derarenai.html"><img src="manga/images/kotatsu-kara-derarenai-cover.webp" alt="ぱぐお4コマ「こたつから出られない」" loading="lazy"><span>「こたつから出られない」</span></a>
+    <a class="shelf-card" href="manga/shippo-seijitsu.html"><img src="manga/images/shippo-seijitsu-cover.webp" alt="ぱぐお4コマ「しっぽは正直」" loading="lazy"><span>「しっぽは正直」</span></a>
+    <a class="shelf-card" href="manga/yutanpo-wa-yuzuranai.html"><img src="manga/images/yutanpo-wa-yuzuranai-cover.webp" alt="ぱぐお4コマ「湯たんぽは、ゆずらない」" loading="lazy"><span>「湯たんぽは、ゆずらない」</span></a>
+    <a class="shelf-card" href="manga/aitsu-sentaku-chu.html"><img src="manga/images/aitsu-sentaku-chu-cover.webp" alt="ぱぐお4コマ「あいつ、せんたく中」" loading="lazy"><span>「あいつ、せんたく中」</span></a>
+    <a class="shelf-card" href="manga/amaetai-kedo-ienai.html"><img src="manga/images/amaetai-kedo-ienai-cover.webp" alt="ぱぐお4コマ「甘えたいけど、言えない」" loading="lazy"><span>「甘えたいけど、言えない」</span></a>
+    <a class="shelf-card" href="manga/ame-no-hi-wa-denai.html"><img src="manga/images/ame-no-hi-wa-denai-cover.webp" alt="ぱぐお4コマ「雨の日は、でない」" loading="lazy"><span>「雨の日は、でない」</span></a>
+    </div>
+    <p class="shelf-more"><a class="btn sub" href="manga/">図書館で全168話を見る →</a></p>
+  </div>
+</section>
+<script>
+(function () {
+  try {
+    var raw = localStorage.getItem('paguo-ikusei-v1');
+    if (!raw) return;
+    var s = JSON.parse(raw);
+    if (!s || typeof s.natsuki !== 'number') return;
+    var lv = Math.floor(s.natsuki / 25) + 1;
+    document.getElementById('rw-lv').textContent = 'Lv.' + lv;
+    document.getElementById('rw-coins').textContent = (s.coins || 0) + '枚';
+    document.getElementById('rw-days').textContent = (s.days || 0) + '日';
+    var m = s.missions || {};
+    var done = 0;
+    if (m.claimed) { for (var k in m.claimed) { if (m.claimed[k]) done++; } }
+    document.getElementById('rw-missions').textContent = done + '件クリア';
+    document.getElementById('room-live').hidden = false;
+    document.getElementById('room-invite').hidden = true;
+    var tc = document.getElementById('today-check-room');
+    if (tc) tc.textContent = 'お部屋のミッション：今日は' + done + '件クリアしています';
+  } catch (e) {}
+})();
+</script>
+<!-- TODAY:END -->
       </div>
       <div class="band-side">
         <div class="room-card">
