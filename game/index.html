@@ -13,7 +13,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: #fdf6ec; color: #4a3728; padding: 16px; max-width: 520px; margin: 0 auto; }
   h1 { font-size: 20px; text-align: center; margin: 8px 0 2px; }
-  .sub { text-align: center; font-size: 12px; color: #a08b76; margin-bottom: 12px; }
+  .sub { text-align: center; font-size: 12px; color: #7d6650; margin-bottom: 12px; }
   .room { background: linear-gradient(#fff8ee, #fdeeda); border: 3px solid #e8d5bd; border-radius: 20px; padding: 18px 12px 12px; text-align: center; position: relative; min-height: 240px; }
   .room-items { position: absolute; top: 8px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 4px; font-size: 22px; justify-content: flex-start; pointer-events: none; }
   .paguo-wrap { position: relative; display: inline-block; margin-top: 26px; }
@@ -52,7 +52,7 @@
   .shop .ico { font-size: 28px; }
   .shop .info { flex: 1; }
   .shop .name { font-weight: bold; font-size: 14px; }
-  .shop .desc { font-size: 11px; color: #a08b76; }
+  .shop .desc { font-size: 11px; color: #7d6650; }
   .shop button { background: #8ac926; color: #fff; padding: 8px 12px; font-size: 13px; font-weight: bold; white-space: nowrap; }
   .shop button:disabled { background: #ccc; }
   .shop button.wearing { background: #ef7aa0; }
@@ -70,7 +70,7 @@
   .aitsu.tappable img { cursor: pointer; animation: aitsuHop 1s ease-in-out infinite; }
   @keyframes aitsuHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   .aitsu.show { display: block; }
-  .note { font-size: 11px; color: #a08b76; text-align: center; margin-top: 14px; line-height: 1.6; }
+  .note { font-size: 11px; color: #7d6650; text-align: center; margin-top: 14px; line-height: 1.6; }
 
   .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 6px; }
   .menu button { background: #fff; border: 2px solid #f0dfc2; border-radius: 14px; padding: 10px 4px; font-size: 13px; font-weight: bold; color: #7a5c3e; cursor: pointer; font-family: inherit; }
@@ -78,6 +78,14 @@
   .panel { margin-bottom: 8px; }
 .wishbar { background:#fff7ea; color:#4a3728; border:2px dashed #e8b4b8; border-radius:12px; padding:8px 12px; font-size:13px; margin:10px 0 2px; }
 #greatFx { display:none; position:absolute; inset:0; align-items:center; justify-content:center; font-size:30px; font-weight:bold; color:#e8873a; text-shadow:0 2px 0 #fff; z-index:5; pointer-events:none; }
+#gachaFx { display:none; position:fixed; inset:0; background:rgba(60,40,20,.5); z-index:60; align-items:center; justify-content:center; }
+#gachaFx .card { background:#fffaf0; color:#4a3728; border-radius:16px; padding:22px; max-width:320px; width:88%; text-align:center; }
+#gachaFx .big { font-size:64px; }
+#gachaFx img.bigimg { width:200px; max-width:70vw; }
+.shake { animation: gshake .12s infinite; }
+@keyframes gshake { 0%{transform:translateX(0) rotate(0deg)} 25%{transform:translateX(-4px) rotate(-4deg)} 75%{transform:translateX(4px) rotate(4deg)} 100%{transform:translateX(0) rotate(0deg)} }
+.stars { color:#e8a100; font-size:12px; letter-spacing:1px; }
+
 #choiceFx { display:none; position:fixed; inset:0; background:rgba(60,40,20,.45); z-index:50; align-items:center; justify-content:center; }
 #choiceFx .card { background:#fffaf0; color:#4a3728; border-radius:16px; padding:20px; max-width:320px; width:88%; text-align:center; }
 #choiceFx .card button { display:block; width:100%; margin:8px 0; padding:12px; font-size:15px; font-family:inherit; }
@@ -106,10 +114,11 @@
   <div class="tail" id="tailText">しっぽ：ぴこぴこ</div>
   <div class="zzz" id="zzzBox">💤 Zzz…</div>
   <div id="greatFx">✨ 大成功！ ✨</div>
+  <div id="gachaFx"><div class="card"><div id="gachaStage"></div><div id="gachaBtns" style="margin-top:14px;"></div></div></div>
   <div id="outingBoard" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;font-size:17px;font-weight:bold;color:#7a6a9c;background:rgba(255,248,238,.55);z-index:4;text-align:center;">🚶 おでかけ中だし…<br><span id="outingLeft" style="font-size:13px;"></span></div>
   <div class="visitor" id="visitorBox" style="display:none;position:absolute;left:10px;bottom:8px;text-align:center;z-index:3;">
     <img id="visitorImg" src="assets/paguo-main.png" alt="フレンドのぱぐお" style="width:92px;border-radius:10px;">
-    <div id="visitorName" style="font-size:11px;color:#7a6a9c;font-weight:bold;"></div>
+    <div id="visitorName" style="font-size:12.5px;color:#7a6a9c;font-weight:bold;"></div>
   </div>
   <div class="aitsu" id="aitsuBox">
     <span id="aitsuDeco" style="display:none;position:absolute;top:-8px;right:6px;font-size:22px;">🎀</span>
@@ -130,7 +139,7 @@
   <div class="stat"><span class="label">😊 ごきげん</span><div class="bar"><div class="fill-gokigen" id="barGokigen"></div></div><span id="valGokigen"></span></div>
   <div class="stat"><span class="label">😴 ねむさ</span><div class="bar"><div class="fill-nemusa" id="barNemusa"></div></div><span id="valNemusa"></span></div>
   <div class="stat"><span class="label">❤️ なつき度 Lv.<span id="natsukiLv">1</span></span><div class="bar"><div class="fill-natsuki" id="barNatsuki"></div></div><span id="valNatsuki"></span></div>
-  <div style="font-size:11px;color:#a08b76;text-align:right;" id="natsukiNote"></div>
+  <div style="font-size:12.5px;color:#7d6650;text-align:right;" id="natsukiNote"></div>
 </div>
 
 <div class="wishbar" id="wishBar"></div>
@@ -149,13 +158,14 @@
 </div>
 <div class="sys" style="margin:10px 0 2px;">
   <button id="btnOuting" style="width:100%;">🚶 おでかけに行く（2時間）</button>
-  <div id="outingInfo" style="font-size:12px;color:#a08b76;text-align:center;margin-top:4px;"></div>
+  <div id="outingInfo" style="font-size:12px;color:#7d6650;text-align:center;margin-top:4px;"></div>
 </div>
 <div class="menu">
   <button data-panel="panelGuide">❓ ガイド</button>
   <button data-panel="panelMissions">📋 ミッション</button>
   <button data-panel="panelItems">🎒 アイテム</button>
   <button data-panel="panelShop">🛒 ショップ</button>
+  <button data-panel="panelGacha">🎰 ガチャ</button>
   <button data-panel="panelZukan">📖 図鑑</button>
   <button data-panel="panelRally">🗺️ ラリー</button>
   <button data-panel="panelReward">🎁 ご褒美</button>
@@ -202,13 +212,19 @@
 <h2>♾️ くり返しミッション（回数無制限）</h2>
 <div class="shop" id="repeatMission"></div>
 <h2>📋 デイリーミッション（全部クリアで +30）</h2>
-<p style="font-size:11px;color:#a08b76;margin:-4px 0 8px;">サイトめぐりミッションは日替わりで3つ出るし。行って戻ると達成だし。</p>
+<p style="font-size:12.5px;color:#7d6650;margin:-4px 0 8px;">サイトめぐりミッションは日替わりで3つ出るし。行って戻ると達成だし。</p>
 <div class="shop" id="missions"></div>
 </div>
 
 <div class="panel" id="panelShop" style="display:none;">
 <h2>🛒 ショップ</h2>
 <div class="shop" id="shop"></div>
+</div>
+
+<div class="panel" id="panelGacha" style="display:none;">
+<h2>🎰 ぱぐおガチャ（1回 🪙20）</h2>
+<p style="font-size:12px;color:#7d6650;margin:-4px 0 8px;">コレクションアイテムがランダムで出るし。かぶったら、レア度でコインに変換されるし。<br>確率：⭐5 1%／⭐4 10%／⭐3 25%／⭐2 30%／⭐1 34%</p>
+<div class="shop" id="gachaBox"></div>
 </div>
 
 <div class="panel" id="panelZukan" style="display:none;">
@@ -226,11 +242,11 @@
   <div class="item" id="visitorCard" style="margin-bottom:10px;"></div>
   <input id="friendCode" type="text" placeholder="フレンドのあいことば（PAG1-…）" style="width:100%;padding:10px;border:1px solid #e3d3bd;border-radius:10px;font-family:inherit;margin-bottom:8px;">
   <button id="btnVisit" style="width:100%;margin-bottom:14px;">🎀 フレンドのぱぐおを呼ぶ</button>
-  <p id="persistState" style="font-size:11px;color:#a08b76;margin:0 0 6px;">保存の状態：確認中だし…</p>
-  <p style="font-size:11px;color:#a08b76;margin:0 0 8px;">セーブのしくみと引き継ぎ方は、<a href="save.html">セーブ方法ガイド</a>に丁寧に書いてあるし。</p><button id="btnExport">あいことばを発行する</button>
+  <p id="persistState" style="font-size:12.5px;color:#7d6650;margin:0 0 6px;">保存の状態：確認中だし…</p>
+  <p style="font-size:12.5px;color:#7d6650;margin:0 0 8px;">セーブのしくみと引き継ぎ方は、<a href="save.html">セーブ方法ガイド</a>に丁寧に書いてあるし。</p><button id="btnExport">あいことばを発行する</button>
   <textarea id="codeBox" rows="3" placeholder="あいことばはここに出るし。引き継ぐときはここに貼って下のボタンを押すし。"></textarea>
   <div><img id="codeQr" alt="あいことばQR" style="display:none;width:180px;height:180px;margin:8px auto;border-radius:12px;">
-  <p style="font-size:11px;color:#a08b76;">あいことばを発行するとQRコードも出るし。新しい端末でこのページを開いてカメラで読むと、貼り付けの手間がないし。（QRの生成には外部サービスを使うし）</p></div>
+  <p style="font-size:12.5px;color:#7d6650;">あいことばを発行するとQRコードも出るし。新しい端末でこのページを開いてカメラで読むと、貼り付けの手間がないし。（QRの生成には外部サービスを使うし）</p></div>
   <button id="btnImport">あいことばで引き継ぐ</button>
   <button id="btnReset">最初からやり直す</button>
 </div>
@@ -238,7 +254,7 @@
 
 <div class="panel" id="panelRally" style="display:none;">
 <h2>🗺️ ぱぐのしっぽ スタンプラリー（今月）</h2>
-<p style="font-size:11px;color:#a08b76;margin:-4px 0 8px;">各サイトを訪ねるとスタンプが押せるし。1つ +20コイン、全部で +200ボーナスだし。姉妹サイトのページにある「スタンプの言葉」を入力しても押せるし。</p>
+<p style="font-size:12.5px;color:#7d6650;margin:-4px 0 8px;">各サイトを訪ねるとスタンプが押せるし。1つ +20コイン、全部で +200ボーナスだし。姉妹サイトのページにある「スタンプの言葉」を入力しても押せるし。</p>
 <div class="zukan" id="rallyGrid" style="grid-template-columns:repeat(4,1fr);"></div>
 <div class="sys" style="margin-top:10px;">
   <input id="stampWord" type="text" placeholder="スタンプの言葉を入力" style="border:2px solid #e8d5bd;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;">
@@ -253,7 +269,7 @@
 
 <div class="panel" id="panelRank" style="display:none;">
 <h2>👑 なつき度 称号ランキング</h2>
-<p style="font-size:11px;color:#a08b76;margin:-4px 0 8px;">なつきレベルで称号が上がっていくし。いまの自分の位置を確認できるし。</p>
+<p style="font-size:12.5px;color:#7d6650;margin:-4px 0 8px;">なつきレベルで称号が上がっていくし。いまの自分の位置を確認できるし。</p>
 <div class="shop" id="rankList"></div>
 <div class="sys" style="margin-top:10px;"><button id="btnShare">𝕏 で自慢する</button></div>
 </div>
@@ -303,7 +319,24 @@ var ITEMS = [
   { id:"yutanpo", ico:"♨️", name:"湯たんぽ", desc:"部屋", price:150, type:"room" },
   { id:"cushion", ico:"🟤", name:"まるいクッション", desc:"部屋", price:200, type:"room" },
   { id:"ball", ico:"🎾", name:"おもちゃボール", desc:"部屋", price:120, type:"room" },
-  { id:"aitsucushion", ico:"🧸", name:"あいつ用ミニクッション", desc:"部屋／なつきLv.3で解放・あいつが来やすくなる", price:300, type:"room", natsuki:3 }
+  { id:"aitsucushion", ico:"🧸", name:"あいつ用ミニクッション", desc:"部屋／なつきLv.3で解放・あいつが来やすくなる", price:300, type:"room", natsuki:3 },
+  { id:"cap", ico:"🧢", name:"キャップ", desc:"着せ替え", price:120, type:"wear", rare:1 },
+  { id:"gloves", ico:"🧤", name:"てぶくろ", desc:"着せ替え", price:180, type:"wear", rare:2 },
+  { id:"sunglasses", ico:"🕶️", name:"サングラス", desc:"着せ替え", price:220, type:"wear", rare:2 },
+  { id:"sakura", ico:"🌸", name:"さくら飾り", desc:"着せ替え", price:350, type:"wear", rare:3 },
+  { id:"topper", ico:"🎩", name:"シルクハット", desc:"着せ替え", price:600, type:"wear", rare:4 },
+  { id:"poster", ico:"🖼️", name:"ポスター", desc:"部屋", price:110, type:"room", rare:1 },
+  { id:"plant", ico:"🪴", name:"観葉植物", desc:"部屋", price:130, type:"room", rare:1 },
+  { id:"clock", ico:"🕰️", name:"置き時計", desc:"部屋", price:140, type:"room", rare:1 },
+  { id:"bookshelf", ico:"📚", name:"本棚", desc:"部屋", price:260, type:"room", rare:2 },
+  { id:"plush", ico:"🧸", name:"おおきなぬいぐるみ", desc:"部屋", price:280, type:"room", rare:2 },
+  { id:"tv", ico:"📺", name:"テレビ", desc:"部屋", price:320, type:"room", rare:2 },
+  { id:"andon", ico:"🏮", name:"あんどん", desc:"部屋", price:420, type:"room", rare:3 },
+  { id:"sofa", ico:"🛋️", name:"ソファ", desc:"部屋", price:480, type:"room", rare:3 },
+  { id:"game", ico:"🎮", name:"ゲーム機", desc:"部屋", price:520, type:"room", rare:3 },
+  { id:"guitar", ico:"🎸", name:"ギター", desc:"部屋", price:700, type:"room", rare:4 },
+  { id:"telescope", ico:"🔭", name:"望遠鏡", desc:"部屋", price:750, type:"room", rare:4 },
+  { id:"aitsutoy", ico:"🪀", name:"あいつ用おもちゃ", desc:"あいつへのプレゼント", price:170, type:"aitsu", rare:2 }
 ];
 var LINES = {
   feed: ["もぐもぐ…おいしいし。", "ごはんは正義だし。", "もう一個ほしい…気がするし。", "ほっぺに付いてる？ 気のせいだし。", "食べるの、集中しちゃうし。", "これ、好きな味だし。"],
@@ -504,11 +537,11 @@ var STAMP_REWARD = 20, RALLY_BONUS = 200;
 function rallyPeriod(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth()+1); }
 function freshRally(){ return { period: rallyPeriod(), stamps:{}, bonus:false }; }
 function freshMissions(){ return { date:todayStr(), care:0, pet:0, play:0, food:0, pv:{}, claimed:{}, allClaimed:false }; }
-var COOLDOWNS = { feed:0, pet:0, play:30, sleep:300 }; // 分（ごはん・なでなではいつでもOK／お昼寝は5時間に1回）
+var COOLDOWNS = { feed:0, pet:0, play:30, sleep:180 }; // 分（ごはん・なでなではいつでもOK／お昼寝は5時間に1回）
 function defaultState(){
   return { v:2, memories:[], memKeys:{}, wall:null, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
     owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", missions:freshMissions(),
-    lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0 };
+    lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0, randomJumps:0, gachaCount:0 };
 }
 function cooldownLeft(kind){
   if (!S.lastCare) return 0;
@@ -828,7 +861,7 @@ function accrueNatsuki(nowOverride){
   var after = natsukiLevel(S.natsuki);
   if (after > before) onLevelUp(before, after);
 }
-function render(){ renderItems(); renderRank(); renderRepeat(); renderWish(); renderLines(); showChoiceIfPending();
+function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); renderWish(); renderLines(); showChoiceIfPending();
   document.getElementById("coins").textContent = S.coins;
   document.getElementById("days").textContent = S.days;
   var map = [["Onaka",S.onaka],["Gokigen",S.gokigen],["Nemusa",S.nemusa]];
@@ -883,7 +916,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderWish(); re
     else if (it.souvenir) btn = '<button disabled>🚶 おでかけのお土産</button>';
     else if (it.gift) btn = '<button disabled>🎁 Lv.'+it.gift+'の景品</button>';
     else btn = '<button data-buy="'+it.id+'" '+(S.coins<it.price?"disabled":"")+'>買う 🪙'+it.price+'</button>';
-    row.innerHTML = '<span class="ico">'+it.ico+'</span><span class="info"><span class="name">'+it.name+'</span><br><span class="desc">'+it.desc+'</span></span>' + btn;
+    row.innerHTML = '<span class="ico">'+it.ico+'</span><span class="info"><span class="name">'+it.name+'</span> <span class="stars">'+starsStr(itemRare(it))+'</span><br><span class="desc">'+it.desc+'</span><br><span class="desc" style="color:#8a6d3b;">'+itemFx(it)+'</span></span>' + btn;
     shop.appendChild(row);
     });
   });
@@ -897,7 +930,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderWish(); re
     var owned2 = !!S.owned[it.id] || it.type==="food";
     if (S.owned[it.id]) have++;
     var cell = document.createElement("div"); cell.className = "cell" + (S.owned[it.id] ? "" : " locked");
-    cell.innerHTML = (S.owned[it.id] ? it.ico : "❓") + '<span class="nm">' + (S.owned[it.id] ? it.name : "？？？") + '</span>';
+    cell.innerHTML = (S.owned[it.id] ? it.ico : "❓") + '<span class="nm">' + (S.owned[it.id] ? it.name : "？？？") + '</span><br><span class="stars">' + starsStr(itemRare(it)) + '</span>';
     z.appendChild(cell);
   });
   var total = ITEMS.filter(function(i){ return i.type!=="food"; }).length;
@@ -995,20 +1028,21 @@ function renderCalendar(){
   var first = new Date(y, mo, 1).getDay(); var days = new Date(y, mo+1, 0).getDate();
   var html = '<div class="item"><span class="info"><span class="name">📅 ' + y + '年' + (mo+1) + '月</span></span></div>';
   html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;">';
-  ["日","月","火","水","木","金","土"].forEach(function(d){ html += '<div style="color:#a08b76;font-weight:bold;">' + d + '</div>'; });
+  ["日","月","火","水","木","金","土"].forEach(function(d){ html += '<div style="color:#7d6650;font-weight:bold;">' + d + '</div>'; });
   for (var i = 0; i < first; i++) html += '<div></div>';
   for (var d = 1; d <= days; d++) {
     var key = y + "-" + (mo+1) + "-" + d;
     var visited = S.visitDays && S.visitDays[key];
     var today = d === now.getDate();
-    html += '<div style="padding:5px 0;border-radius:8px;' + (today ? 'border:2px solid #ffb703;' : '') + (visited ? 'background:#ffe9a8;font-weight:bold;' : 'color:#c4b096;') + '">' + d + (visited ? '🐾' : '') + '</div>';
+    html += '<div style="padding:5px 0;border-radius:8px;' + (today ? 'border:2px solid #ffb703;' : '') + (visited ? 'background:#ffe9a8;font-weight:bold;' : 'color:#8a7358;') + '">' + d + (visited ? '🐾' : '') + '</div>';
   }
   html += '</div>';
   var total = S.visitDays ? Object.keys(S.visitDays).length : 0;
   var streak = 0; var cur = new Date(y, mo, now.getDate());
   if (!(S.visitDays && S.visitDays[y + "-" + (mo+1) + "-" + now.getDate()])) cur.setDate(cur.getDate() - 1);
   while (S.visitDays && S.visitDays[cur.getFullYear() + "-" + (cur.getMonth()+1) + "-" + cur.getDate()]) { streak++; cur.setDate(cur.getDate() - 1); }
-  html += '<p style="font-size:12px;color:#a08b76;margin-top:8px;">通算 ' + total + ' 日／連続 ' + streak + ' 日 あそびに来たし。</p>';
+  html += '<p style="font-size:12px;color:#7d6650;margin-top:8px;">通算 ' + total + ' 日／連続 ' + streak + ' 日 あそびに来たし。</p>';
+  html += '<p style="font-size:12px;color:#8a6d3b;margin-top:4px;">🔥 連続ログインのご褒美：2日 +20／3日 +30／5日 +50／7日 +100／14日 +200／30日 +500 コイン（連続が続く間、節目で1回ずつ）</p>';
   box.innerHTML = html;
 }
 function renderMissions(){
@@ -1218,21 +1252,97 @@ function namedLine(){
 }
 function currentRank(lv){ var r = RANKS[0]; RANKS.forEach(function(x){ if (lv >= x.lv) r = x; }); return r; }
 
-function repeatAvailable(){
-  try { var t = parseInt(localStorage.getItem("paguo-visit-grants-total") || "0", 10) || 0; return Math.max(0, t - (S.repeatClaimed || 0)); } catch(e){ return 0; }
+var HUB_PAGES = ["/", "/manga/", "/paguo/", "/paguo/column/", "/products/", "/recommend/", "/game/hints/", "/game/hints/coins.html", "/game/hints/natsuki.html", "/game/hints/missions.html", "/game/save.html", "/game/report.html"];
+function randomPageUrl(){
+  var pool = [];
+  EPISODES.forEach(function(e){ pool.push("https://pug-o.jp/manga/" + e.slug + ".html"); });
+  HUB_PAGES.forEach(function(p){ pool.push("https://pug-o.jp" + p); });
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function itemFx(it){
+  if (it.type === "food") {
+    var parts = [];
+    if (it.onaka) parts.push("おなか+" + it.onaka);
+    if (it.gokigen) parts.push("ごきげん+" + it.gokigen);
+    if (it.nemusa) parts.push(it.nemusa > 0 ? "ねむさ+" + it.nemusa : "ねむさ" + it.nemusa);
+    return "効果：" + (parts.length ? parts.join("／") : "なし");
+  }
+  if (it.type === "wear") return "効果：着ると見た目が変わる（専用セリフあり）";
+  if (it.type === "wall") return "効果：部屋の背景が変わる";
+  if (it.type === "aitsu") return it.id === "aitsuribbon" ? "効果：あいつがリボンを付けて遊びに来るようになる" : "効果：あいつが喜ぶプレゼント";
+  if (it.id === "aitsucushion") return "効果：あいつが遊びに来やすくなる";
+  if (it.type === "room") return "効果：部屋に飾られる（インテリア）";
+  return "";
+}
+var GACHA_COST = 20;
+var GACHA_RATES = [[5,1],[4,10],[3,25],[2,30],[1,34]];
+var DUPE_BACK = { 1:5, 2:8, 3:12, 4:20, 5:40 };
+var RARE_MAP = { ribbon:1, yutanpo:1, cushion:1, ball:1, muffler:2, hat:2, aitsuribbon:2, wallsky:2, wallsakura:2, wallnight:2, collar:3, santa:3, antler:3, mochi:3, oni:3, tree:3, kadomatsu:3, aitsucushion:3, flower:3, kotatsu:4, goldcollar:5, bandana:5, crown:5, rainbowmuffler:5 };
+function itemRare(it){ return it.rare || RARE_MAP[it.id] || 1; }
+function starsStr(n){ var s = ""; for (var i = 0; i < n; i++) s += "⭐"; return s; }
+function seasonOnFor(it){
+  if (!it.set) return true;
+  var n = new Date();
+  if (it.set === "xmas") return n.getMonth() === 11;
+  if (it.set === "newyear") return (n.getMonth() === 11 && n.getDate() >= 26) || n.getMonth() === 0;
+  if (it.set === "setsubun") return (n.getMonth() === 0 && n.getDate() >= 15) || (n.getMonth() === 1 && n.getDate() <= 3);
+  return true;
+}
+function gachaPool(){ return ITEMS.filter(function(it){ return it.type !== "food" && !it.gift && !it.souvenir && seasonOnFor(it); }); }
+function renderGacha(){
+  var box = document.getElementById("gachaBox"); if (!box) return;
+  box.innerHTML = "";
+  var row = document.createElement("div"); row.className = "item";
+  row.innerHTML = '<span class="ico">🎰</span><span class="info"><span class="name">ぱぐおガチャ</span><br><span class="desc">1回 🪙20／これまで ' + (S.gachaCount || 0) + ' 回引いたし</span></span>' +
+    '<button data-gacha="1" ' + (S.coins < GACHA_COST ? "disabled" : "") + '>引く 🪙20</button>';
+  box.appendChild(row);
+  box.querySelectorAll("[data-gacha]").forEach(function(b){ b.addEventListener("click", pullGacha); });
+}
+function pullGacha(){
+  if (S.coins < GACHA_COST) return;
+  var pool = gachaPool(); if (!pool.length) return;
+  S.coins -= GACHA_COST; S.gachaCount = (S.gachaCount || 0) + 1;
+  var roll = Math.random() * 100, acc = 0, tier = 1;
+  for (var i = 0; i < GACHA_RATES.length; i++) { acc += GACHA_RATES[i][1]; if (roll < acc) { tier = GACHA_RATES[i][0]; break; } }
+  var inTier = pool.filter(function(it){ return itemRare(it) === tier; });
+  if (!inTier.length) inTier = pool;
+  var it = inTier[Math.floor(Math.random() * inTier.length)];
+  var isNew = !S.owned[it.id];
+  var back = 0;
+  if (isNew) { S.owned[it.id] = true; memOnce("gacha", "はじめてガチャを引いた"); }
+  else { back = DUPE_BACK[itemRare(it)] || 5; S.coins += back; }
+  save();
+  showGachaResult(it, isNew, back);
+  render();
+}
+function showGachaResult(it, isNew, back){
+  var fx = document.getElementById("gachaFx"); var st = document.getElementById("gachaStage"); var bs = document.getElementById("gachaBtns");
+  if (!fx) return;
+  fx.style.display = "flex";
+  st.innerHTML = '<div class="big shake">🎁</div><p style="font-weight:bold;">なにが出るかな…！</p>';
+  bs.innerHTML = "";
+  setTimeout(function(){
+    st.innerHTML = (it.img ? '<img class="bigimg" src="' + it.img + '" alt="">' : '<div class="big">' + it.ico + '</div>') +
+      '<p style="font-weight:bold;font-size:18px;margin:8px 0 2px;">' + it.name + '</p>' +
+      '<p class="stars" style="font-size:16px;">' + starsStr(itemRare(it)) + '</p>' +
+      (isNew ? '<p style="color:#e8873a;font-weight:bold;">✨ NEW！ 図鑑に登録されたし</p>' : '<p>持ってたし… → +' + back + 'コインに変換したし</p>');
+    bs.innerHTML = '<button id="gachaAgain" ' + (S.coins < GACHA_COST ? "disabled" : "") + '>もう一回 🪙20</button> <button id="gachaClose">閉じる</button>';
+    sfx(isNew ? "level" : "coin");
+    document.getElementById("gachaClose").addEventListener("click", function(){ fx.style.display = "none"; });
+    var ag = document.getElementById("gachaAgain"); if (ag) ag.addEventListener("click", function(){ pullGacha(); });
+  }, 950);
 }
 function renderRepeat(){
   var box = document.getElementById("repeatMission"); if (!box) return;
-  var avail = repeatAvailable();
   box.innerHTML = "";
   var row = document.createElement("div"); row.className = "item";
-  row.innerHTML = '<span class="ico">🔎</span><span class="info"><span class="name">コインがもらえるページを開く</span><br><span class="desc">1回 +' + "5" + 'コイン／受け取れる分：' + avail + ' 回分だし。ページを開くたびに増えるし。</span></span>' +
-    (avail > 0 ? '<button data-repeat="1">受け取る +5</button>' : '<button disabled>ページを開くと貯まるし</button>');
+  row.innerHTML = '<span class="ico">\U0001F3B2</span><span class="info"><span class="name">ランダムページへ出発</span><br><span class="desc">押すたびに、ぱぐのしっぽのどこかのページへ飛ぶし。1回 +1コイン／回数無制限（これまで ' + (S.randomJumps || 0) + ' 回）</span></span><button data-jump="1">出発する +1</button>';
   box.appendChild(row);
-  box.querySelectorAll("[data-repeat]").forEach(function(b){ b.addEventListener("click", function(){
-    if (repeatAvailable() <= 0) return;
-    S.repeatClaimed = (S.repeatClaimed || 0) + 1; S.coins += 5; save(); render(); bounce(); sfx("coin");
-    toast("🪙 くり返しミッション達成！ +5コインだし。");
+  box.querySelectorAll("[data-jump]").forEach(function(b){ b.addEventListener("click", function(){
+    S.coins += 1; S.randomJumps = (S.randomJumps || 0) + 1; save();
+    window.open(randomPageUrl(), "_blank");
+    render(); bounce(); sfx("coin");
+    toast("\U0001FA99 +1コイン。いってらっしゃいだし！");
   }); });
 }
 function renderRank(){
@@ -1388,6 +1498,19 @@ if (!S.visitDays) S.visitDays = {}; S.visitDays[todayStr()] = true;
 if (S.loginBonusDay !== todayStr()) {
   S.loginBonusDay = todayStr(); S.coins += 20; save();
   setTimeout(function(){ toast("🎁 ログインボーナス +20コインだし！"); }, 600);
+  // 連続ログインのご褒美（出席簿）
+  var _streak = 0; var _cur = new Date();
+  while (S.visitDays[_cur.getFullYear() + "-" + (_cur.getMonth()+1) + "-" + _cur.getDate()]) { _streak++; _cur.setDate(_cur.getDate() - 1); }
+  var _tiers = [[2,20],[3,30],[5,50],[7,100],[14,200],[30,500]];
+  var _startD = new Date(); _startD.setDate(_startD.getDate() - (_streak - 1));
+  var _startKey = _startD.getFullYear() + "-" + (_startD.getMonth()+1) + "-" + _startD.getDate();
+  if (!S.streakGift || S.streakGift.start !== _startKey) S.streakGift = { start:_startKey, tier:0 };
+  var _newTier = 0, _gift = 0;
+  _tiers.forEach(function(t, idx){ if (_streak >= t[0] && idx + 1 > (S.streakGift.tier || 0)) { _newTier = idx + 1; _gift = t[1]; } });
+  if (_newTier > 0) {
+    S.streakGift.tier = _newTier; S.coins += _gift; save();
+    (function(g, st){ setTimeout(function(){ toast("🔥 " + st + "日連続ログイン！ ご褒美 +" + g + "コインだし！"); sfx("coin"); }, 1500); })(_gift, _streak);
+  }
 }
 // いつでもコイン（回数制限なし）：他ページからのギフトリンク ?gift=NN&src=XX で何度でも受け取れる
 (function giftFromPage(){

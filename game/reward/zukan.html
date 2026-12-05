@@ -3,15 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>図鑑コンプリート ご褒美ページ｜ぱぐおのお部屋</title>
+<title>図鑑コンプリート！｜ぱぐおのお部屋</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: #fdf6ec; color: #4a3728; padding: 24px 16px; max-width: 520px; margin: 0 auto; text-align: center; }
-  .gift { font-size: 16px; font-weight: bold; background: #fff3d6; border: 2px solid #ecd9a8; border-radius: 12px; padding: 12px; display: inline-block; margin-top: 12px; }
-  button { font-family: inherit; background: #ffb703; border: none; border-radius: 12px; padding: 14px 28px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #e09f00; margin-top: 20px; }
-  img { width: 230px; max-width: 70vw; border-radius: 16px; margin: 12px 0; }
-  p.msg { font-size: 15px; line-height: 1.9; margin: 10px 0; white-space: pre-line; }
+  body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: linear-gradient(180deg, #fff6da 0%, #fdf6ec 55%, #ffeef4 100%); color: #4a3728; padding: 28px 16px 40px; max-width: 520px; margin: 0 auto; text-align: center; overflow-x: hidden; }
+  .confetti { position: fixed; top: -12px; width: 9px; height: 15px; z-index: 1; opacity: .85; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(660deg); } }
+  .card { position: relative; z-index: 2; background: #fffdf6; border: 3px double #d9a441; border-radius: 20px; padding: 28px 20px 26px; box-shadow: 0 10px 30px rgba(217,164,65,.25); }
+  .ribbon { display: inline-block; background: linear-gradient(90deg, #e8873a, #ffb703); color: #fff; font-weight: bold; font-size: 13px; letter-spacing: 2px; border-radius: 999px; padding: 6px 16px; margin-bottom: 12px; }
+  h1 { font-size: 27px; margin: 4px 0 6px; }
+  .date { font-size: 12px; color: #a08b76; margin-bottom: 6px; }
+  img.hero { width: 250px; max-width: 74vw; margin: 10px 0 4px; }
+  p.msg { font-size: 15px; line-height: 2.0; margin: 10px 0; white-space: pre-line; }
+  .gift { font-size: 16px; font-weight: bold; background: #fff3d6; border: 2px solid #ecd9a8; border-radius: 12px; padding: 12px; display: inline-block; margin-top: 12px; line-height: 1.7; }
+  button { font-family: inherit; background: #ffb703; color: #4a3728; border: none; border-radius: 12px; padding: 14px 28px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #e09f00; margin-top: 20px; }
+  .sparkle { font-size: 20px; letter-spacing: 6px; }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
@@ -23,14 +29,33 @@
 </script>
 </head>
 <body>
-<div style="font-size:44px;">📖</div>
+<span class="confetti" style="left:0%;background:#ffb703;border-radius:50%;animation-duration:3.2s;animation-delay:0.00s;"></span>
+<span class="confetti" style="left:7%;background:#e8873a;border-radius:2px;animation-duration:3.9s;animation-delay:0.55s;"></span>
+<span class="confetti" style="left:15%;background:#ff8fab;border-radius:2px;animation-duration:4.6s;animation-delay:1.10s;"></span>
+<span class="confetti" style="left:22%;background:#7ec8e3;border-radius:50%;animation-duration:5.3s;animation-delay:1.65s;"></span>
+<span class="confetti" style="left:29%;background:#95d5b2;border-radius:2px;animation-duration:6.0s;animation-delay:2.20s;"></span>
+<span class="confetti" style="left:36%;background:#e8b4b8;border-radius:2px;animation-duration:3.2s;animation-delay:2.75s;"></span>
+<span class="confetti" style="left:44%;background:#ffb703;border-radius:50%;animation-duration:3.9s;animation-delay:3.30s;"></span>
+<span class="confetti" style="left:51%;background:#e8873a;border-radius:2px;animation-duration:4.6s;animation-delay:0.00s;"></span>
+<span class="confetti" style="left:58%;background:#ff8fab;border-radius:2px;animation-duration:5.3s;animation-delay:0.55s;"></span>
+<span class="confetti" style="left:66%;background:#7ec8e3;border-radius:50%;animation-duration:6.0s;animation-delay:1.10s;"></span>
+<span class="confetti" style="left:73%;background:#95d5b2;border-radius:2px;animation-duration:3.2s;animation-delay:1.65s;"></span>
+<span class="confetti" style="left:80%;background:#e8b4b8;border-radius:2px;animation-duration:3.9s;animation-delay:2.20s;"></span>
+<span class="confetti" style="left:88%;background:#ffb703;border-radius:50%;animation-duration:4.6s;animation-delay:2.75s;"></span>
+<span class="confetti" style="left:95%;background:#e8873a;border-radius:2px;animation-duration:5.3s;animation-delay:3.30s;"></span>
+<div class="card">
+<div class="sparkle">🌈 ✨ 🌈</div>
+<div class="ribbon">COLLECTION COMPLETE</div>
 <h1 id="title">図鑑コンプリート！</h1>
-<img src="../assets/paguo-main.png" alt="ぱぐお">
-<p class="msg">ぜんぶ集まったし！
-すごいし、ありがとうだし。これからも一緒だし。</p>
+<p class="date" id="date"></p>
+<img class="hero" src="../assets/wear-rainbow.webp" alt="ぱぐお">
+<p class="msg">図鑑コンプリートだし！
+ぜんぶ集めたの、すごいし。
+ボクの宝物が、あなたの宝物になったし。</p>
 <p class="gift" id="gift">🎁 ご褒美：ボーナス 1000 コイン</p>
 <br>
 <button onclick="location.href='../index.html'">お部屋に戻る</button>
+</div>
 <script>
 "use strict";
 var SAVE_KEY = "paguo-ikusei-v1";
@@ -52,8 +77,9 @@ try {
     }
   }
 } catch(e) {}
+var d = new Date();
+document.getElementById("date").textContent = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日 達成";
 </script>
-
 <script>
 var _a = document.createElement("a");
 _a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title.replace("｜ぱぐおのお部屋","") + "を達成したし！ #ぱぐお") + "&url=" + encodeURIComponent("https://pug-o.jp/");

@@ -30,7 +30,7 @@
 <style>
 .lib-main .page-head { background: linear-gradient(160deg, #2e4a3a, #22392c); }
 .lib-main .page-head h1, .lib-main .page-head p { color: #f5eeda; }
-.lib-main .page-head .domain { color: #c9a227; }
+.lib-main .page-head .domain { color: #dcb84a; }
 .lib-main .page-head a { color: #f5eeda; }
 .lib-main { background: #f8f1de; color: #33302b; }
 .ep-card { border: 1px solid #d8c9a8 !important; border-left: 10px solid #7a4a21 !important; border-radius: 4px 12px 12px 4px !important; box-shadow: 0 6px 0 #b08d57; background: #fffdf6 !important; }
@@ -39,10 +39,10 @@
 .lib-main .sec h2 { border-bottom: 3px double #b08d57; padding-bottom: 8px; }
 .lib-main .ep-card { position: relative; overflow: hidden; }
 .lib-main .ep-card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 10px; background: linear-gradient(180deg, #8a5a2a, #6e4520); }
-.lib-main .ep-card::after { content: "ぱぐお文庫"; position: absolute; top: 8px; left: 6px; background: #f5eeda; color: #7a4a21; border: 1px solid #cbb27f; font-size: 0.62rem; padding: 2px 5px; border-radius: 2px; letter-spacing: 0.08em; }
+.lib-main .ep-card::after { content: "ぱぐお文庫"; position: absolute; top: 8px; left: 6px; background: #f5eeda; color: #7a4a21; border: 1px solid #cbb27f; font-size: 0.7rem; padding: 2px 5px; border-radius: 2px; letter-spacing: 0.08em; }
 #waline .wl-cards { counter-reset: resnum; }
 #waline .wl-card-item { counter-increment: resnum; position: relative; }
-#waline .wl-card-item::before { content: counter(resnum); position: absolute; top: 6px; right: 8px; background: #2e4a3a; color: #f5eeda; font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; }
+#waline .wl-card-item::before { content: counter(resnum); position: absolute; top: 6px; right: 8px; background: #2e4a3a; color: #f5eeda; font-size: 0.78rem; padding: 1px 7px; border-radius: 999px; }
 .manga-fig { max-width: 520px; margin: 0 auto; background:#fffaf3; border:1px solid #e8ddd8; border-radius:20px; padding:18px 14px; color:#26231f; }
 .manga-fig img { width:100%; height:auto; border-radius:8px; }
 .ep-nav { display:flex; gap:10px; justify-content:space-between; max-width:640px; margin:26px auto 0; flex-wrap:wrap; }
@@ -69,7 +69,7 @@
 .next-ep-card .nx-title { display:block; font-size:1.15rem; font-weight:bold; margin:0 0 10px; line-height:1.5; }
 .next-ep-card .nx-btn { display:inline-block; background:#2e4a3a; color:#f5eeda; padding:10px 26px; border-radius:999px; font-weight:bold; }
 .theme-chips { max-width:640px; margin:16px auto 0; text-align:center; }
-.theme-chips a { display:inline-block; margin:3px 4px; padding:6px 14px; background:#fdf6e3; border:1px solid #c9a227; border-radius:999px; color:#5a4020; text-decoration:none; font-size:0.9rem; }
+.theme-chips a { display:inline-block; margin:3px 4px; padding:8px 14px; background:#fdf6e3; border:1px solid #c9a227; border-radius:999px; color:#5a4020; text-decoration:none; font-size:0.9rem; }
 .theme-chips a:hover { background:#f5eeda; }
 </style>
 </head>
@@ -107,6 +107,12 @@
 <div class="manga-fig">
 <img src="images/lib-hon.webp" alt="ぱぐおの4コマ「本の中、入ってみたし」" width="960" height="2016" />
 </div>
+<div class="rally-box">
+<p style="margin:0 0 10px; line-height:1.9;">読み終わったら、記念にスタンプを押していってね。集めたスタンプはスタンプ帳で見られるよ。</p>
+<button type="button" class="btn rally-btn" data-rally-slug="lib-hon">この話のスタンプを押す</button>
+<p style="margin:10px 0 0; font-size:0.9rem;"><a href="../rally/">スタンプ帳を見る</a>（いま <span data-rally-count>0</span> 個）</p>
+</div>
+<script src="../rally.js" defer></script>
 <a class="next-ep-card" href="lib-kainushi.html">
 <img src="images/lib-kainushi-cover.webp" alt="ぱぐおの4コマ「今日はボクが、飼い主だし」のカバー" loading="lazy" />
 <span class="nx-body">
@@ -137,12 +143,6 @@
 <div style="max-width:640px; margin:18px auto 0; background:#fdf6e3; border:1px solid #e8ddd8; border-radius:14px; padding:14px 16px; line-height:1.9; color:#26231f;">
 <p style="margin:0"><strong>飼い主のひとこと</strong>（図書館だけの裏話）<br />絵本の上で寝てしまうのは、読み聞かせあるあるだと思います。頬にページの跡がつく感じと、「読み終わったし」の強がり。その両方を描きたかった回です。</p>
 </div>
-<div class="rally-box">
-<p style="margin:0 0 10px; line-height:1.9;">読み終わったら、記念にスタンプを押していってね。集めたスタンプはスタンプ帳で見られるよ。</p>
-<button type="button" class="btn rally-btn" data-rally-slug="lib-hon">この話のスタンプを押す</button>
-<p style="margin:10px 0 0; font-size:0.9rem;"><a href="../rally/">スタンプ帳を見る</a>（いま <span data-rally-count>0</span> 個）</p>
-</div>
-<script src="../rally.js" defer></script>
 <div class="ad-slot" style="display:none" aria-hidden="true"><!-- AdSense slot (enabled after approval) --></div>
 <nav class="ep-nav" aria-label="話の移動">
 <a href="lib-ichinichi.html">← 前の話<br />「ボクの1日、見てみる？」</a>
@@ -173,6 +173,7 @@
 <p style="margin:0 0 8px; line-height:1.8;"><strong>1位</strong>&nbsp; <a href="carry-case-no-kehai.html">「キャリーケースの気配」</a></p>
 <p style="margin:0 0 8px; line-height:1.8;"><strong>2位</strong>&nbsp; <a href="atarashii-omocha.html">「新しいおもちゃ」</a></p>
 <p style="margin:0 0 8px; line-height:1.8;"><strong>3位</strong>&nbsp; <a href="hinatabokko-no-tokuseki.html">「日向ぼっこの特等席」</a></p></div>
+<p style="text-align:center; font-size:0.92rem; margin:26px 0 0; line-height:1.9;">新作は、この図書館で<strong>SNSより1日早く先行公開</strong>しています。明日の話も、ここで先に読めるよ。</p>
 <div style="max-width:640px; margin:34px auto 0;">
 <h2 style="font-size:1.15rem; margin:0 0 6px;">この話の感想（<span class="waline-comment-count" data-path="/manga/lib-hon.html">0</span>件）</h2>
 <p style="line-height:1.9; margin:0 0 10px;">感想を書いてもらえると、ぱぐおのしっぽが揺れます。本文だけ書けば、そのまま表示されます。個人情報は書かないでください。</p>
@@ -187,6 +188,7 @@
 <p>読んでくれて、ありがとうだし。<br />グッズやスタンプは商品一覧に、最新のお知らせは公式LINEにあるよ。</p>
 <a class="btn" href="../products/">商品一覧を見る</a>
 <a class="btn btn-pink" href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">公式LINEを友だち追加</a>
+<p style="margin:10px 0 0; font-size:0.9rem; line-height:1.8;">新作のお知らせは公式LINEで届くよ。LINEで「壁紙」って送ると、無料のお試し壁紙がもらえるよ。</p>
 <a class="btn btn-ghost" href="./#library-exclusive">図書館限定の棚へ</a>
 <a class="btn btn-ghost" href="../en/manga/lib-hon.html">Read in English</a>
 </div>

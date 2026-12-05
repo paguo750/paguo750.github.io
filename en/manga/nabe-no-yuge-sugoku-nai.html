@@ -30,7 +30,7 @@
 <style>
 .lib-main .page-head { background: linear-gradient(160deg, #2e4a3a, #22392c); }
 .lib-main .page-head h1, .lib-main .page-head p { color: #f5eeda; }
-.lib-main .page-head .domain { color: #c9a227; }
+.lib-main .page-head .domain { color: #dcb84a; }
 .lib-main .page-head a { color: #f5eeda; }
 .lib-main { background: #f8f1de; color: #33302b; }
 .ep-card { border: 1px solid #d8c9a8 !important; border-left: 10px solid #7a4a21 !important; border-radius: 4px 12px 12px 4px !important; box-shadow: 0 6px 0 #b08d57; background: #fffdf6 !important; }
@@ -39,10 +39,10 @@
 .lib-main .sec h2 { border-bottom: 3px double #b08d57; padding-bottom: 8px; }
 .lib-main .ep-card { position: relative; overflow: hidden; }
 .lib-main .ep-card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 10px; background: linear-gradient(180deg, #8a5a2a, #6e4520); }
-.lib-main .ep-card::after { content: "ぱぐお文庫"; position: absolute; top: 8px; left: 6px; background: #f5eeda; color: #7a4a21; border: 1px solid #cbb27f; font-size: 0.62rem; padding: 2px 5px; border-radius: 2px; letter-spacing: 0.08em; }
+.lib-main .ep-card::after { content: "ぱぐお文庫"; position: absolute; top: 8px; left: 6px; background: #f5eeda; color: #7a4a21; border: 1px solid #cbb27f; font-size: 0.7rem; padding: 2px 5px; border-radius: 2px; letter-spacing: 0.08em; }
 #waline .wl-cards { counter-reset: resnum; }
 #waline .wl-card-item { counter-increment: resnum; position: relative; }
-#waline .wl-card-item::before { content: counter(resnum); position: absolute; top: 6px; right: 8px; background: #2e4a3a; color: #f5eeda; font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; }
+#waline .wl-card-item::before { content: counter(resnum); position: absolute; top: 6px; right: 8px; background: #2e4a3a; color: #f5eeda; font-size: 0.78rem; padding: 1px 7px; border-radius: 999px; }
 .manga-fig { max-width: 520px; margin: 0 auto; background:#fffaf3; border:1px solid #e8ddd8; border-radius:20px; padding:18px 14px; color:#26231f; }
 .manga-fig img { width:100%; height:auto; border-radius:8px; }
 .ep-nav { display:flex; gap:10px; justify-content:space-between; max-width:640px; margin:26px auto 0; flex-wrap:wrap; }
@@ -69,7 +69,7 @@
 .next-ep-card .nx-title { display:block; font-size:1.15rem; font-weight:bold; margin:0 0 10px; line-height:1.5; }
 .next-ep-card .nx-btn { display:inline-block; background:#2e4a3a; color:#f5eeda; padding:10px 26px; border-radius:999px; font-weight:bold; }
 .theme-chips { max-width:640px; margin:16px auto 0; text-align:center; }
-.theme-chips a { display:inline-block; margin:3px 4px; padding:6px 14px; background:#fdf6e3; border:1px solid #c9a227; border-radius:999px; color:#5a4020; text-decoration:none; font-size:0.9rem; }
+.theme-chips a { display:inline-block; margin:3px 4px; padding:8px 14px; background:#fdf6e3; border:1px solid #c9a227; border-radius:999px; color:#5a4020; text-decoration:none; font-size:0.9rem; }
 .theme-chips a:hover { background:#f5eeda; }
 </style>
 <style>
@@ -102,17 +102,17 @@
 <nav class="ep-nav ep-nav-top" aria-label="Episode navigation (top)">
 <a href="stove-no-mae-yuzureru.html">&larr; Previous</a>
 <a href="./">Library top</a>
-<a class="off" href="#">Next &rarr;</a>
+<a href="yakiimo-hanbunko-shinai.html">Next &rarr;</a>
 </nav>
 <div class="manga-fig">
 <img src="../../manga/images/nabe-no-yuge-sugoku-nai.webp" alt="Paguo 4-koma manga: Look at All That Steam" width="960" height="2016" />
 </div>
-<a class="next-ep-card" href="shippo-seijitsu.html">
-<img src="../../manga/images/shippo-seijitsu-cover.webp" alt="Cover of the Paguo 4-koma episode 'My Tail Never Lies'" loading="lazy" />
+<a class="next-ep-card" href="yakiimo-hanbunko-shinai.html">
+<img src="../../manga/images/yakiimo-hanbunko-shinai-cover.webp" alt="Cover of the Paguo 4-koma episode 'Want to Split a Sweet Potato?'" loading="lazy" />
 <span class="nx-body">
-<span class="nx-label">Binge-read from the start</span>
-<span class="nx-title">First episode: My Tail Never Lies</span>
-<span class="nx-btn">Start from the first episode</span>
+<span class="nx-label">Keep reading</span>
+<span class="nx-title">Next: Want to Split a Sweet Potato?</span>
+<span class="nx-btn">Read the next episode</span>
 </span>
 </a>
 
@@ -123,11 +123,16 @@
 <nav class="ep-nav" aria-label="Episode navigation">
 <a href="stove-no-mae-yuzureru.html">&larr; Previous<br />Can I Have the Spot by the Heater?</a>
 <a href="./">Back to the library</a>
-<a class="off" href="#">Next &rarr;<br />(coming soon)</a>
+<a href="yakiimo-hanbunko-shinai.html">Next &rarr;<br />Want to Split a Sweet Potato?</a>
 </nav>
 <div style="text-align:center; margin:20px auto 0;"><a class="btn btn-ghost" href="https://twitter.com/intent/post?text=Paguo%204-koma%3A%20Look%20at%20All%20That%20Steam&url=https%3A//pug-o.jp/en/manga/nabe-no-yuge-sugoku-nai.html" target="_blank" rel="noopener">Share on X</a></div>
 <h2 style="text-align:center; font-size:1.15rem; margin:34px 0 14px;">More episodes</h2>
 <div class="ep-grid">
+<article class="ep-card">
+<a href="yakiimo-hanbunko-shinai.html"><img src="../../manga/images/yakiimo-hanbunko-shinai-cover.webp" alt="Cover of the Paguo 4-koma episode 'Want to Split a Sweet Potato?'" loading="lazy" /></a>
+<h3>Want to Split a Sweet Potato?</h3>
+<a class="btn" href="yakiimo-hanbunko-shinai.html">Read this episode</a>
+</article>
 <article class="ep-card">
 <a href="seidenki-kowaku-nai.html"><img src="../../manga/images/seidenki-kowaku-nai-cover.webp" alt="Cover of the Paguo 4-koma episode 'Static Isn't Scary, Right?'" loading="lazy" /></a>
 <h3>Static Isn't Scary, Right?</h3>
@@ -137,11 +142,6 @@
 <a href="tv-mo-keshichauno.html"><img src="../../manga/images/tv-mo-keshichauno-cover.webp" alt="Cover of the Paguo 4-koma episode 'You're Turning Off the TV Already?'" loading="lazy" /></a>
 <h3>You're Turning Off the TV Already?</h3>
 <a class="btn" href="tv-mo-keshichauno.html">Read this episode</a>
-</article>
-<article class="ep-card">
-<a href="omochi-nobisugi.html"><img src="../../manga/images/omochi-nobisugi-cover.webp" alt="Cover of the Paguo 4-koma episode 'Is This Mochi Too Stretchy?'" loading="lazy" /></a>
-<h3>Is This Mochi Too Stretchy?</h3>
-<a class="btn" href="omochi-nobisugi.html">Read this episode</a>
 </article>
 </div>
 <div style="max-width:640px; margin:34px auto 0;">
