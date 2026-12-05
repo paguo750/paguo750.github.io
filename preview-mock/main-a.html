@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>モック 本体A｜ぱぐのしっぽ デザイン案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans JP', sans-serif; color: #2b2118; background: #fffdf8; line-height: 1.6; }
+  .mock-note { background: #2b2118; color: #fff; font-size: 12px; text-align: center; padding: 8px 16px; letter-spacing: .08em; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 20px 20px 0; }
+  .logo { font-weight: 900; font-size: 20px; letter-spacing: .06em; }
+  .logo small { display: block; font-family: 'Poppins', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: .32em; color: #c2607e; }
+  nav { font-family: 'Poppins', sans-serif; font-size: 11px; letter-spacing: .18em; color: #8a7a68; }
+  .hero { padding: 64px 20px 72px; }
+  .kicker { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .24em; color: #c2607e; margin-bottom: 24px; }
+  .hero h1 { font-size: 40px; font-weight: 900; line-height: 1.25; letter-spacing: .04em; }
+  .hero h1 .thin { display: block; font-size: 20px; font-weight: 500; color: #8a7a68; margin-top: 16px; letter-spacing: .08em; }
+  .hero-img { margin: 48px -20px 0; }
+  .hero-img img { width: 100%; display: block; }
+  .stats { display: flex; gap: 32px; padding: 0 20px 64px; }
+  .stat .num { font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600; line-height: 1; }
+  .stat .num span { font-size: 14px; }
+  .stat .lab { font-size: 12px; color: #8a7a68; letter-spacing: .1em; margin-top: 8px; }
+  section { padding: 64px 20px; }
+  section.alt { background: #faf3e7; }
+  .sec-kicker { font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .24em; color: #c2607e; margin-bottom: 16px; }
+  h2 { font-size: 28px; font-weight: 900; line-height: 1.35; letter-spacing: .04em; margin-bottom: 16px; }
+  .lead { font-size: 15px; color: #5c4f42; margin-bottom: 40px; }
+  .covers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cover { text-decoration: none; color: inherit; }
+  .cover img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; box-shadow: 0 6px 15px rgba(0,0,0,.15); display: block; }
+  .cover .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #c2607e; margin: 14px 0 4px; }
+  .cover .ttl { font-size: 16px; font-weight: 700; line-height: 1.45; }
+  .more { display: block; text-align: center; margin-top: 48px; font-family: 'Poppins', sans-serif; font-size: 13px; letter-spacing: .18em; color: #2b2118; text-decoration: none; border: 1px solid #2b2118; padding: 16px; border-radius: 999px; }
+  .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .shelf a { text-decoration: none; color: inherit; font-size: 11px; font-weight: 500; line-height: 1.4; }
+  .shelf img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; box-shadow: 0 6px 15px rgba(0,0,0,.12); display: block; margin-bottom: 6px; }
+  footer { padding: 64px 20px 48px; font-size: 12px; color: #8a7a68; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="mock-note">DESIGN MOCK — 本体 案A「大きなコピーと余白」／ 実装前の検討用</div>
+<header>
+  <div class="logo">ぱぐのしっぽ<small>PUG-O.JP</small></div>
+  <nav>LIBRARY&nbsp;&nbsp;ROOM&nbsp;&nbsp;GOODS</nav>
+</header>
+
+<div class="hero">
+  <p class="kicker">EVERY DAY, TWO STORIES</p>
+  <h1>まいにち、<br>ぱぐおと2話。<span class="thin">4コマ図書館と、育成ゲーム「お部屋」のホームページ</span></h1>
+  <div class="hero-img"><img src="https://pug-o.jp/manga/images/yutanpo-wa-yuzuranai-cover.webp" alt="今日の話の表紙"></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">168<span>話</span></div><div class="lab">4コマ図書館</div></div>
+  <div class="stat"><div class="num">2<span>回/日</span></div><div class="lab">朝6時・夜6時に新作</div></div>
+  <div class="stat"><div class="num">7<span>サイト</span></div><div class="lab">姉妹サイト</div></div>
+</div>
+
+<section class="alt">
+  <p class="sec-kicker">TODAY'S STORIES</p>
+  <h2>今日の2話</h2>
+  <p class="lead">図書館から今日の表紙に選びました。SNSより1日早く、ここで先行公開しています。</p>
+  <div class="covers">
+    <a class="cover" href="#"><img src="https://pug-o.jp/manga/images/kotatsu-kara-derarenai-cover.webp" alt=""><span class="tag">朝の話</span><div class="ttl">「こたつから出られない」</div></a>
+    <a class="cover" href="#"><img src="https://pug-o.jp/manga/images/hatsuyuki-samuishi-cover.webp" alt=""><span class="tag">夕の話</span><div class="ttl">「はつ雪、さむいし」</div></a>
+  </div>
+  <a class="more" href="#">READ IN LIBRARY →</a>
+</section>
+
+<section>
+  <p class="sec-kicker">LIBRARY SHELF</p>
+  <h2>本棚から選ぶ</h2>
+  <div class="shelf">
+    <a href="#"><img src="https://pug-o.jp/manga/images/santa-san-kita-mitai-cover.webp" alt="">サンタさん、来たみたいだし</a>
+    <a href="#"><img src="https://pug-o.jp/manga/images/muffler-makaretashi-cover.webp" alt="">マフラー、巻かれたし</a>
+    <a href="#"><img src="https://pug-o.jp/manga/images/tree-dare-ga-kazatta-no-cover.webp" alt="">ツリー、だれが飾ったの？</a>
+    <a href="#"><img src="https://pug-o.jp/manga/images/omochi-nobisugi-cover.webp" alt="">おもち、のびすぎじゃない？</a>
+    <a href="#"><img src="https://pug-o.jp/manga/images/nengajo-boku-no-bun-wa-cover.webp" alt="">年賀状、ボクの分は？</a>
+    <a href="#"><img src="https://pug-o.jp/manga/images/furokyan-cover.webp" alt="">風呂キャン</a>
+  </div>
+</section>
+
+<footer>PUG-O.JP — ぱぐのしっぽ（モック）</footer>
+</body>
+</html>
