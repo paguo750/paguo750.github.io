@@ -323,3 +323,30 @@ footer .foot-note { margin-top: 14px; font-size: 0.8rem; }
 .lib-card img{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:10px}
 .lib-card h3{margin:6px 0 4px;font-size:1rem}
 .lib-rank{display:inline-block;background:#2e4a3a;color:#f5eeda;font-size:.72rem;padding:2px 8px;border-radius:999px}
+
+/* ===== polish layer 2026-12-05: UI質感の底上げ（フッター帯とカードの影） ===== */
+footer.site {
+  background: #f8f1e6;
+  color: #5a5044;
+  border-top: 3px solid var(--pink);
+  padding: 44px 0 52px;
+  margin-top: 24px;
+}
+footer.site .footer-brand { color: #33302b; }
+footer.site a { color: #a03d5c; }
+footer nav.foot { gap: 8px 10px; margin-top: 18px; }
+footer nav.foot a {
+  display: inline-block; padding: 7px 15px; background: #fffdf6; color: #7a4a5a;
+  border: 1px solid #e5d9bd; border-radius: 999px; text-decoration: none;
+}
+footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
+.lib-card, .set-card {
+  box-shadow: 0 1px 3px rgba(90, 60, 30, .07), 0 10px 26px rgba(90, 60, 30, .06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.lib-card:hover, .set-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(90, 60, 30, .08), 0 16px 32px rgba(90, 60, 30, .10);
+}
+.btn { box-shadow: 0 3px 10px rgba(160, 61, 92, .22); }
+.entrance { box-shadow: 0 1px 3px rgba(90, 60, 30, .06), 0 8px 22px rgba(90, 60, 30, .05); }
