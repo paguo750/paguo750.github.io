@@ -1336,13 +1336,13 @@ function renderRepeat(){
   var box = document.getElementById("repeatMission"); if (!box) return;
   box.innerHTML = "";
   var row = document.createElement("div"); row.className = "item";
-  row.innerHTML = '<span class="ico">\U0001F3B2</span><span class="info"><span class="name">ランダムページへ出発</span><br><span class="desc">押すたびに、ぱぐのしっぽのどこかのページへ飛ぶし。1回 +1コイン／回数無制限（これまで ' + (S.randomJumps || 0) + ' 回）</span></span><button data-jump="1">出発する +1</button>';
+  row.innerHTML = '<span class="ico">\🎲</span><span class="info"><span class="name">ランダムページへ出発</span><br><span class="desc">押すたびに、ぱぐのしっぽのどこかのページへ飛ぶし。1回 +1コイン／回数無制限（これまで ' + (S.randomJumps || 0) + ' 回）</span></span><button data-jump="1">出発する +1</button>';
   box.appendChild(row);
   box.querySelectorAll("[data-jump]").forEach(function(b){ b.addEventListener("click", function(){
     S.coins += 1; S.randomJumps = (S.randomJumps || 0) + 1; save();
     window.open(randomPageUrl(), "_blank");
     render(); bounce(); sfx("coin");
-    toast("\U0001FA99 +1コイン。いってらっしゃいだし！");
+    toast("\🪙 +1コイン。いってらっしゃいだし！");
   }); });
 }
 function renderRank(){
