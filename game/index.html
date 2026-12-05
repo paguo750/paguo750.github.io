@@ -14,7 +14,7 @@
   body { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; background: #fdf6ec; color: #4a3728; padding: 16px; max-width: 520px; margin: 0 auto; }
   h1 { font-size: 20px; text-align: center; margin: 8px 0 2px; }
   .sub { text-align: center; font-size: 12px; color: #7d6650; margin-bottom: 12px; }
-  .room { background: linear-gradient(#fff8ee, #fdeeda); border: 3px solid #e8d5bd; border-radius: 20px; padding: 18px 12px 12px; text-align: center; position: relative; min-height: 240px; }
+  .room { background: #fdf3e3 url("assets/room-bg.webp") center bottom / cover no-repeat; border: 3px solid #e8d5bd; border-radius: 20px; padding: 18px 12px 12px; text-align: center; position: relative; min-height: 300px; overflow: hidden; }
   .room-items { position: absolute; top: 8px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 4px; font-size: 22px; justify-content: flex-start; pointer-events: none; }
   .paguo-wrap { position: relative; display: inline-block; margin-top: 26px; }
   .paguo-wrap img { width: 210px; max-width: 60vw; border-radius: 16px; }
@@ -24,16 +24,6 @@
   @keyframes zfloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
   #paguoImg.sleeping { filter: brightness(.93); }
   .room.rainbow-bg { background: linear-gradient(124deg, #ff9a9a, #ffd28a, #fff79a, #9aff9a, #8ac8ff, #c89aff, #ff9ad5); background-size: 400% 400%; animation: rainbowBg 6s ease infinite; }
-  .room { overflow: hidden; min-height: 300px; }
-  .room::after { content:""; position:absolute; left:0; right:0; bottom:0; height:62px; background: repeating-linear-gradient(90deg, rgba(120,72,20,.14) 0 2px, transparent 2px 58px), linear-gradient(#dfa96d, #cd9257); border-top: 4px solid #b08968; z-index:0; }
-  .room.rainbow-bg::after { opacity:.35; }
-  .room-window { position:absolute; top:12px; right:12px; width:78px; height:96px; background: linear-gradient(#aee3ff, #e9f9ff); border:5px solid #b08968; border-radius:8px; z-index:0; }
-  .room-window::before { content:""; position:absolute; top:12px; left:12px; width:22px; height:22px; border-radius:50%; background:#ffd94d; box-shadow: 28px 36px 0 -6px #ffffff, 2px 44px 0 -4px #ffffff; }
-  .room-window::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, transparent 46%, #b08968 46%, #b08968 54%, transparent 54%), linear-gradient(180deg, transparent 46%, #b08968 46%, #b08968 54%, transparent 54%); }
-  .room-window.night { background: linear-gradient(#1d2a52, #31456e); }
-  .room-window.night::before { background:#f5eeda; box-shadow: 30px 30px 0 -8px #ffffff, 8px 44px 0 -9px #ffffff; }
-  .room-rug { position:absolute; bottom:34px; left:50%; transform:translateX(-50%); width:62%; height:30px; border-radius:50%; background:#f6c9d4; border:3px solid #eda9bc; z-index:0; }
-  .room-floor { position:absolute; left:4px; right:4px; bottom:2px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:0 2px; font-size:32px; line-height:1.05; z-index:1; pointer-events:none; }
   .paguo-wrap { z-index:1; }
   .tail, .rainbow-badge { position:relative; z-index:1; }
 
@@ -119,8 +109,6 @@
 
 <div class="room" id="roomBox">
   <div class="room-items" id="roomItems"></div>
-  <div class="room-window" id="roomWindow"></div>
-  <div class="room-rug"></div>
   <div class="paguo-wrap" id="paguoWrap">
     <img src="assets/paguo-main.png" alt="ぱぐお" id="paguoImg">
     <div class="wear" id="wearSlot"></div>
@@ -908,7 +896,6 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
   document.getElementById("rainbowBadge").classList.toggle("show", isRainbow);
   document.getElementById("wearSlot").textContent = (wear && !wear.img) ? wear.ico : "";
   document.getElementById("roomItems").textContent = ITEMS.filter(function(i){ return i.type==="room" && S.owned[i.id]; }).map(function(i){ return i.ico; }).join(" ");
-  var winEl = document.getElementById("roomWindow"); if (winEl) winEl.classList.toggle("night", S.wall === "wallnight");
   var deco = document.getElementById("aitsuDeco"); if (deco) deco.style.display = S.owned["aitsuribbon"] ? "block" : "none";
   renderVisitor(); renderOuting();
   // ショップ
