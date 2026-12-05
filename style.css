@@ -435,3 +435,43 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 .shelf-card { display: flex; flex-direction: column; gap: .35rem; text-decoration: none; color: #4a3428; font-size: .8rem; font-weight: 700; line-height: 1.35; }
 .shelf-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 14px rgba(90, 60, 30, .14); border: 1px solid #f0e2cc; display: block; }
 .shelf-more { margin-top: 1rem; text-align: center; }
+
+/* ===== 本体トップ v4（寄せ切り・2026-12-05 Ikeda承認） ===== */
+.cv4-hero { padding: 88px 0 96px; }
+.cv4-kicker { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .26em; color: #c2607e; margin-bottom: 28px; }
+.cv4-h1 { font-family: 'Noto Sans JP', sans-serif; font-size: 46px; font-weight: 900; line-height: 1.28; letter-spacing: .03em; color: #2b2118; }
+.cv4-sub { font-size: 15px; font-weight: 500; color: #8a7a68; letter-spacing: .08em; margin-top: 32px; line-height: 1.9; }
+.cv4-figure { margin: 0; }
+.cv4-figure img { width: 100%; display: block; }
+.cv4-figure figcaption { padding: 14px 20px 0; font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 11px; letter-spacing: .16em; color: #8a7a68; max-width: 1080px; margin: 0 auto; }
+.cv4-sec { padding: 96px 0; }
+.cv4-alt { background: #faf3e7; }
+.cv4-h2 { font-family: 'Noto Sans JP', sans-serif; font-size: 30px; font-weight: 900; line-height: 1.4; letter-spacing: .04em; color: #2b2118; }
+.cv4-statement { font-size: 21px; font-weight: 700; line-height: 2.0; letter-spacing: .04em; color: #2b2118; }
+.cv4-big { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 44px; font-weight: 700; color: #c2607e; vertical-align: -6px; }
+.cv4-covers { margin-top: 56px; }
+.cv4-cover-main { display: block; text-decoration: none; color: inherit; margin-bottom: 48px; }
+.cv4-cover-main img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; box-shadow: 0 6px 15px rgba(0,0,0,.15); }
+.cv4-cover-tag { display: block; font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .22em; color: #c2607e; margin-top: 20px; }
+.cv4-cover-ttl { display: block; font-size: 22px; font-weight: 900; margin-top: 6px; color: #2b2118; }
+.cv4-cover-hook { display: block; font-size: 14px; color: #8a7a68; margin-top: 6px; }
+.cv4-cover-sub { display: flex; gap: 16px; text-decoration: none; color: inherit; align-items: center; }
+.cv4-cover-sub img { width: 132px; aspect-ratio: 4/3; object-fit: cover; box-shadow: 0 6px 15px rgba(0,0,0,.12); }
+.cv4-cover-sub .cv4-cover-tag { margin-top: 0; font-size: 10px; }
+.cv4-cover-sub-ttl { display: block; font-size: 16px; font-weight: 700; margin-top: 4px; line-height: 1.5; color: #2b2118; }
+.cv4-more { display: block; text-align: center; margin-top: 64px; font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 13px; letter-spacing: .2em; color: #2b2118; text-decoration: none; border: 1px solid #2b2118; padding: 18px; border-radius: 999px; }
+.cv4-room-img { margin-top: 40px; }
+.cv4-room-img img { width: 100%; display: block; box-shadow: 0 6px 15px rgba(0,0,0,.15); }
+.cv4-room-nums { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; }
+.cv4-num { display: block; font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 34px; font-weight: 600; line-height: 1; color: #2b2118; }
+.cv4-lab { display: block; font-size: 12px; color: #8a7a68; letter-spacing: .1em; margin-top: 8px; }
+.cv4-room-invite { font-size: 14px; color: #8a7a68; margin-top: 32px; line-height: 1.8; }
+.cv4-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+.cv4-shelf-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; box-shadow: 0 6px 15px rgba(0,0,0,.12); }
+@media (min-width: 760px) {
+  .cv4-covers { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: start; }
+  .cv4-cover-main { margin-bottom: 0; }
+  .cv4-cover-sub { flex-direction: column; align-items: stretch; }
+  .cv4-cover-sub img { width: 100%; }
+  .cv4-shelf { grid-template-columns: repeat(4, 1fr); }
+}
