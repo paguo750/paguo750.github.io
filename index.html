@@ -64,54 +64,41 @@
     </header>
 
     <main>
-      <!-- ===== ヒーロー ===== -->
-      <div class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="domain">PUG-O.JP</p>
-            <h1>ぱぐの<br />しっぽ</h1>
-            <p class="lead">
-              ここは、パグのキャラクター<strong>「ぱぐお」</strong>のホームページです。
-              もちもち・だらだら・ときどき甘えん坊。
-              言葉は素直になれないけれど、<strong>のんびり顔でも、しっぽは正直</strong>。
-              LINEスタンプや日々の発信は、ここからどうぞ。
-            </p>
-            <p class="tsundere">
-              ぱぐのしっぽへ、ようこそ。<br />
-              ……べ、別に待ってたわけじゃないし。<br />
-              でも、せっかく来たなら、ゆっくりしてって。
-            </p>
-            <div class="hero-buttons">
-              <a class="btn btn-pink" href="game/">🐾 ぱぐおのお部屋であそぶ</a>
-              <a class="btn btn-ghost" href="manga/">📚 4コマ図書館で読む</a>
-            </div>
-          </div>
-          <figure style="margin:0">
-            <div class="hero-figure">
-              <img src="images/paguo-main.png" alt="伏せてくつろぐパグのキャラクター「ぱぐお」" width="240" height="240" />
-            </div>
-            <figcaption>ぱぐお ― 「ねむいから そっとしといて」</figcaption>
-          </figure>
-        </div>
-      </div>
-
-
-      <!-- ===== ぱぐおのお部屋（育成ゲーム） ===== -->
-      <section class="block" aria-labelledby="game-h" style="padding-top:36px">
-        <div class="wrap">
-          <div style="background:linear-gradient(135deg,#fff3d6,#ffe9a8);border:2px solid #ecd9a8;border-radius:24px;padding:28px 26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;color:#4a3728;">
-            <img src="images/paguo-main.png" alt="ぱぐお" style="width:170px;max-width:40vw;height:auto;">
-            <div style="flex:1;min-width:230px;">
-              <h2 id="game-h" style="margin:0 0 8px;font-size:1.5rem;">🐾 育成ゲーム「ぱぐおのお部屋」公開中</h2>
-              <p style="margin:0 0 6px;line-height:1.9;">ぱぐおとまったり暮らす育成ゲーム。お世話をしたり、着せ替えを集めたり、サイトをめぐってコインを貯めたり。弱ったりはしないから、たまに会いに来るだけでも大丈夫だよ。</p>
-              <p style="margin:0 0 14px;line-height:1.9;">なでなでは、お部屋の中でできるようになったよ。</p>
-              <a class="btn btn-pink" href="game/" style="font-size:1.05rem;padding:12px 28px;">お部屋であそぶ</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== 4コマ図書館（最優先の入口） ===== -->
+      <!-- ===== ヒーロー（二本柱） ===== -->
+<div class="hero2">
+  <div class="wrap">
+    <p class="domain">PUG-O.JP</p>
+    <h1>ぱぐのしっぽ</h1>
+    <p class="lead">パグのキャラクター<strong>「ぱぐお」</strong>のホームページ。柱は2つ——毎日読める<strong>4コマ図書館</strong>と、まったり育てる<strong>「ぱぐおのお部屋」</strong>です。</p>
+    <div class="stat-strip">
+      <div class="stat-cell"><span class="stat-num">168話</span><span class="stat-lab">4コマ図書館</span></div>
+      <div class="stat-cell"><span class="stat-num">毎日2回</span><span class="stat-lab">朝6時・夜6時に新作</span></div>
+      <div class="stat-cell"><span class="stat-num">公開中</span><span class="stat-lab">育成ゲーム「お部屋」</span></div>
+      <div class="stat-cell"><span class="stat-num">4セット</span><span class="stat-lab">LINEスタンプ販売中</span></div>
+      <div class="stat-cell"><span class="stat-num">6サイト</span><span class="stat-lab">姉妹サイト</span></div>
+    </div>
+    <nav class="jump-nav jump-nav-light">
+      <a href="#lib-h">4コマ図書館</a><a href="game/">お部屋であそぶ</a><a href="#news-h">新着・お知らせ</a><a href="#sisters-h">姉妹サイト</a><a href="products/">グッズ・スタンプ</a>
+    </nav>
+    <div class="pillars">
+      <a class="pillar pillar-game" href="game/">
+        <img src="images/paguo-main.png" alt="伏せてくつろぐパグのキャラクター「ぱぐお」">
+        <span class="pillar-tag">育成ゲーム</span>
+        <span class="pillar-head">ぱぐおのお部屋</span>
+        <span class="pillar-desc">ぱぐおとまったり暮らす育成ゲーム。お世話と着せ替え収集が中心で、弱ったりはしないから、たまに会いに来るだけでも大丈夫。デイリーミッションでコインを貯めて、アイテムを集めよう。</span>
+        <span class="pillar-go">お部屋であそぶ →</span>
+      </a>
+      <a class="pillar pillar-lib" href="manga/">
+        <img src="images/4koma-01.jpg" alt="ぱぐおの4コマ漫画">
+        <span class="pillar-tag">4コマ漫画の本館</span>
+        <span class="pillar-head">ぱぐおの4コマ図書館</span>
+        <span class="pillar-desc">全168話をまとめて読める本館。新作はSNSより<strong>1日早く先行公開</strong>しています。毎朝6時と夕方6時に追加。</span>
+        <span class="pillar-go">図書館で読む →</span>
+      </a>
+    </div>
+  </div>
+</div>
+<!-- ===== 4コマ図書館（最優先の入口） ===== -->
       <section class="block" aria-labelledby="lib-h" style="padding-top:36px">
         <div class="wrap">
           <div class="sec-head">
@@ -251,10 +238,10 @@
               <p>「鍋の湯気、すごくない？」</p>
               <span class="e-go">この話を読む →</span>
             </a>
-            <a class="entrance" href="https://pug-o.jp/column/pug-exercise.html">
+            <a class="entrance" href="https://pug-o.jp/column/pug-shampoo.html">
               <span class="e-icon" aria-hidden="true">📝</span>
               <h3>コラム</h3>
-              <p>パグの運動不足と室内遊び｜無理のない運動の考え方と、雨の日の遊び方</p>
+              <p>パグのシャンプーとお風呂の入れ方｜頻度・お湯の温度・乾かし方のコツ</p>
               <span class="e-go">コラムを読む →</span>
             </a>
           </div>
@@ -415,36 +402,42 @@
           </div>
           <div class="entrances">
             <a class="entrance" href="https://baseball.pug-o.jp/">
+              <img class="e-thumb" src="https://baseball.pug-o.jp/images/ogp.png" alt="" loading="lazy">
               <span class="e-icon" aria-hidden="true">⚾</span>
               <h3>飼い主の野球コメントスタジアム</h3>
               <p>プロ野球と日本人メジャーリーガーのニュースを、自分の言葉の要約と出典リンクで紹介。コメント欄や掲示板で語り合える、飼い主の趣味全開の場所だよ。</p>
               <span class="e-go">野球サイトへ行く →</span>
             </a>
             <a class="entrance" href="https://tools.pug-o.jp/">
+              <img class="e-thumb" src="https://tools.pug-o.jp/images/icon-1024.png" alt="" loading="lazy">
               <span class="e-icon" aria-hidden="true">🔑</span>
               <h3>ぱぐおとお勉強</h3>
               <p>資格の解説、一問一答ドリルと単語カード、4コマで学ぶ英語学習。全部無料・登録不要で使えるよ。</p>
               <span class="e-go">資格サイトへ行く →</span>
             </a>
             <a class="entrance" href="https://invest.pug-o.jp/">
+              <img class="e-thumb" src="https://invest.pug-o.jp/images/ogp.png" alt="" loading="lazy">
               <span class="e-icon" aria-hidden="true">📈</span>
               <h3>投資のしっぽ</h3>
               <p>投資ニュースの事実のまとめと、銘柄図鑑121件。感想や予想は書かず、数値には出典と基準日を付けているよ。</p>
               <span class="e-go">投資サイトへ行く →</span>
             </a>
             <a class="entrance" href="https://beauty.pug-o.jp/">
+              <img class="e-thumb" src="https://beauty.pug-o.jp/images/ogp.png" alt="" loading="lazy">
               <span class="e-icon" aria-hidden="true">💄</span>
               <h3>ぱぐ美</h3>
               <p>美容の基礎知識と、化粧品の成分の解説。効能の断定はせず、出典つきで仕組みを整理しているよ。</p>
               <span class="e-go">美容サイトへ行く →</span>
             </a>
             <a class="entrance" href="https://biz.pug-o.jp/">
+              <img class="e-thumb" src="https://biz.pug-o.jp/images/ogp.png" alt="" loading="lazy">
               <span class="e-icon" aria-hidden="true">💼</span>
               <h3>ビジぱぐ</h3>
               <p>仕事で使うビジネス知識。Excelのドリルや単語カード、ビジネスニュース、AI活用の解説があるよ。</p>
               <span class="e-go">ビジネスサイトへ行く →</span>
             </a>
             <a class="entrance" href="https://travel.pug-o.jp/">
+              <img class="e-thumb" src="https://travel.pug-o.jp/images/ogp.png" alt="" loading="lazy">
               <span class="e-icon" aria-hidden="true">🧳</span>
               <h3>二ぱぐ三日</h3>
               <p>日本各地の二泊三日旅行プランだけの専門サイト。地図から都道府県を選んで、その土地の二泊三日の回り方を時刻つきで紹介しているよ。</p>
