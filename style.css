@@ -374,7 +374,7 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 .entrance .e-thumb { width: 100%; height: 110px; object-fit: cover; display: block; border-radius: 12px; margin-bottom: 10px; }
 
 /* ===== top redesign 2026-12-05 stage 2: 今日のぱぐおバンド＋絵本の質感 ===== */
-.today-band { background: #fffaf3; border-top: 2px dashed #ecd9a8; border-bottom: 2px dashed #ecd9a8; }
+.today-band { background: #fffaf3; color: #4a3f30; border-top: 2px dashed #ecd9a8; border-bottom: 2px dashed #ecd9a8; }
 .band-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 860px) { .band-grid { grid-template-columns: 1.5fr 1fr; } }
 .reader-card { background: #fff; border: 1px solid #f0d9de; border-radius: 20px; padding: 20px 18px; box-shadow: 0 2px 5px rgba(120,60,70,.07), 0 16px 34px rgba(120,60,70,.09); color: #26231f; }
