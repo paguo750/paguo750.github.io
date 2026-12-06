@@ -180,6 +180,7 @@
   <button id="btnOuting" style="width:100%;">🚶 おでかけに行く（2時間）</button>
   <div id="outingInfo" style="font-size:12px;color:#7d6650;text-align:center;margin-top:4px;"></div>
   <div id="travelTip" style="display:none;font-size:12.5px;text-align:center;margin-top:6px;background:#eef6ff;border:1px solid #bcd8f5;border-radius:10px;padding:8px 10px;"></div>
+  <div id="passportLine" style="font-size:12px;color:#7d6650;text-align:center;margin-top:4px;"></div>
 </div>
 <div id="tutBox"><div class="tut-card">
   <div id="tutTitle" style="font-weight:bold;font-size:17px;margin-bottom:8px;"></div>
@@ -262,10 +263,20 @@
   <p class="desc" style="font-size:13px;color:#7d6650;">30秒間、落ちてくるおやつをバスケットでキャッチだし（指で動かす）。⭐は+3点、🧦は-2点。1日3回まで、スコア×2コイン（最大50）もらえるし。</p>
   <div id="mgArea"><div id="mgPug">🧺</div></div>
   <div class="item"><span class="info"><span class="name" id="mgInfo">スコア 0 ／ 残り 30秒</span></span><button id="btnMgStart">スタート</button></div>
+  <h3 style="margin-top:20px;">🎯 ミニゲーム「しっぽストップ」</h3>
+  <p class="desc" style="font-size:13px;color:#7d6650;">ゲージの上を🐾が左右に動くし。「ストップ」で止めて、真ん中の🎯ゾーンに近いほどコインだし（ど真ん中50／近さで30・15・5）。1日3回まで。</p>
+  <div id="mg2Area" style="position:relative;height:52px;border-radius:14px;background:linear-gradient(90deg,#ffe9c9,#fff7e8,#ffe9c9);border:2px solid #e8d5bd;margin-top:8px;">
+    <div id="mg2Zone" style="position:absolute;top:0;bottom:0;background:rgba(255,143,171,.35);border-left:2px dashed #e8879f;border-right:2px dashed #e8879f;"></div>
+    <div id="mg2Marker" style="position:absolute;top:50%;transform:translate(-50%,-50%);font-size:26px;left:0%;">🐾</div>
+  </div>
+  <div class="item"><span class="info"><span class="name" id="mg2Info">止めた位置でコインが決まるし</span></span><button id="btnMg2">スタート</button></div>
 </div>
 <div class="panel" id="panelZukan" style="display:none;">
 <h2>📖 コレクション図鑑（<span id="zukanRate">0</span>%）</h2>
 <div class="zukan" id="zukan"></div>
+<h2 style="margin-top:20px;">👗 コーデ図鑑（<span id="coordCount">0</span>/8）</h2>
+<p style="font-size:12px;color:#7d6650;margin:-4px 0 8px;">着せ替えとお部屋の組み合わせで生まれるコーデだし。成立すると +20コイン。ヒント：季節の着せ替え×背景、景品×特別な状態…</p>
+<div class="zukan" id="coordZukan"></div>
 </div>
 
 <div class="panel" id="panelData" style="display:none;">
@@ -617,7 +628,7 @@ function freshRally(){ return { period: rallyPeriod(), stamps:{}, bonus:false };
 function freshMissions(){ return { date:todayStr(), care:0, pet:0, play:0, food:0, pv:{}, claimed:{}, allClaimed:false }; }
 var COOLDOWNS = { feed:0, pet:0, play:30, sleep:180 }; // 分（ごはん・なでなではいつでもOK／お昼寝は5時間に1回）
 function defaultState(){
-  return { v:2, memories:[], memKeys:{}, wall:null, bgskin:null, xmas:null, ev:null, codeAt:null, travelTip:null, mgDay:"", mgPlays:0, rareDay:"", tutStep:0, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
+  return { v:2, memories:[], memKeys:{}, wall:null, bgskin:null, xmas:null, ev:null, codeAt:null, travelTip:null, coords:{}, passport:{}, passportDone:false, mg2Day:"", mg2Plays:0, startDay:"", annivYear:0, mgDay:"", mgPlays:0, rareDay:"", tutStep:0, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
     owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", missions:freshMissions(),
     lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0, randomJumps:0, gachaCount:0, lastStartDay:"" };
 }
@@ -785,6 +796,44 @@ var RARE_LINES = [
   { id:"ri2", kind:"idle", text:"あいつが置いていったし…！" },
   { id:"ri3", kind:"idle", text:"ほしくず、きらきらだし…" }
 ];
+var COORDS = [
+  { id:"seiya", name:"聖夜コーデ", line:"聖夜コーデだし。静かな夜に、鈴の音だし。", test:function(rb){ return S.wearing === "santa" && S.bgskin === "bgnight"; } },
+  { id:"hoshizora", name:"星空コーデ", line:"星空コーデだし。ほしぞらバンダナが夜に映えるし。", test:function(rb){ return S.wearing === "bandana" && S.wall === "wallnight"; } },
+  { id:"oshogatsu", name:"お正月コーデ", line:"お正月コーデだし。今年もよろしくだし。", test:function(rb){ return S.wearing === "mochi" && S.bgskin === "bgtatami"; } },
+  { id:"sakura", name:"さくらコーデ", line:"さくらコーデだし。春の風だし。", test:function(rb){ return S.wearing === "sakura" && S.wall === "wallsakura"; } },
+  { id:"sorairo", name:"そらいろコーデ", line:"そらいろコーデだし。お空とおそろいだし。", test:function(rb){ return S.wearing === "hat" && S.wall === "wallsky"; } },
+  { id:"osama", name:"王さまコーデ", line:"王さまコーデだし…！虹色のお部屋に王冠、伝説だし。", test:function(rb){ return S.wearing === "crown" && rb; } },
+  { id:"attaka", name:"あったかコーデ", line:"あったかコーデだし。畳にマフラー、ほっこりだし。", test:function(rb){ return S.wearing === "muffler" && S.bgskin === "bgtatami"; } },
+  { id:"osoroi", name:"おそろいコーデ", line:"おそろいコーデだし。あいつとリボンがおそろいだし。", test:function(rb){ return S.wearing === "ribbon" && !!S.owned["aitsuribbon"]; } }
+];
+function checkCoords(isRainbow){
+  if (!S.coords) S.coords = {};
+  if (S.outing) return;
+  for (var i = 0; i < COORDS.length; i++) {
+    var c = COORDS[i];
+    if (S.coords[c.id]) continue;
+    var ok = false; try { ok = c.test(isRainbow); } catch(e) {}
+    if (ok) {
+      S.coords[c.id] = true; S.coins += 20; save();
+      document.getElementById("speech").textContent = c.line;
+      toast("👗 コーデ成立！「" + c.name + "」を図鑑に登録 +20コインだし！"); sfx("level");
+      return;
+    }
+  }
+}
+function renderCoordZukan(){
+  var box = document.getElementById("coordZukan"); if (!box) return;
+  if (!S.coords) S.coords = {};
+  var got = COORDS.filter(function(c){ return S.coords[c.id]; }).length;
+  var cc = document.getElementById("coordCount"); if (cc) cc.textContent = got;
+  box.innerHTML = "";
+  COORDS.forEach(function(c){
+    var has = !!S.coords[c.id];
+    var cell = document.createElement("div"); cell.className = "cell" + (has ? "" : " locked");
+    cell.innerHTML = (has ? "👗" : "❓") + '<span class="nm">' + (has ? c.name : "？？？") + '</span>';
+    box.appendChild(cell);
+  });
+}
 function grantMilestone(m){
   S.coins += m.coins;
   if (m.gift && !S.owned[m.gift]) S.owned[m.gift] = true;
@@ -981,6 +1030,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
   roomEl.style.background = isRainbow ? "" : ((S.bgskin && BG_IMG[S.bgskin]) ? ('url("' + BG_IMG[S.bgskin] + '") center bottom / cover no-repeat') : (WALL_BG[S.wall] || ""));
   document.getElementById("rainbowBadge").classList.toggle("show", isRainbow);
   document.getElementById("wearSlot").textContent = (wear && !wear.img) ? wear.ico : "";
+  checkCoords(isRainbow);
   var deco = document.getElementById("aitsuDeco"); if (deco) deco.style.display = S.owned["aitsuribbon"] ? "block" : "none";
   renderVisitor(); renderOuting();
   // ショップ
@@ -1030,6 +1080,7 @@ function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); r
   var total = ITEMS.filter(function(i){ return i.type!=="food"; }).length;
   var haveP = ITEMS.filter(function(i){ return i.type!=="food" && S.owned[i.id]; }).length;
   document.getElementById("zukanRate").textContent = Math.round(haveP/total*100);
+  renderCoordZukan();
   settleOuting();
   renderOuting();
   checkZukan();
@@ -1089,6 +1140,19 @@ function settleOuting(){
     else if (!S.owned["flower"]) { S.owned["flower"] = true; S.souvenirNote = "🧳 おかえりだし！なんと「💐 小さな花束」を持って帰ったし。"; }
     else { S.coins += 100; S.souvenirNote = "🧳 おかえりだし！お土産に 100 コインを持って帰ったし。"; }
     if (odest) S.travelTip = odest.id;
+    if (odest) {
+      if (!S.passport) S.passport = {};
+      if (!S.passport[odest.id]) {
+        S.passport[odest.id] = true;
+        var pc = OUT_DESTS.filter(function(d){ return S.passport[d.id]; }).length;
+        if (pc >= OUT_DESTS.length && !S.passportDone) {
+          S.passportDone = true; S.coins += 200;
+          S.souvenirNote = (S.souvenirNote ? S.souvenirNote + " " : "") + "🛂 おでかけパスポート全制覇！ボーナス +200コインだし！";
+        } else {
+          S.souvenirNote = (S.souvenirNote ? S.souvenirNote + " " : "") + "🛂 パスポートに「" + odest.name + "」のスタンプだし（" + pc + "/5）。";
+        }
+      }
+    }
     memOnce("first_outing", "初めておでかけした日");
     xmasProgress("outing");
     save();
@@ -1120,6 +1184,11 @@ function renderOuting(){
       var tc = document.getElementById("travelTipClose");
       if (tc) tc.addEventListener("click", function(e){ e.preventDefault(); S.travelTip = null; save(); renderOuting(); });
     } else tip.style.display = "none";
+  }
+  var pl = document.getElementById("passportLine");
+  if (pl) {
+    var got = OUT_DESTS.filter(function(d){ return S.passport && S.passport[d.id]; }).length;
+    pl.textContent = "🛂 おでかけパスポート：" + OUT_DESTS.map(function(d){ return d.ico + ((S.passport && S.passport[d.id]) ? "✓" : "・"); }).join(" ") + "（" + got + "/5）" + (S.passportDone ? " 全制覇🎉 +200済" : " 全制覇で+200コイン");
   }
 }
 function renderVisitor(){
@@ -1509,6 +1578,41 @@ function mgEnd(){
   document.getElementById("mgPug").style.left = "50%";
   document.getElementById("btnMgStart").addEventListener("click", mgStart);
 })();
+var MG2 = { on:false, pos:0, dir:1, iv:null, zone:50 };
+function mg2ResetDay(){ var t = todayStr(); if (S.mg2Day !== t) { S.mg2Day = t; S.mg2Plays = 0; } }
+function mg2Info(txt){ var el = document.getElementById("mg2Info"); if (el) el.textContent = txt; }
+function mg2Start(){
+  mg2ResetDay();
+  if (MG2.on) { mg2Stop(); return; }
+  if (S.mg2Plays >= 3) { toast("今日のしっぽストップは3回までだし。また明日だし。"); return; }
+  S.mg2Plays += 1; save();
+  MG2.zone = 35 + Math.random() * 30; MG2.pos = 0; MG2.dir = 1; MG2.on = true;
+  var zone = document.getElementById("mg2Zone");
+  zone.style.left = (MG2.zone - 8) + "%"; zone.style.width = "16%";
+  document.getElementById("btnMg2").textContent = "ストップ！";
+  mg2Info("🎯ゾーンで止めるし…！（今日 " + S.mg2Plays + "/3 回目）");
+  MG2.iv = setInterval(function(){
+    MG2.pos += MG2.dir * 1.7;
+    if (MG2.pos >= 100) { MG2.pos = 100; MG2.dir = -1; }
+    if (MG2.pos <= 0) { MG2.pos = 0; MG2.dir = 1; }
+    document.getElementById("mg2Marker").style.left = MG2.pos + "%";
+  }, 16);
+  gaEvent("minigame_play", { game: "tailstop" });
+}
+function mg2Stop(){
+  if (!MG2.on) return;
+  MG2.on = false; clearInterval(MG2.iv);
+  document.getElementById("btnMg2").textContent = "スタート";
+  var dist = Math.abs(MG2.pos - MG2.zone);
+  var gain = dist <= 3 ? 50 : dist <= 8 ? 30 : dist <= 15 ? 15 : dist <= 25 ? 5 : 0;
+  S.coins += gain; save(); render();
+  mg2Info(gain >= 50 ? "🎯 ど真ん中！！" : gain > 0 ? "おしい！" : "はずれたし…");
+  toast(gain > 0 ? "🎯 しっぽストップ！ +" + gain + "コインだし！" : "🎯 しっぽストップ…はずれたし。また挑戦だし。");
+  sfx(gain > 0 ? "coin" : "care");
+}
+(function(){
+  var b = document.getElementById("btnMg2"); if (b) b.addEventListener("click", mg2Start);
+})();
 (function(){
   var pd = document.getElementById("panelData"); if (!pd) return;
   var wrap = document.createElement("div"); wrap.className = "item";
@@ -1669,26 +1773,77 @@ function renderGacha(){
   row.innerHTML = '<span class="ico">🎰</span><span class="info"><span class="name">ぱぐおガチャ</span><br><span class="desc">1回 🪙20／これまで ' + (S.gachaCount || 0) + ' 回引いたし</span></span>' +
     '<button data-gacha="1" ' + (S.coins < GACHA_COST ? "disabled" : "") + '>引く 🪙20</button>';
   box.appendChild(row);
+  var row10 = document.createElement("div"); row10.className = "item";
+  row10.innerHTML = '<span class="ico">🎰</span><span class="info"><span class="name">10連ガチャ</span><br><span class="desc">一気に10回／⭐3以上が1つ確定だし</span></span>' +
+    '<button data-gacha10="1" ' + (S.coins < GACHA_COST * 10 ? "disabled" : "") + '>10連 🪙200</button>';
+  box.appendChild(row10);
   box.querySelectorAll("[data-gacha]").forEach(function(b){ b.addEventListener("click", pullGacha); });
+  box.querySelectorAll("[data-gacha10]").forEach(function(b){ b.addEventListener("click", pullGacha10); });
+}
+function rollGachaItem(pool, minTier){
+  var roll = Math.random() * 100, acc = 0, tier = 1;
+  for (var i = 0; i < GACHA_RATES.length; i++) { acc += GACHA_RATES[i][1]; if (roll < acc) { tier = GACHA_RATES[i][0]; break; } }
+  if (minTier && tier < minTier) tier = minTier;
+  var inTier = pool.filter(function(it){ return itemRare(it) === tier; });
+  if (!inTier.length) inTier = pool;
+  return inTier[Math.floor(Math.random() * inTier.length)];
+}
+function grantGachaItem(it){
+  var isNew = !S.owned[it.id], back = 0;
+  if (isNew) { S.owned[it.id] = true; memOnce("gacha", "はじめてガチャを引いた"); }
+  else { back = DUPE_BACK[itemRare(it)] || 5; S.coins += back; }
+  return { isNew:isNew, back:back };
 }
 function pullGacha(){
   if (S.coins < GACHA_COST) return;
   var pool = gachaPool(); if (!pool.length) return;
   S.coins -= GACHA_COST; S.gachaCount = (S.gachaCount || 0) + 1;
   xmasProgress("gacha");
-  var roll = Math.random() * 100, acc = 0, tier = 1;
-  for (var i = 0; i < GACHA_RATES.length; i++) { acc += GACHA_RATES[i][1]; if (roll < acc) { tier = GACHA_RATES[i][0]; break; } }
-  var inTier = pool.filter(function(it){ return itemRare(it) === tier; });
-  if (!inTier.length) inTier = pool;
-  var it = inTier[Math.floor(Math.random() * inTier.length)];
-  var isNew = !S.owned[it.id];
-  gaEvent("gacha_pull", { rarity: itemRare(it), item_id: it.id, is_new: isNew });
-  var back = 0;
-  if (isNew) { S.owned[it.id] = true; memOnce("gacha", "はじめてガチャを引いた"); }
-  else { back = DUPE_BACK[itemRare(it)] || 5; S.coins += back; }
+  var it = rollGachaItem(pool, 0);
+  var g = grantGachaItem(it);
+  gaEvent("gacha_pull", { rarity: itemRare(it), item_id: it.id, is_new: g.isNew });
   save();
-  showGachaResult(it, isNew, back);
+  showGachaResult(it, g.isNew, g.back);
   render();
+}
+function pullGacha10(){
+  if (S.coins < GACHA_COST * 10) return;
+  var pool = gachaPool(); if (!pool.length) return;
+  S.coins -= GACHA_COST * 10; S.gachaCount = (S.gachaCount || 0) + 10;
+  xmasProgress("gacha");
+  var results = [];
+  for (var i = 0; i < 10; i++) results.push(rollGachaItem(pool, 0));
+  if (!results.some(function(it){ return itemRare(it) >= 3; })) results[9] = rollGachaItem(pool, 3);
+  var newCount = 0, backTotal = 0, best = 1, flags = [];
+  results.forEach(function(it){
+    var g = grantGachaItem(it);
+    flags.push(g.isNew);
+    if (g.isNew) newCount++; backTotal += g.back;
+    if (itemRare(it) > best) best = itemRare(it);
+  });
+  gaEvent("gacha_pull", { rarity: best, item_id: "multi10", is_new: newCount > 0 });
+  save();
+  showGacha10(results, flags, newCount, backTotal);
+  render();
+}
+function showGacha10(results, flags, newCount, backTotal){
+  var fx = document.getElementById("gachaFx"); var st = document.getElementById("gachaStage"); var bs = document.getElementById("gachaBtns");
+  if (!fx) return;
+  fx.style.display = "flex";
+  st.innerHTML = '<div class="big shake">🎁</div><p style="font-weight:bold;">10連！なにが出るかな…！</p>';
+  bs.innerHTML = "";
+  setTimeout(function(){
+    var h = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">';
+    results.forEach(function(it, i){
+      h += '<div style="background:#fff3d6;border-radius:10px;padding:6px 2px;">' + (it.img ? '<img src="' + it.img + '" style="width:38px;height:38px;object-fit:contain;">' : '<div style="font-size:26px;">' + it.ico + '</div>') + '<div style="font-size:11px;">' + starsStr(itemRare(it)) + '</div>' + (flags[i] ? '<div style="font-size:10px;color:#e8873a;font-weight:bold;">NEW!</div>' : '<div style="font-size:10px;color:#999;">かぶり</div>') + '</div>';
+    });
+    h += '</div><p style="font-weight:bold;margin:10px 0 0;">NEW ' + newCount + ' 個' + (backTotal ? '／かぶり変換 +' + backTotal + 'コイン' : '') + 'だし！</p>';
+    st.innerHTML = h;
+    bs.innerHTML = '<button id="gacha10Again" ' + (S.coins < GACHA_COST * 10 ? "disabled" : "") + '>もう一回10連 🪙200</button> <button id="gachaClose">閉じる</button>';
+    sfx(newCount ? "level" : "coin");
+    document.getElementById("gachaClose").addEventListener("click", function(){ fx.style.display = "none"; });
+    var ag = document.getElementById("gacha10Again"); if (ag) ag.addEventListener("click", function(){ pullGacha10(); });
+  }, 950);
 }
 function showGachaResult(it, isNew, back){
   var fx = document.getElementById("gachaFx"); var st = document.getElementById("gachaStage"); var bs = document.getElementById("gachaBtns");
@@ -1913,6 +2068,30 @@ if (S.loginBonusDay !== todayStr()) {
     due.forEach(function(m){ total += m.coins; grantMilestone(m); });
     save();
     setTimeout(function(){ toast("🎁 過去のなつきご褒美を受け取ったし！ +" + total + "コイン" + (due.some(function(m){ return m.gift; }) ? " と限定アイテム" : "") + "だし！"); sfx("coin"); }, 2600);
+  }
+})();
+// お迎え記念日（セーブ開始日と同じ月日が来たら、年1回お祝い）
+(function annivInit(){
+  if (!S.startDay) {
+    var keys = Object.keys(S.visitDays || {}).sort();
+    S.startDay = keys.length ? keys[0] : todayStr(); save();
+  }
+  var st = String(S.startDay).split("-");
+  if (st.length === 3) {
+    var now = new Date(), y = now.getFullYear();
+    if (parseInt(st[0], 10) < y && (now.getMonth() + 1) === parseInt(st[1], 10) && now.getDate() === parseInt(st[2], 10) && S.annivYear !== y) {
+      S.annivYear = y; S.coins += 150;
+      var years = y - parseInt(st[0], 10);
+      memOnce("anniv_" + y, years + "年目のお迎え記念日");
+      save();
+      setTimeout(function(){
+        document.getElementById("rewardTitle").textContent = "🎂 お迎え記念日！";
+        document.getElementById("rewardMsg").innerText = "飼い主さんと一緒になって " + years + " 年だし。\nこれからも、ずっと一緒だし。";
+        document.getElementById("rewardGift").textContent = "🎁 記念日プレゼント：150 コインをもらったし！";
+        document.getElementById("rewardPage").style.display = "block";
+        window.scrollTo(0, 0); sfx("level"); render();
+      }, 3600);
+    }
   }
 })();
 // いつでもコイン（回数制限なし）：他ページからのギフトリンク ?gift=NN&src=XX で何度でも受け取れる
