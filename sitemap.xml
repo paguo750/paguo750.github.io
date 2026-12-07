@@ -117,8 +117,6 @@
   <url><loc>https://pug-o.jp/paguo/column/ohirune.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/column/shippo-shojiki.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/column/mikan-suji.html</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/nikukyu-fuyu.html</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/yakiimo.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/quiz/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/quiz/q1.html</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/quiz/q2.html</loc><lastmod>2026-11-20</lastmod></url>
@@ -178,6 +176,7 @@
   <url><loc>https://pug-o.jp/manga/yukigassen-sanka-suruno.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/present-nani-ga-ii.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/cake-yoyaku-shita.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/nagareboshi-mieta.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://pug-o.jp/manga/grandprix.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-yume.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -200,6 +199,10 @@
   <url><loc>https://pug-o.jp/manga/lib-aitsu-tegami.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-aitsu-ame.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-aitsu-onaji-yume.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-cushion-kubomi.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-tokei-no-oto.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-kainushi-komoriuta.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-toshokan-de-matteru.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/theme-mattari.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/theme-tabemono.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/manga/theme-kisetsu.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -258,6 +261,7 @@
   <url><loc>https://pug-o.jp/en/manga/yukigassen-sanka-suruno.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/present-nani-ga-ii.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/cake-yoyaku-shita.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/nagareboshi-mieta.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-yume.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-chiisai.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -279,4 +283,8 @@
   <url><loc>https://pug-o.jp/en/manga/lib-aitsu-tegami.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-aitsu-ame.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-aitsu-onaji-yume.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-cushion-kubomi.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-tokei-no-oto.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-kainushi-komoriuta.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-toshokan-de-matteru.html</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>
