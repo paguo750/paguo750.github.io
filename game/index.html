@@ -2109,7 +2109,7 @@ if (S.loginBonusDay !== todayStr()) {
     var params = new URLSearchParams(location.search);
     var gift = parseInt(params.get("gift") || "0", 10);
     if (gift > 0) {
-      // しっぽコインはコマンド（URLパラメータ）では増やさない（Ikeda 決定）
+      // しっぽコインはコマンド（URLパラメータ）では増やさない
       history.replaceState(null, "", location.pathname);
     }
   } catch(e) {}
@@ -2135,5 +2135,6 @@ if (location.hash.indexOf("#code=") === 0) {
   } catch(e) {}
 }
 </script>
+<footer class="site"><nav class="foot" aria-label="サイト情報" data-adsense-footer="1"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav></footer>
 </body>
 </html>

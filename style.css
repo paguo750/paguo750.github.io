@@ -436,7 +436,7 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 .shelf-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 14px rgba(90, 60, 30, .14); border: 1px solid #f0e2cc; display: block; }
 .shelf-more { margin-top: 1rem; text-align: center; }
 
-/* ===== 本体トップ v4（寄せ切り・2026-12-05 Ikeda承認） ===== */
+/* ===== 本体トップ v4（寄せ切り・2026-12-05 承認済み） ===== */
 .cv4-hero { padding: 88px 0 96px; }
 .cat-kicker { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .22em; color: var(--pink-deep); margin: 0 0 8px; }
 .cv4-kicker { font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: .26em; color: #c95f83; margin-bottom: 28px; }
@@ -467,7 +467,7 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 .cv4-num { display: block; font-family: 'Poppins', 'Noto Sans JP', sans-serif; font-size: 34px; font-weight: 600; line-height: 1; color: #2b2118; }
 .cv4-lab { display: block; font-size: 12.5px; color: #6f5f4c; letter-spacing: .1em; margin-top: 8px; }
 .cv4-room-invite { font-size: 14px; color: #6f5f4c; margin-top: 32px; line-height: 1.8; }
-/* cv4-dark-fix: トップ v4 の固定色をダークモードで反転側に寄せる（Ikeda指摘 2026-12-05） */
+/* cv4-dark-fix: トップ v4 の固定色をダークモードで反転側に寄せる（2026-12-05） */
 @media (prefers-color-scheme: dark) {
   .cv4-h1, .cv4-h2, .cv4-statement, .cv4-cover-ttl, .cv4-cover-sub-ttl, .cv4-num { color: #f0ebe2; }
   .cv4-kicker, .cv4-big, .cv4-cover-tag { color: #eda0b3; }
