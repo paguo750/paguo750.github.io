@@ -6,6 +6,7 @@
   --bg: #fdfbf7;
   --bg-soft: #f8f1e6;
   --surface: #ffffff;
+  --card: #fffdf4;
   --ink: #33302b;
   --ink-soft: #6f6a61;
   --line: #e7dfd2;
@@ -21,6 +22,7 @@
     --bg: #211e1a;
     --bg-soft: #2a2621;
     --surface: #2e2a25;
+    --card: #2e2a25;
     --ink: #f0ebe2;
     --ink-soft: #b8b0a2;
     --line: #453f36;
@@ -493,3 +495,6 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 /* a11y 2026-12-08 */
 html{scroll-padding-top:120px}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1d7fb8;outline-offset:2px}
+/* angle3-20261208 reduced motion */
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
