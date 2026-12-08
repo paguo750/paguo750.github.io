@@ -489,3 +489,7 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
   .cv4-shelf { grid-template-columns: repeat(4, 1fr); }
 }
 .cv4-room-nums[hidden] { display: none; }
+
+/* a11y 2026-12-08 */
+html{scroll-padding-top:120px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1d7fb8;outline-offset:2px}
