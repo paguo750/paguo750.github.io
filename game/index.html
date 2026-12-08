@@ -1844,7 +1844,7 @@ function showGacha10(results, flags, newCount, backTotal){
   setTimeout(function(){
     var h = '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">';
     results.forEach(function(it, i){
-      h += '<div style="background:#fff3d6;border-radius:10px;padding:6px 2px;">' + (it.img ? '<img src="' + it.img + '" style="width:38px;height:38px;object-fit:contain;">' : '<div style="font-size:26px;">' + it.ico + '</div>') + '<div style="font-size:11px;">' + starsStr(itemRare(it)) + '</div>' + (flags[i] ? '<div style="font-size:10px;color:#e8873a;font-weight:bold;">NEW!</div>' : '<div style="font-size:10px;color:#999;">かぶり</div>') + '</div>';
+      h += '<div style="background:#fff3d6;border-radius:10px;padding:6px 2px;">' + (it.img ? '<img src="' + it.img + '" alt="' + it.name + '" style="width:38px;height:38px;object-fit:contain;">' : '<div style="font-size:26px;">' + it.ico + '</div>') + '<div style="font-size:11px;">' + starsStr(itemRare(it)) + '</div>' + (flags[i] ? '<div style="font-size:10px;color:#e8873a;font-weight:bold;">NEW!</div>' : '<div style="font-size:10px;color:#999;">かぶり</div>') + '</div>';
     });
     h += '</div><p style="font-weight:bold;margin:10px 0 0;">NEW ' + newCount + ' 個' + (backTotal ? '／かぶり変換 +' + backTotal + 'コイン' : '') + 'だし！</p>';
     st.innerHTML = h;
