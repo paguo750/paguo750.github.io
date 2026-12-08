@@ -196,7 +196,7 @@
 <div class="sys" style="margin:10px 0 2px;">
   <button id="btnOuting" style="width:100%;">🚶 おでかけに行く（2時間）</button>
   <div id="outingInfo" style="font-size:12px;color:#7d6650;text-align:center;margin-top:4px;"></div>
-  <div id="travelTip" style="display:none;font-size:12.5px;text-align:center;margin-top:6px;background:#eef6ff;border:1px solid #bcd8f5;border-radius:10px;padding:8px 10px;"></div>
+  <div id="travelTip" style="display:none;font-size:12.5px;text-align:center;margin-top:6px;background:#eef6ff;color:#26231f;border:1px solid #bcd8f5;border-radius:10px;padding:8px 10px;"></div>
   <div id="passportLine" style="font-size:12px;color:#7d6650;text-align:center;margin-top:4px;"></div>
 </div>
 <div id="tutBox"><div class="tut-card">
@@ -299,17 +299,17 @@
 <div class="panel" id="panelData" style="display:none;">
 <h2>💾 セーブ・あいことば</h2>
 <div class="sys">
-  <input id="nickInput" type="text" maxlength="12" placeholder="あなたのニックネーム（12文字まで）" style="border:2px solid #e8d5bd;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;">
+  <input id="nickInput" type="text" maxlength="12" aria-label="あなたのニックネーム（12文字まで）" placeholder="あなたのニックネーム（12文字まで）" style="border:2px solid #e8d5bd;border-radius:10px;padding:10px;font-size:16px;font-family:inherit;">
   <button id="btnNick">ニックネームを決める</button>
   <button id="btnSound">🔊 効果音：ON</button>
   <button id="btnBgm">🎵 BGM：OFF</button>
   <div class="item" id="visitorCard" style="margin-bottom:10px;"></div>
-  <input id="friendCode" type="text" placeholder="フレンドのあいことば（PAG1-…）" style="width:100%;padding:10px;border:1px solid #e3d3bd;border-radius:10px;font-family:inherit;margin-bottom:8px;">
+  <input id="friendCode" type="text" aria-label="フレンドのあいことば" placeholder="フレンドのあいことば（PAG1-…）" style="width:100%;padding:10px;border:1px solid #e3d3bd;border-radius:10px;font-family:inherit;margin-bottom:8px;">
   <button id="btnVisit" style="width:100%;margin-bottom:14px;">🎀 フレンドのぱぐおを呼ぶ</button>
   <p id="persistState" style="font-size:12.5px;color:#7d6650;margin:0 0 6px;">保存の状態：確認中だし…</p>
   <p id="codeState" style="font-size:12.5px;color:#7d6650;margin:0 0 6px;"></p>
   <p style="font-size:12.5px;color:#7d6650;margin:0 0 8px;">セーブのしくみと引き継ぎ方は、<a href="https://pug-o.jp/game/save.html">セーブ方法ガイド</a>に丁寧に書いてあるし。</p><button id="btnExport">あいことばを発行する</button>
-  <textarea id="codeBox" rows="3" placeholder="あいことばはここに出るし。引き継ぐときはここに貼って下のボタンを押すし。"></textarea>
+  <textarea id="codeBox" rows="3" aria-label="あいことば" placeholder="あいことばはここに出るし。引き継ぐときはここに貼って下のボタンを押すし。"></textarea>
   <div><img id="codeQr" alt="あいことばQR" style="display:none;width:180px;height:180px;margin:8px auto;border-radius:12px;">
   <p style="font-size:12.5px;color:#7d6650;">あいことばを発行するとQRコードも出るし。新しい端末でこのページを開いてカメラで読むと、貼り付けの手間がないし。（QRの生成には外部サービスを使うし）</p></div>
   <button id="btnImport">あいことばで引き継ぐ</button>
@@ -322,7 +322,7 @@
 <p style="font-size:12.5px;color:#7d6650;margin:-4px 0 8px;">各サイトを訪ねるとスタンプが押せるし。1つ +20コイン、全部で +200ボーナスだし。姉妹サイトのページにある「スタンプの言葉」を入力しても押せるし。</p>
 <div class="zukan" id="rallyGrid" style="grid-template-columns:repeat(4,1fr);"></div>
 <div class="sys" style="margin-top:10px;">
-  <input id="stampWord" type="text" placeholder="スタンプの言葉を入力" style="border:2px solid #e8d5bd;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;">
+  <input id="stampWord" type="text" aria-label="スタンプの言葉" placeholder="スタンプの言葉を入力" style="border:2px solid #e8d5bd;border-radius:10px;padding:10px;font-size:16px;font-family:inherit;">
   <button id="btnStamp">言葉でスタンプを押す</button>
 </div>
 </div>
@@ -341,7 +341,7 @@
 
 <p class="note">試作版：データはこのブラウザに自動保存されるし。<br>なつき度は絶対に減らないし。離れてもぱぐおは弱らないし。</p>
 
-<div id="rewardPage" style="display:none; position:fixed; inset:0; background:#fdf6ec; z-index:50; overflow:auto; padding:24px 16px; text-align:center;">
+<div id="rewardPage" style="display:none; position:fixed; inset:0; background:#fdf6ec; color:#4a3728; z-index:50; overflow:auto; padding:24px 16px; text-align:center;">
   <div style="font-size:44px;">🎉</div>
   <h2 id="rewardTitle" style="margin:8px 0;font-size:20px;text-align:center;"></h2>
   <img id="rewardImg" src="assets/paguo-main.png" alt="ぱぐお" style="width:230px; max-width:70vw; border-radius:16px; margin:10px 0;" width="1023" height="463">
