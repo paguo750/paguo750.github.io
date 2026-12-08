@@ -67,13 +67,13 @@ header.site {
   font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
   font-weight: 700;
   font-size: 1.25rem; text-decoration: none; letter-spacing: 0.04em;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
 }
 .brand .curl { color: var(--pink-deep); font-size: 1.35rem; line-height: 1; }
 nav.main { display: flex; flex-wrap: wrap; gap: 2px 4px; }
 nav.main a {
   text-decoration: none; font-size: 0.9rem; font-weight: 500;
-  padding: 8px 10px; min-height: 40px; display: inline-flex; align-items: center;
+  padding: 8px 10px; min-height: 44px; display: inline-flex; align-items: center;
   border-radius: 999px; color: var(--ink-soft);
 }
 nav.main a:hover { color: var(--ink); background: var(--bg-soft); }
@@ -151,7 +151,7 @@ section.block.alt { background: var(--bg-soft); }
   font-size: clamp(1.55rem, 4.5vw, 2.1rem); margin: 0 0 8px; line-height: 1.35;
 }
 .sec-head p { color: var(--ink-soft); margin: 0; max-width: 40em; }
-.more-link { font-weight: 700; color: var(--pink-deep); text-decoration: none; }
+.more-link { display:inline-block; padding:10px 2px; margin:-10px -2px; font-weight: 700; color: var(--pink-deep); text-decoration: none; }
 .more-link:hover { text-decoration: underline; }
 
 /* ---------- status chip ---------- */
@@ -336,7 +336,7 @@ footer.site .footer-brand { color: #33302b; }
 footer.site a { color: #a03d5c; }
 footer nav.foot { gap: 8px 10px; margin-top: 18px; }
 footer nav.foot a {
-  display: inline-block; padding: 9px 15px; background: #fffdf6; color: #7a4a5a;
+  display: inline-block; padding: 12px 15px; background: #fffdf6; color: #7a4a5a;
   border: 1px solid #e5d9bd; border-radius: 999px; text-decoration: none;
 }
 footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
@@ -400,7 +400,7 @@ footer nav.foot a:hover { text-decoration: none; border-color: var(--pink); }
 @media (min-width: 760px) { .footer-cols { grid-template-columns: 1.3fr 1fr 1fr 1fr; } }
 .footer-col { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
 .footer-col-head { font-weight: 800; margin: 0 0 4px; }
-.footer-col a { text-decoration: none; }
+.footer-col a { text-decoration: none; display:inline-block; padding:9px 0; }
 
 /* ==== COVER HERO + SHELF (2026-12-05 rebuild) ==== */
 .cover-hero { background: #fdf6ec; color: #4a3428; border-top: 3px solid #f3e3c3; border-bottom: 3px solid #f3e3c3; padding: 1.6rem 0 1.8rem; margin-bottom: 1.6rem; }
