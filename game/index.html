@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ぱぐおのお部屋｜無料育成ゲーム | ぱぐのしっぽ</title>
 <meta name="description" content="パグのキャラクター「ぱぐお」を育てる無料の育成ゲーム「ぱぐおのお部屋」。ごはんやなでなででお世話して、なつきレベルと称号を上げていくよ。ブラウザでそのまま遊べて、登録は不要です。" />
-<meta property="og:type" content="article" />
+<meta property="og:type" content="website" />
 <meta property="og:site_name" content="ぱぐのしっぽ" />
 <meta property="og:title" content="ぱぐおのお部屋 | ぱぐのしっぽ" />
 <meta property="og:description" content="パグのキャラクター「ぱぐお」を育てる無料の育成ゲーム「ぱぐおのお部屋」。ごはんやなでなででお世話して、なつきレベルと称号を上げていくよ。ブラウザでそのまま遊べて、登録は不要です。" />
 <meta property="og:url" content="https://pug-o.jp/game/" />
 <link rel="canonical" href="https://pug-o.jp/game/" />
-<meta property="og:image" content="https://pug-o.jp/images/ogp.png" />
+<meta property="og:image" content="https://pug-o.jp/images/ogp-game.png" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ぱぐおのお部屋｜無料育成ゲーム" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#fdf6ec">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -129,6 +134,9 @@
   gtag('js', new Date());
   gtag('config', 'G-669BYPTSKL');
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "ぱぐおのお部屋", "item": "https://pug-o.jp/game/"}]}
+</script>
 </head>
 <body>
 <a href="https://pug-o.jp/" style="position:fixed;top:10px;left:10px;z-index:60;background:#fff;border:2px solid #e3d3bd;color:#4a3728;text-decoration:none;font-weight:bold;font-size:13px;padding:7px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.12);">← ホームに戻る</a>
@@ -137,7 +145,7 @@
 
 <div class="room" id="roomBox">
   <div class="paguo-wrap" id="paguoWrap">
-    <img src="assets/paguo-main.png" alt="ぱぐお" id="paguoImg">
+    <img src="assets/paguo-main.png" alt="ぱぐお" id="paguoImg" width="1023" height="463">
     <div class="wear" id="wearSlot"></div>
   </div>
   <div><span class="rainbow-badge" id="rainbowBadge">🌈 虹色ぱぐお！ぜんぶ絶好調だし！</span></div>
@@ -146,12 +154,12 @@
   <div id="gachaFx"><div class="card"><div id="gachaStage"></div><div id="gachaBtns" style="margin-top:14px;"></div></div></div>
   <div id="outingBoard" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;font-size:17px;font-weight:bold;color:#7a6a9c;background:rgba(255,248,238,.55);z-index:4;text-align:center;">🚶 おでかけ中だし…<br><span id="outingLeft" style="font-size:13px;"></span></div>
   <div class="visitor" id="visitorBox" style="display:none;position:absolute;left:10px;bottom:8px;text-align:center;z-index:3;">
-    <img id="visitorImg" src="assets/paguo-main.png" alt="フレンドのぱぐお" style="width:92px;border-radius:10px;">
+    <img id="visitorImg" src="assets/paguo-main.png" alt="フレンドのぱぐお" style="width:92px;border-radius:10px;" width="1023" height="463">
     <div id="visitorName" style="font-size:12.5px;color:#7a6a9c;font-weight:bold;"></div>
   </div>
   <div class="aitsu" id="aitsuBox">
     <span id="aitsuDeco" style="display:none;position:absolute;top:-8px;right:6px;font-size:22px;">🎀</span>
-    <img src="assets/aitsu.png" alt="あいつが遊びに来た">
+    <img src="assets/aitsu.png" alt="あいつが遊びに来た" width="499" height="477">
     <div style="font-size:12px;color:#b08968;">あいつが遊びに来たし！</div>
   </div>
 </div>
@@ -336,7 +344,7 @@
 <div id="rewardPage" style="display:none; position:fixed; inset:0; background:#fdf6ec; z-index:50; overflow:auto; padding:24px 16px; text-align:center;">
   <div style="font-size:44px;">🎉</div>
   <h2 id="rewardTitle" style="margin:8px 0;font-size:20px;text-align:center;"></h2>
-  <img id="rewardImg" src="assets/paguo-main.png" alt="ぱぐお" style="width:230px; max-width:70vw; border-radius:16px; margin:10px 0;">
+  <img id="rewardImg" src="assets/paguo-main.png" alt="ぱぐお" style="width:230px; max-width:70vw; border-radius:16px; margin:10px 0;" width="1023" height="463">
   <p id="rewardMsg" style="font-size:15px; line-height:1.8; margin:10px 0;"></p>
   <p id="rewardGift" style="font-size:16px; font-weight:bold; background:#fff3d6; border:2px solid #ecd9a8; border-radius:12px; padding:10px; display:inline-block;"></p>
   <br><br>

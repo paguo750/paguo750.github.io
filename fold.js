@@ -1,6 +1,6 @@
 (function () {
   function setup(box, index) {
-    var limit = parseInt(box.getAttribute('data-fold') || '5', 10);
+    var limit = parseInt(box.getAttribute('data-fold') || '3', 10);
     var items = Array.prototype.slice.call(box.children);
     if (!isFinite(limit) || items.length <= limit) return;
     if (!box.id) box.id = 'fold-list-' + index;
@@ -8,7 +8,7 @@
       var style = document.createElement('style');
       style.id = 'fold-list-style';
       style.textContent = '.fold-js-hidden{display:none!important}' +
-        '.fold-toggle{display:block;margin:14px auto 0;padding:9px 22px;border-radius:999px;' +
+        '.fold-toggle{display:block;margin:14px auto 0;padding:12px 22px;border-radius:999px;' +
         'border:2px solid #8a6d4b;background:#fff8ec;color:#5b4632;font-weight:700;cursor:pointer}' +
         '.fold-toggle:hover{background:#f7ead2}';
       document.head.appendChild(style);
