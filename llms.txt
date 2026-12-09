@@ -10,4 +10,3 @@
 - [ぱぐおのお部屋（ゲーム案内）](https://pug-o.jp/game/about/): 育成ゲームの遊び方・更新履歴
 - [ぱぐおについて](https://pug-o.jp/paguo/): キャラクター紹介・コラム
 - [運営者情報](https://pug-o.jp/about/): サイト概要
-- [リンク集](https://pug-o.jp/links.html): 姉妹サイト一覧
