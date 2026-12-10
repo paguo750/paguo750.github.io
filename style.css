@@ -535,3 +535,10 @@ input[type="checkbox"]{width:20px;height:20px;accent-color:#b04a6e}
   body.top-page section.block { padding: 32px 0; }
   body.top-page .sec-head { margin-bottom: 18px; }
 }
+
+/* 本体トップ ヒーロー出し分け（Ikeda 2026-12-10 23:01：モバイルのみ「毎日、ぱぐおと。」） */
+body.top-page .hero-mob { display: none; }
+@media (max-width: 759px) {
+  body.top-page .hero-pc { display: none; }
+  body.top-page .hero-mob { display: inline; }
+}
