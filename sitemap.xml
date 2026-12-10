@@ -1,359 +1,302 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://pug-o.jp/</loc></url>
-<url><loc>https://pug-o.jp/paguo/</loc></url>
-<url><loc>https://pug-o.jp/products/</loc></url>
-<url><loc>https://pug-o.jp/recommend/</loc></url>
-<url><loc>https://pug-o.jp/links/</loc></url>
-<url><loc>https://pug-o.jp/uranai/</loc></url>
-<url><loc>https://pug-o.jp/nadenade/</loc></url>
-<url><loc>https://pug-o.jp/manga/</loc></url>
-<url><loc>https://pug-o.jp/vote/</loc></url>
-<url><loc>https://pug-o.jp/rally/</loc></url>
-<url><loc>https://pug-o.jp/voices/</loc></url>
-<url><loc>https://pug-o.jp/board/</loc></url>
-<url><loc>https://pug-o.jp/characters/</loc></url>
-<url><loc>https://pug-o.jp/theater/</loc></url>
-<url><loc>https://pug-o.jp/privacy/</loc></url>
-<url><loc>https://pug-o.jp/contact/</loc></url>
-<url><loc>https://pug-o.jp/copyright/</loc></url>
-<url><loc>https://pug-o.jp/about/</loc></url>
-<url><loc>https://pug-o.jp/sisters/</loc></url>
-<url><loc>https://pug-o.jp/column/</loc></url>
-<url><loc>https://pug-o.jp/column/paguo-intro.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-trivia.html</loc></url>
-<url><loc>https://pug-o.jp/column/shippo.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-nukege.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-seikaku.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-atsusa.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-taichu.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-jumyo.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-gohan.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-sanpo.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-samusa.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-kaikata.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-ibiki.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-shitsuke.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-hifu.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-me.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-hamigaki.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-byoki.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-ryoko.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-namida.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-mimi.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-tsume.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-senior.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-hiyou.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-harness.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-rusuban.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-tatou.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-exercise.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-suibun.html</loc></url>
-<url><loc>https://pug-o.jp/column/pug-shampoo.html</loc></url>
-<url><loc>https://pug-o.jp/food/</loc></url>
-<url><loc>https://pug-o.jp/food/banana.html</loc></url>
-<url><loc>https://pug-o.jp/food/ringo.html</loc></url>
-<url><loc>https://pug-o.jp/food/ninjin.html</loc></url>
-<url><loc>https://pug-o.jp/food/satsumaimo.html</loc></url>
-<url><loc>https://pug-o.jp/food/toriniku.html</loc></url>
-<url><loc>https://pug-o.jp/food/yogurt.html</loc></url>
-<url><loc>https://pug-o.jp/food/yudetamago.html</loc></url>
-<url><loc>https://pug-o.jp/food/chocolate.html</loc></url>
-<url><loc>https://pug-o.jp/food/tamanegi.html</loc></url>
-<url><loc>https://pug-o.jp/food/budou.html</loc></url>
-<url><loc>https://pug-o.jp/food/xylitol.html</loc></url>
-<url><loc>https://pug-o.jp/food/avocado.html</loc></url>
-<url><loc>https://pug-o.jp/food/kabocha.html</loc></url>
-<url><loc>https://pug-o.jp/food/kyuri.html</loc></url>
-<url><loc>https://pug-o.jp/food/salmon.html</loc></url>
-<url><loc>https://pug-o.jp/food/natto.html</loc></url>
-<url><loc>https://pug-o.jp/food/macadamia.html</loc></url>
-<url><loc>https://pug-o.jp/food/alcohol.html</loc></url>
-<url><loc>https://pug-o.jp/food/coffee.html</loc></url>
-<url><loc>https://pug-o.jp/food/pankiji.html</loc></url>
-<url><loc>https://pug-o.jp/food/broccoli.html</loc></url>
-<url><loc>https://pug-o.jp/food/cabbage.html</loc></url>
-<url><loc>https://pug-o.jp/food/piman.html</loc></url>
-<url><loc>https://pug-o.jp/food/moyashi.html</loc></url>
-<url><loc>https://pug-o.jp/food/hone.html</loc></url>
-<url><loc>https://pug-o.jp/food/melon.html</loc></url>
-<url><loc>https://pug-o.jp/food/nashi.html</loc></url>
-<url><loc>https://pug-o.jp/food/momo.html</loc></url>
-<url><loc>https://pug-o.jp/food/suika.html</loc></url>
-<url><loc>https://pug-o.jp/food/daikon.html</loc></url>
-<url><loc>https://pug-o.jp/food/jagaimo.html</loc></url>
-<url><loc>https://pug-o.jp/food/gobou.html</loc></url>
-<url><loc>https://pug-o.jp/food/gyunyu.html</loc></url>
-<url><loc>https://pug-o.jp/food/tomato.html</loc></url>
-<url><loc>https://pug-o.jp/food/nasu.html</loc></url>
-<url><loc>https://pug-o.jp/food/retasu.html</loc></url>
-<url><loc>https://pug-o.jp/food/hakusai.html</loc></url>
-<url><loc>https://pug-o.jp/food/tomorokoshi.html</loc></url>
-<url><loc>https://pug-o.jp/food/maguro.html</loc></url>
-<url><loc>https://pug-o.jp/food/saba.html</loc></url>
-<url><loc>https://pug-o.jp/food/ebi.html</loc></url>
-<url><loc>https://pug-o.jp/food/ichigo.html</loc></url>
-<url><loc>https://pug-o.jp/food/mikan.html</loc></url>
-<url><loc>https://pug-o.jp/food/kaki.html</loc></url>
-<url><loc>https://pug-o.jp/food/shiitake.html</loc></url>
-<url><loc>https://pug-o.jp/food/ginnan.html</loc></url>
-<url><loc>https://pug-o.jp/food/nira.html</loc></url>
-<url><loc>https://pug-o.jp/food/mochi.html</loc></url>
-<url><loc>https://pug-o.jp/game/</loc></url>
-<url><loc>https://pug-o.jp/game/about/</loc></url>
-<url><loc>https://pug-o.jp/game/hints/</loc></url>
-<url><loc>https://pug-o.jp/game/hints/hajimekata.html</loc></url>
-<url><loc>https://pug-o.jp/game/hints/coins.html</loc></url>
-<url><loc>https://pug-o.jp/game/hints/natsuki.html</loc></url>
-<url><loc>https://pug-o.jp/game/hints/missions.html</loc></url>
-<url><loc>https://pug-o.jp/game/hints/collection.html</loc></url>
-<url><loc>https://pug-o.jp/game/hints/rally.html</loc></url>
-<url><loc>https://pug-o.jp/game/hints/aikotoba.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/profile.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/world.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/profile-book.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/hoshigaki.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/ohirune.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/shippo-shojiki.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/mikan-suji.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/nikukyu-fuyu.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/yakiimo.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/ibiki.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/nukege.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/shiwa.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/gyakukushami.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/inu-mikan.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/column/inu-ringo.html</loc></url>
-<url><loc>https://pug-o.jp/paguo/quiz/</loc></url>
-<url><loc>https://pug-o.jp/manga/shippo-seijitsu.html</loc></url>
-<url><loc>https://pug-o.jp/manga/furokyan.html</loc></url>
-<url><loc>https://pug-o.jp/manga/popcorn-ga-saki-ni-owatta.html</loc></url>
-<url><loc>https://pug-o.jp/manga/osanpo-ikitakunaishi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/nisa-hajimeta.html</loc></url>
-<url><loc>https://pug-o.jp/manga/kaerimichi-mo-eiga.html</loc></url>
-<url><loc>https://pug-o.jp/manga/gohan-mada.html</loc></url>
-<url><loc>https://pug-o.jp/manga/ame-no-hi-wa-denai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/nande-konna-toko-ni.html</loc></url>
-<url><loc>https://pug-o.jp/manga/amaetai-kedo-ienai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/orusuban-no-pro.html</loc></url>
-<url><loc>https://pug-o.jp/manga/neochi-sanbyo-mae.html</loc></url>
-<url><loc>https://pug-o.jp/manga/kankoki-wa-tatakai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/atarashii-omocha.html</loc></url>
-<url><loc>https://pug-o.jp/manga/carry-case-no-kehai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/hinatabokko-no-tokuseki.html</loc></url>
-<url><loc>https://pug-o.jp/manga/kotatsu-kara-derarenai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/hatsuyuki-samuishi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/muffler-makaretashi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/aitsu-sentaku-chu.html</loc></url>
-<url><loc>https://pug-o.jp/manga/mikan-no-hako-saiko.html</loc></url>
-<url><loc>https://pug-o.jp/manga/mado-ni-nikukyu-stamp.html</loc></url>
-<url><loc>https://pug-o.jp/manga/happa-no-fune-shukkou.html</loc></url>
-<url><loc>https://pug-o.jp/manga/osoji-kara-kakurerushi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/kawaii-eiga-ja-nakatta.html</loc></url>
-<url><loc>https://pug-o.jp/manga/yutanpo-wa-yuzuranai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/muchu-ninaruto-me-ga-mawaru.html</loc></url>
-<url><loc>https://pug-o.jp/manga/calendar-ato-ichimai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/boku-no-shigoto-koko-ni-irukoto.html</loc></url>
-<url><loc>https://pug-o.jp/manga/kutsushita-kaketashi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/rainen-no-mokuhyo-mo-tassei-shita.html</loc></url>
-<url><loc>https://pug-o.jp/manga/santa-san-kita-mitai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/nengajo-boku-no-bun-wa.html</loc></url>
-<url><loc>https://pug-o.jp/manga/ashi-tsumetaku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/tree-dare-ga-kazatta-no.html</loc></url>
-<url><loc>https://pug-o.jp/manga/omochi-nobisugi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/tv-mo-keshichauno.html</loc></url>
-<url><loc>https://pug-o.jp/manga/tebukuro-doko-itta-no.html</loc></url>
-<url><loc>https://pug-o.jp/manga/kairo-mo-ikko-iru.html</loc></url>
-<url><loc>https://pug-o.jp/manga/illumination-mabushiku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/yukidaruma-dare-ni-niteru.html</loc></url>
-<url><loc>https://pug-o.jp/manga/seidenki-kowaku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/stove-no-mae-yuzureru.html</loc></url>
-<url><loc>https://pug-o.jp/manga/nabe-no-yuge-sugoku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/yakiimo-hanbunko-shinai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/mofu-mo-ichimai-nai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/yukigassen-sanka-suruno.html</loc></url>
-<url><loc>https://pug-o.jp/manga/present-nani-ga-ii.html</loc></url>
-<url><loc>https://pug-o.jp/manga/cake-yoyaku-shita.html</loc></url>
-<url><loc>https://pug-o.jp/manga/nagareboshi-mieta.html</loc></url>
-<url><loc>https://pug-o.jp/manga/yukikaki-tetsudau-no.html</loc></url>
-<url><loc>https://pug-o.jp/manga/hoshitsu-shita-hoga-ii.html</loc></url>
-<url><loc>https://pug-o.jp/manga/choco-tabechatta.html</loc></url>
-<url><loc>https://pug-o.jp/manga/grandprix.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-yume.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-shuyaku.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-shippo-nazo.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-ichinichi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-hon.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-kainushi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-reizouko.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-sanbiki.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-tsureteku.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-hanashikake.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-camera.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-rum-raisin.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-koe-todoku.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-sensei.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-shashin-no-boku.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-nuigurumi-nattara.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-kakurenbo.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-tegami.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-ame.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-onaji-yume.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-cushion-kubomi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-tokei-no-oto.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-kainushi-komoriuta.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-toshokan-de-matteru.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-mou-ikkai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-sono-nioi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-aitsu-de-ii.html</loc></url>
-<url><loc>https://pug-o.jp/manga/lib-bikkuri-shitenai.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-mattari.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-tabemono.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-kisetsu.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-ouchi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-odekake.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-eiga.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-asobi.html</loc></url>
-<url><loc>https://pug-o.jp/manga/theme-ganbaru.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/</loc></url>
-<url><loc>https://pug-o.jp/en/manga/shippo-seijitsu.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/furokyan.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/popcorn-ga-saki-ni-owatta.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/osanpo-ikitakunaishi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/nisa-hajimeta.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/kaerimichi-mo-eiga.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/gohan-mada.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/ame-no-hi-wa-denai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/nande-konna-toko-ni.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/amaetai-kedo-ienai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/orusuban-no-pro.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/neochi-sanbyo-mae.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/kankoki-wa-tatakai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/atarashii-omocha.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/carry-case-no-kehai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/hinatabokko-no-tokuseki.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/kotatsu-kara-derarenai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/hatsuyuki-samuishi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/muffler-makaretashi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/aitsu-sentaku-chu.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/mikan-no-hako-saiko.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/mado-ni-nikukyu-stamp.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/happa-no-fune-shukkou.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/osoji-kara-kakurerushi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/kawaii-eiga-ja-nakatta.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/yutanpo-wa-yuzuranai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/muchu-ninaruto-me-ga-mawaru.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/calendar-ato-ichimai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/boku-no-shigoto-koko-ni-irukoto.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/kutsushita-kaketashi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/rainen-no-mokuhyo-mo-tassei-shita.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/santa-san-kita-mitai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/nengajo-boku-no-bun-wa.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/ashi-tsumetaku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/tree-dare-ga-kazatta-no.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/omochi-nobisugi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/tv-mo-keshichauno.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/tebukuro-doko-itta-no.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/kairo-mo-ikko-iru.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/illumination-mabushiku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/yukidaruma-dare-ni-niteru.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/seidenki-kowaku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/stove-no-mae-yuzureru.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/nabe-no-yuge-sugoku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/yakiimo-hanbunko-shinai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/mofu-mo-ichimai-nai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/yukigassen-sanka-suruno.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/present-nani-ga-ii.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/cake-yoyaku-shita.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/nagareboshi-mieta.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/yukikaki-tetsudau-no.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/hoshitsu-shita-hoga-ii.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/choco-tabechatta.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-yume.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-chiisai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-shuyaku.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-shippo-nazo.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-ichinichi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-hon.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-kainushi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-reizouko.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-sanbiki.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-tsureteku.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-hanashikake.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-camera.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-rum-raisin.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-koe-todoku.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-sensei.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-shashin-no-boku.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-nuigurumi-nattara.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-kakurenbo.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-tegami.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-ame.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-onaji-yume.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-cushion-kubomi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-tokei-no-oto.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-kainushi-komoriuta.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-toshokan-de-matteru.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-mou-ikkai.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-sono-nioi.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-aitsu-de-ii.html</loc></url>
-<url><loc>https://pug-o.jp/en/manga/lib-bikkuri-shitenai.html</loc></url>
-<url><loc>https://pug-o.jp/english/</loc></url>
-<url><loc>https://pug-o.jp/english/aitsu-sentaku-chu.html</loc></url>
-<url><loc>https://pug-o.jp/english/amaetai-kedo-ienai.html</loc></url>
-<url><loc>https://pug-o.jp/english/ame-no-hi-wa-denai.html</loc></url>
-<url><loc>https://pug-o.jp/english/ashi-tsumetaku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/english/atarashii-omocha.html</loc></url>
-<url><loc>https://pug-o.jp/english/boku-no-shigoto-koko-ni-irukoto.html</loc></url>
-<url><loc>https://pug-o.jp/english/cake-yoyaku-shita.html</loc></url>
-<url><loc>https://pug-o.jp/english/calendar-ato-ichimai.html</loc></url>
-<url><loc>https://pug-o.jp/english/carry-case-no-kehai.html</loc></url>
-<url><loc>https://pug-o.jp/english/furokyan.html</loc></url>
-<url><loc>https://pug-o.jp/english/gohan-mada.html</loc></url>
-<url><loc>https://pug-o.jp/english/happa-no-fune-shukkou.html</loc></url>
-<url><loc>https://pug-o.jp/english/hatsuyuki-samuishi.html</loc></url>
-<url><loc>https://pug-o.jp/english/hinatabokko-no-tokuseki.html</loc></url>
-<url><loc>https://pug-o.jp/english/hoshitsu-shita-hoga-ii.html</loc></url>
-<url><loc>https://pug-o.jp/english/illumination-mabushiku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/english/kaerimichi-mo-eiga.html</loc></url>
-<url><loc>https://pug-o.jp/english/kairo-mo-ikko-iru.html</loc></url>
-<url><loc>https://pug-o.jp/english/kankoki-wa-tatakai.html</loc></url>
-<url><loc>https://pug-o.jp/english/kawaii-eiga-ja-nakatta.html</loc></url>
-<url><loc>https://pug-o.jp/english/kotatsu-kara-derarenai.html</loc></url>
-<url><loc>https://pug-o.jp/english/kutsushita-kaketashi.html</loc></url>
-<url><loc>https://pug-o.jp/english/mado-ni-nikukyu-stamp.html</loc></url>
-<url><loc>https://pug-o.jp/english/mikan-no-hako-saiko.html</loc></url>
-<url><loc>https://pug-o.jp/english/mofu-mo-ichimai-nai.html</loc></url>
-<url><loc>https://pug-o.jp/english/muchu-ninaruto-me-ga-mawaru.html</loc></url>
-<url><loc>https://pug-o.jp/english/muffler-makaretashi.html</loc></url>
-<url><loc>https://pug-o.jp/english/nabe-no-yuge-sugoku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/english/nagareboshi-mieta.html</loc></url>
-<url><loc>https://pug-o.jp/english/nande-konna-toko-ni.html</loc></url>
-<url><loc>https://pug-o.jp/english/nengajo-boku-no-bun-wa.html</loc></url>
-<url><loc>https://pug-o.jp/english/neochi-sanbyo-mae.html</loc></url>
-<url><loc>https://pug-o.jp/english/nisa-hajimeta.html</loc></url>
-<url><loc>https://pug-o.jp/english/omochi-nobisugi.html</loc></url>
-<url><loc>https://pug-o.jp/english/orusuban-no-pro.html</loc></url>
-<url><loc>https://pug-o.jp/english/osanpo-ikitakunaishi.html</loc></url>
-<url><loc>https://pug-o.jp/english/osoji-kara-kakurerushi.html</loc></url>
-<url><loc>https://pug-o.jp/english/popcorn-ga-saki-ni-owatta.html</loc></url>
-<url><loc>https://pug-o.jp/english/present-nani-ga-ii.html</loc></url>
-<url><loc>https://pug-o.jp/english/rainen-no-mokuhyo-mo-tassei-shita.html</loc></url>
-<url><loc>https://pug-o.jp/english/santa-san-kita-mitai.html</loc></url>
-<url><loc>https://pug-o.jp/english/seidenki-kowaku-nai.html</loc></url>
-<url><loc>https://pug-o.jp/english/shippo-seijitsu.html</loc></url>
-<url><loc>https://pug-o.jp/english/stove-no-mae-yuzureru.html</loc></url>
-<url><loc>https://pug-o.jp/english/tebukuro-doko-itta-no.html</loc></url>
-<url><loc>https://pug-o.jp/english/tree-dare-ga-kazatta-no.html</loc></url>
-<url><loc>https://pug-o.jp/english/tv-mo-keshichauno.html</loc></url>
-<url><loc>https://pug-o.jp/english/yakiimo-hanbunko-shinai.html</loc></url>
-<url><loc>https://pug-o.jp/english/yukidaruma-dare-ni-niteru.html</loc></url>
-<url><loc>https://pug-o.jp/english/yukigassen-sanka-suruno.html</loc></url>
-<url><loc>https://pug-o.jp/english/yukikaki-tetsudau-no.html</loc></url>
-<url><loc>https://pug-o.jp/english/yutanpo-wa-yuzuranai.html</loc></url>
-<url><loc>https://pug-o.jp/english/choco-tabechatta.html</loc></url>
-<url><loc>https://pug-o.jp/english/paguo-totou-otona.html</loc></url>
-<url><loc>https://pug-o.jp/english/mo-sunao-ja-naino.html</loc></url>
+  <url><loc>https://pug-o.jp/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/products/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/recommend/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/links/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/uranai/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/nadenade/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/vote/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/rally/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/voices/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/board/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/characters/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/theater/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/privacy/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/contact/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/copyright/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/about/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/sisters/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/paguo-intro.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-trivia.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/shippo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-nukege.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-seikaku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-atsusa.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-taichu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-jumyo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-gohan.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-sanpo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-samusa.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-kaikata.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-ibiki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-shitsuke.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-hifu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-me.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-hamigaki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-byoki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-ryoko.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-namida.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-mimi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-tsume.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-senior.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-hiyou.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-harness.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-rusuban.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-tatou.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-exercise.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-suibun.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-shampoo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/banana.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/ringo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/ninjin.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/satsumaimo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/toriniku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/yogurt.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/yudetamago.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/chocolate.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/tamanegi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/budou.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/xylitol.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/avocado.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/kabocha.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/kyuri.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/salmon.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/natto.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/macadamia.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/alcohol.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/coffee.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/pankiji.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/broccoli.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/cabbage.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/piman.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/moyashi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/hone.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/melon.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/nashi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/momo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/suika.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/daikon.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/jagaimo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/gobou.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/gyunyu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/tomato.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/nasu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/retasu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/hakusai.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/tomorokoshi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/maguro.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/saba.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/ebi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/ichigo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/mikan.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/kaki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/shiitake.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/ginnan.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/nira.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/food/mochi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/game/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/game/about/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/hajimekata.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/coins.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/natsuki.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/missions.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/collection.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/rally.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/game/hints/aikotoba.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/profile.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/world.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/profile-book.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/hoshigaki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/ohirune.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/shippo-shojiki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/mikan-suji.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/nikukyu-fuyu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/yakiimo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/ibiki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/nukege.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/shiwa.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/quiz/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/shippo-seijitsu.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/furokyan.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/popcorn-ga-saki-ni-owatta.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/osanpo-ikitakunaishi.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/nisa-hajimeta.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/kaerimichi-mo-eiga.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/gohan-mada.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/ame-no-hi-wa-denai.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/nande-konna-toko-ni.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/amaetai-kedo-ienai.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/orusuban-no-pro.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/neochi-sanbyo-mae.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/kankoki-wa-tatakai.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/atarashii-omocha.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/carry-case-no-kehai.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/hinatabokko-no-tokuseki.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/kotatsu-kara-derarenai.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/hatsuyuki-samuishi.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/muffler-makaretashi.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/aitsu-sentaku-chu.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/mikan-no-hako-saiko.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/mado-ni-nikukyu-stamp.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/happa-no-fune-shukkou.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/osoji-kara-kakurerushi.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/kawaii-eiga-ja-nakatta.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/yutanpo-wa-yuzuranai.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/muchu-ninaruto-me-ga-mawaru.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/calendar-ato-ichimai.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/boku-no-shigoto-koko-ni-irukoto.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/kutsushita-kaketashi.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/rainen-no-mokuhyo-mo-tassei-shita.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/santa-san-kita-mitai.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/nengajo-boku-no-bun-wa.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/ashi-tsumetaku-nai.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/tree-dare-ga-kazatta-no.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/omochi-nobisugi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/tv-mo-keshichauno.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/tebukuro-doko-itta-no.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/kairo-mo-ikko-iru.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/illumination-mabushiku-nai.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/yukidaruma-dare-ni-niteru.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/seidenki-kowaku-nai.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/stove-no-mae-yuzureru.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/nabe-no-yuge-sugoku-nai.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/yakiimo-hanbunko-shinai.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/mofu-mo-ichimai-nai.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/yukigassen-sanka-suruno.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/present-nani-ga-ii.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/cake-yoyaku-shita.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/nagareboshi-mieta.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/yukikaki-tetsudau-no.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/hoshitsu-shita-hoga-ii.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/choco-tabechatta.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/paguo-totou-otona.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/grandprix.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-yume.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-shippo-nazo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-ichinichi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-hon.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-kainushi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-reizouko.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-sanbiki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-tsureteku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-hanashikake.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-camera.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-rum-raisin.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-koe-todoku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-sensei.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-shashin-no-boku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-nuigurumi-nattara.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-kakurenbo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-tegami.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-ame.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-onaji-yume.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-cushion-kubomi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-tokei-no-oto.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-kainushi-komoriuta.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-toshokan-de-matteru.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-mou-ikkai.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-sono-nioi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-aitsu-de-ii.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/lib-bikkuri-shitenai.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-mattari.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-tabemono.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-kisetsu.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-ouchi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-odekake.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-eiga.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-asobi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/theme-ganbaru.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/shippo-seijitsu.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/furokyan.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/popcorn-ga-saki-ni-owatta.html</loc><lastmod>2026-11-19</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/osanpo-ikitakunaishi.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/nisa-hajimeta.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/kaerimichi-mo-eiga.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/gohan-mada.html</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/ame-no-hi-wa-denai.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/nande-konna-toko-ni.html</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/amaetai-kedo-ienai.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/orusuban-no-pro.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/neochi-sanbyo-mae.html</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/kankoki-wa-tatakai.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/atarashii-omocha.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/carry-case-no-kehai.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/hinatabokko-no-tokuseki.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/kotatsu-kara-derarenai.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/hatsuyuki-samuishi.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/muffler-makaretashi.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/aitsu-sentaku-chu.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/mikan-no-hako-saiko.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/mado-ni-nikukyu-stamp.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/happa-no-fune-shukkou.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/osoji-kara-kakurerushi.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/kawaii-eiga-ja-nakatta.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/yutanpo-wa-yuzuranai.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/muchu-ninaruto-me-ga-mawaru.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/calendar-ato-ichimai.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/boku-no-shigoto-koko-ni-irukoto.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/kutsushita-kaketashi.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/rainen-no-mokuhyo-mo-tassei-shita.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/santa-san-kita-mitai.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/nengajo-boku-no-bun-wa.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/ashi-tsumetaku-nai.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/tree-dare-ga-kazatta-no.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/omochi-nobisugi.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/tv-mo-keshichauno.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/tebukuro-doko-itta-no.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/kairo-mo-ikko-iru.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/illumination-mabushiku-nai.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/yukidaruma-dare-ni-niteru.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/seidenki-kowaku-nai.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/stove-no-mae-yuzureru.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/nabe-no-yuge-sugoku-nai.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/yakiimo-hanbunko-shinai.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/mofu-mo-ichimai-nai.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/yukigassen-sanka-suruno.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/present-nani-ga-ii.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/cake-yoyaku-shita.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/nagareboshi-mieta.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/yukikaki-tetsudau-no.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/hoshitsu-shita-hoga-ii.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/choco-tabechatta.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/paguo-totou-otona.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-yume.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-chiisai.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-shippo-nazo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-ichinichi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-hon.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-kainushi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-reizouko.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-sanbiki.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-tsureteku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-hanashikake.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-camera.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-rum-raisin.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-koe-todoku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-sensei.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-shashin-no-boku.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-nuigurumi-nattara.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-kakurenbo.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-tegami.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-ame.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-onaji-yume.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-cushion-kubomi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-tokei-no-oto.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-kainushi-komoriuta.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-toshokan-de-matteru.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-mou-ikkai.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-sono-nioi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-aitsu-de-ii.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/lib-bikkuri-shitenai.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
