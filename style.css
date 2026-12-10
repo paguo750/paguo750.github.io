@@ -510,3 +510,28 @@ pre{overflow-x:auto}
 iframe,video{max-width:100%}
 label:has(>input[type="checkbox"]){display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 4px;cursor:pointer}
 input[type="checkbox"]{width:20px;height:20px;accent-color:#b04a6e}
+
+/* 本体トップ モバイル縦長感の圧縮（Ikeda 2026-12-10 22:53。構成・情報量は不変、余白と表示サイズのみ） */
+@media (max-width: 759px) {
+  body.top-page .cv4-hero { padding: 40px 0 44px; }
+  body.top-page .cv4-kicker { margin-bottom: 14px; font-size: 11.5px; }
+  body.top-page .cv4-h1 { font-size: 34px; }
+  body.top-page .cv4-sub { margin-top: 16px; font-size: 14px; line-height: 1.7; }
+  body.top-page .cv4-sec { padding: 44px 0; }
+  body.top-page .cv4-h2 { font-size: 24px; }
+  body.top-page .cv4-statement { font-size: 17px; line-height: 1.8; }
+  body.top-page .cv4-big { font-size: 34px; }
+  body.top-page .cv4-covers { margin-top: 28px; }
+  body.top-page .cv4-cover-main { margin-bottom: 28px; }
+  body.top-page .cv4-cover-tag { margin-top: 12px; font-size: 11.5px; }
+  body.top-page .cv4-cover-ttl { font-size: 19px; }
+  body.top-page .cv4-cover-sub img { width: 104px; }
+  body.top-page .cv4-more { margin-top: 32px; padding: 14px; }
+  body.top-page .cv4-room-img { margin-top: 24px; }
+  body.top-page .cv4-room-nums { margin-top: 24px; gap: 24px; }
+  body.top-page .cv4-num { font-size: 28px; }
+  body.top-page .cv4-room-invite { margin-top: 20px; }
+  body.top-page .cv4-shelf { margin-top: 28px; gap: 10px; }
+  body.top-page section.block { padding: 32px 0; }
+  body.top-page .sec-head { margin-bottom: 18px; }
+}
