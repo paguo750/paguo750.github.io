@@ -1,0 +1,55 @@
+/* 姉妹サイト横断検索（試作・2026-12-11）モバイル／ダーク両対応。
+   固定の明るい背景には必ず濃い color を明示する（ダークモード恒常ルール）。 */
+.xsearch { max-width: 720px; }
+.xsearch-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.xsearch-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.xsearch-input {
+  flex: 1 1 220px; min-width: 0; min-height: 48px;
+  font-size: 16px; /* iOS の自動ズーム回避 */
+  padding: 12px 14px; border: 1px solid #d8c9a8; border-radius: 12px;
+  background: #fffdf6; color: #26231f; box-sizing: border-box;
+}
+.xsearch-select {
+  min-height: 48px; font-size: 16px; padding: 10px 8px;
+  border: 1px solid #d8c9a8; border-radius: 12px;
+  background: #fffdf6; color: #26231f; box-sizing: border-box;
+}
+.xsearch-btn {
+  min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 700;
+  border: 0; border-radius: 12px; cursor: pointer;
+  background: #b04a6e; color: #ffffff;
+}
+.xsearch-status { margin: 14px 0 10px; color: #45403a; line-height: 1.7; }
+.xsearch-results { display: grid; gap: 10px; }
+.xsearch-card {
+  background: #fffaf3; color: #26231f;
+  border: 1px solid #e8ddd8; border-radius: 14px; padding: 14px 16px;
+}
+.xsearch-card h3 { margin: 0 0 4px; font-size: 1.02rem; line-height: 1.6; }
+.xsearch-card h3 a { color: #8a2f52; text-decoration: none; }
+.xsearch-card h3 a:hover, .xsearch-card h3 a:focus { text-decoration: underline; }
+.xsearch-meta { margin: 0 0 6px; }
+.xsearch-badge {
+  display: inline-block; background: #2e4a3a; color: #f5eeda;
+  font-size: 0.78rem; padding: 2px 10px; border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.xsearch-url {
+  margin: 0; font-size: 0.82rem; color: #6b6257;
+  overflow-wrap: anywhere; line-height: 1.6;
+}
+.xsearch-nohit { line-height: 1.9; color: #45403a; margin: 0; }
+.xsearch-note { margin: 14px 0 0; font-size: 0.82rem; color: #6b6257; line-height: 1.7; }
+
+@media (prefers-color-scheme: dark) {
+  .xsearch-input, .xsearch-select {
+    background: #2a2622; color: #f3ead9; border-color: #5a4f42;
+  }
+  .xsearch-status, .xsearch-nohit { color: #d8cfc0; }
+  .xsearch-card { background: #2a2622; color: #f3ead9; border-color: #4a4238; }
+  .xsearch-card h3 a { color: #f2a9c4; }
+  .xsearch-url, .xsearch-note { color: #b8ab98; }
+}
