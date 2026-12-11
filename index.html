@@ -97,6 +97,31 @@
   </div>
 </div>
 
+<!-- CROSS-SEARCH:START -->
+<section class="cv4-sec xsearch-sec" aria-labelledby="xsearch-h">
+  <div class="wrap">
+    <p class="cv4-kicker">探す — SEARCH</p>
+    <h2 class="cv4-h2" id="xsearch-h">ぱぐおの全サイトから探す</h2>
+    <div class="xsearch" data-cross-search>
+      <div class="xsearch-form">
+        <label class="xsearch-label" for="xsearch-q">キーワード</label>
+        <input id="xsearch-q" class="xsearch-input" type="search" autocomplete="off"
+               placeholder="例：前田悠伍、宅建、共通テスト、京都 二泊三日" />
+        <select id="xsearch-site" class="xsearch-select" aria-label="検索するサイト">
+          <option value="-1">全サイト</option>
+        </select>
+        <button id="xsearch-go" class="xsearch-btn" type="button">探す</button>
+      </div>
+      <p class="xsearch-status" id="xsearch-status" aria-live="polite">野球・資格・投資・美容・旅行・受験など、全11サイトのページをまとめて探せるよ。</p>
+      <div class="xsearch-results" id="xsearch-results"></div>
+      <p class="xsearch-note">検索した言葉は、探しものが見つかるサイトにするための集計にだけ使います。個人を特定する情報は集めません。</p>
+    </div>
+  </div>
+</section>
+<link rel="stylesheet" href="search/cross-search.css?v=20261211a" />
+<script src="search/cross-search.js?v=20261211a" defer></script>
+<!-- CROSS-SEARCH:END -->
+
 <!-- TODAY:START -->
 <section class="cv4-sec cv4-alt">
   <div class="wrap">
