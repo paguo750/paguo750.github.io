@@ -53,3 +53,24 @@
   .xsearch-card h3 a { color: #f2a9c4; }
   .xsearch-url, .xsearch-note { color: #b8ab98; }
 }
+
+/* 姉妹サイトコーナー内設置（Ikeda指示 2026-12-11）。
+   コーナーは cv4-alt の固定明背景のため、ダークでも明パレットを維持する。 */
+.xsearch-h3 {
+  margin: 20px 0 12px; font-size: 1.05rem; font-weight: 900;
+  line-height: 1.5; color: #2b2118;
+}
+.cv4-alt .xsearch { margin-bottom: 8px; }
+@media (prefers-color-scheme: dark) {
+  .cv4-alt .xsearch-input, .cv4-alt .xsearch-select {
+    background: #fffdf6; color: #26231f; border-color: #d8c9a8;
+  }
+  .cv4-alt .xsearch-status, .cv4-alt .xsearch-nohit { color: #45403a; }
+  .cv4-alt .xsearch-card { background: #fffaf3; color: #26231f; border-color: #e8ddd8; }
+  .cv4-alt .xsearch-card h3 a { color: #8a2f52; }
+  .cv4-alt .xsearch-url, .cv4-alt .xsearch-note { color: #6b6257; }
+}
+@media (max-width: 759px) {
+  .xsearch-input { flex: 1 1 100%; }
+  .xsearch-select { flex: 1 1 auto; }
+}
