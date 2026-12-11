@@ -663,7 +663,15 @@ function fmtLeft(ms){
   if (m >= 60) return Math.floor(m/60) + "時間" + (m%60 ? (m%60)+"分" : "");
   return m + "分";
 }
-function gaEvent(n, p){ try { if (window.gtag) gtag("event", n, p || {}); } catch(e) {} }
+function gaEvent(n, p){ try { if (window.gtag) { var o = { game_id: "paguo_room" }; if (p) for (var k in p) o[k] = p[k]; gtag("event", n, o); } } catch(e) {} }
+/* GA4 funnel reliability (2026-12-11): save_done(auto) = first auto-save after a user
+   interaction, once per tab session. Aikotoba issuance stays method:"aikotoba". */
+var _gaInteracted = false, _gaSaveAutoDone = false;
+document.addEventListener("pointerdown", function(){ _gaInteracted = true; }, true);
+document.addEventListener("keydown", function(){ _gaInteracted = true; }, true);
+function gaSaveAuto(){ if (!_gaInteracted || _gaSaveAutoDone) return; _gaSaveAutoDone = true;
+  try { if (sessionStorage.getItem("paguoRoomSaveDone")) return; sessionStorage.setItem("paguoRoomSaveDone", "1"); } catch(e) {}
+  gaEvent("save_done", { method: "auto" }); }
 var isNewPlayer = false;
 var S = defaultState();
 try {
@@ -765,7 +773,7 @@ function bgmStart(){
   }, 880);
 }
 function bgmStop(){ if (_bgmTimer) { clearInterval(_bgmTimer); _bgmTimer = null; } }
-function save(){ S.lastTime = Date.now(); try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ S.lastTime = Date.now(); try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); gaSaveAuto(); }catch(e){} }
 function clamp(v){ return Math.max(0, Math.min(100, v)); }
 function toast(msg){
   var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
@@ -1966,7 +1974,7 @@ document.getElementById("btnExport").addEventListener("click", function(){
   var qrImg = document.getElementById("codeQr");
   qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(location.origin + location.pathname + "#code=" + encodeURIComponent(fullCode));
   qrImg.style.display = "block";
-  gaEvent("save_code_issued", {}); gaEvent("save_done", {});
+  gaEvent("save_code_issued", {}); gaEvent("save_done", { method: "aikotoba" });
   S.codeAt = Date.now(); save(); updateCodeState();
   toast("あいことばを発行したし。メモしておくし。");
 });
@@ -2129,8 +2137,13 @@ if (S.loginBonusDay !== todayStr()) {
 save(); render();
 
 if (S.souvenirNote) { toast(S.souvenirNote); document.getElementById("speech").textContent = "ただいまだし。お土産あるし。"; S.souvenirNote = null; save(); }
-if (S.lastStartDay !== todayStr()) { S.lastStartDay = todayStr(); save(); gaEvent("game_start", { first_time: !!isNewPlayer }); }
-setTimeout(function(){ gaEvent("session_5min", {}); gaEvent("play_5min", {}); }, 5*60*1000);
+if (S.lastStartDay !== todayStr()) {
+  if (S.lastStartDay) { var _lp = String(S.lastStartDay).split("-").map(Number);
+    var _days = Math.round((new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) - new Date(_lp[0], _lp[1] - 1, _lp[2])) / 86400000);
+    if (_days >= 1) gaEvent("return_visit", { days_since: Math.min(_days, 365) }); }
+  S.lastStartDay = todayStr(); save(); gaEvent("game_start", { first_time: !!isNewPlayer, trigger: "daily_first" }); }
+setTimeout(function(){ try { if (sessionStorage.getItem("paguoRoomPlay5")) return; sessionStorage.setItem("paguoRoomPlay5", "1"); } catch(e) {}
+  gaEvent("session_5min", {}); gaEvent("play_5min", {}); }, 5*60*1000);
 if (!S.guideSeen) {
   if (!S.tutStep) S.tutStep = 1;
   save();
