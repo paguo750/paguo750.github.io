@@ -17,6 +17,10 @@
     if (/^\/manga\/[^/]+\.html$/.test(path)) return 'manga_episode';
     if (path === '/manga/' || path === '/manga/index.html') return 'manga_index';
     if (/^\/en\/manga\//.test(path)) return 'manga_en';
+    if (/^\/news\/[^/]+\.html$/.test(path)) return 'news_article';
+    if (path === '/news/' || path === '/news/index.html') return 'news_index';
+    if (/^\/tags\//.test(path)) return 'tag';
+    if (/kaisetsu/.test(path)) return 'kaisetsu';
     return 'other';
   }
 
