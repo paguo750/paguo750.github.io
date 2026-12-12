@@ -100,7 +100,7 @@
   <url><loc>https://pug-o.jp/food/nira.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/food/mochi.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/game/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://pug-o.jp/game/about/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pug-o.jp/game/about/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/hajimekata.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/coins.html</loc><lastmod>2026-12-10</lastmod></url>
@@ -179,7 +179,9 @@
   <url><loc>https://pug-o.jp/manga/paguo-totou-otona.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://pug-o.jp/manga/advent-calendar-mo-aketa.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://pug-o.jp/manga/mo-sunao-ja-naino.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/juken-site-dekita-no.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/manga/shimoyake-kayuku-nai.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/hanauta-kikoeta.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/manga/grandprix.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-yume.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc><lastmod>2026-12-12</lastmod></url>
@@ -275,7 +277,9 @@
   <url><loc>https://pug-o.jp/en/manga/paguo-totou-otona.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/advent-calendar-mo-aketa.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/mo-sunao-ja-naino.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/juken-site-dekita-no.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/shimoyake-kayuku-nai.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/hanauta-kikoeta.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-yume.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-chiisai.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-12</lastmod></url>
@@ -370,4 +374,6 @@
  <url><loc>https://pug-o.jp/english/mo-sunao-ja-naino.html</loc></url>
  <url><loc>https://pug-o.jp/english/advent-calendar-mo-aketa.html</loc></url>
  <url><loc>https://pug-o.jp/english/shimoyake-kayuku-nai.html</loc></url>
+ <url><loc>https://pug-o.jp/manga/yuki-no-ashiato-dare-no.html</loc></url>
+ <url><loc>https://pug-o.jp/en/manga/yuki-no-ashiato-dare-no.html</loc></url>
 </urlset>
