@@ -174,6 +174,7 @@
   <span>🪙 しっぽコイン：<b id="coins">0</b></span>
   <span>📅 お世話 <b id="days">1</b> 日目</span>
 </div>
+<div id="loginStreakLine" aria-live="polite" style="background:#fff3d6;color:#4a3728;border:2px solid #ecd9a8;border-radius:12px;padding:6px 14px;font-size:13.5px;margin:-6px 0 12px;text-align:center;">🔥 連続ログイン 1日目だし</div>
 
 <div class="stats">
   <div class="stat"><span class="label">🍚 おなか</span><div class="bar"><div class="fill-onaka" id="barOnaka"></div></div><span id="valOnaka"></span></div>
@@ -236,7 +237,7 @@
   <div class="item"><span class="ico">🐾</span><span class="info"><span class="name">このゲームは</span><br><span class="desc">ぱぐおとまったり暮らす育成ゲームだし。離れても弱ったりしないから、安心してほしいし。</span></span></div>
   <div class="item"><span class="ico">🍚</span><span class="info"><span class="name">お世話</span><br><span class="desc">ごはん（おやつはショップで買ってから）／なでなで／あそぶ／お昼寝。ステータスは時間でゆっくり減るし。</span></span></div>
   <div class="item"><span class="ico">❤️</span><span class="info"><span class="name">なつき度</span><br><span class="desc">いい状態を保つと貯まるし。絶対に減らないし。全部絶好調だと背景が虹色になってボーナスだし。レベルが上がるとご褒美ページと限定アイテムがもらえるし。</span></span></div>
-  <div class="item"><span class="ico">🪙</span><span class="info"><span class="name">コインの貯め方</span><br><span class="desc">ミッション、サイトめぐり（ページを開くと「受け取り権利」が貯まるし）、スタンプラリー、あいつの訪問だし。</span></span></div>
+  <div class="item"><span class="ico">🪙</span><span class="info"><span class="name">コインの貯め方</span><br><span class="desc">ミッション、サイトめぐり（ページを開くと「受け取り権利」が貯まるし）、スタンプラリー、あいつの訪問だし。毎日お部屋を開くとログインボーナス+20と、連続ログインのご褒美（2日+20／3日+30／5日+50／7日+100／14日+200／30日+500、30日を超えたら5日ごとに+100）もあるし。1日空いたら連続は数え直しだけど、減るものはないし。</span></span></div>
   <div class="item"><span class="ico">📖</span><span class="info"><span class="name">もっとくわしく</span><br><span class="desc">コインの貯め方や、なつき度のコツはヒント集にあるし。<a href="https://pug-o.jp/game/hints/">ヒント集をひらく</a></span></span></div></span></span></div>
   <div class="item"><span class="ico">📮</span><span class="info"><span class="name">ご意見・不具合の報告</span><br><span class="desc">「こうしてほしい」という要望や、エラーの報告はここから送れるし。<a href="https://pug-o.jp/game/report.html">報告ページをひらく</a></span></span></div>
   <div class="item"><span class="ico">🔰</span><span class="info"><span class="name">セーブ方法ガイド</span><br><span class="desc">データの保存と引き継ぎを、初心者向けに丁寧に説明してあるし。<a href="https://pug-o.jp/game/save.html">セーブ方法ガイドをひらく</a></span></span></div>
@@ -286,7 +287,7 @@
   <div class="item"><span class="info"><span class="name" id="mgInfo">スコア 0 ／ 残り 30秒</span></span><button id="btnMgStart">スタート</button></div>
   <h3 style="margin-top:20px;">🎯 ミニゲーム「しっぽストップ」</h3>
   <p class="desc" style="font-size:13px;color:#7d6650;">ゲージの上を🐾が左右に動くし。「ストップ」で止めて、真ん中の🎯ゾーンに近いほどコインだし（ど真ん中50／近さで30・15・5）。1日3回まで。</p>
-  <div id="mg2Area" style="position:relative;height:52px;border-radius:14px;background:linear-gradient(90deg,#ffe9c9,#fff7e8,#ffe9c9);border:2px solid #e8d5bd;margin-top:8px;">
+  <div id="mg2Area" style="position:relative;height:52px;border-radius:14px;background:linear-gradient(90deg,#ffe9c9,#fff7e8,#ffe9c9);color:#26231f;border:2px solid #e8d5bd;margin-top:8px;">
     <div id="mg2Zone" style="position:absolute;top:0;bottom:0;background:rgba(255,143,171,.35);border-left:2px dashed #e8879f;border-right:2px dashed #e8879f;"></div>
     <div id="mg2Marker" style="position:absolute;top:50%;transform:translate(-50%,-50%);font-size:26px;left:0%;">🐾</div>
   </div>
@@ -352,7 +353,7 @@
   <p id="rewardMsg" style="font-size:15px; line-height:1.8; margin:10px 0;"></p>
   <p id="rewardGift" style="font-size:16px; font-weight:bold; background:#fff3d6; color:#4a3728; border:2px solid #ecd9a8; border-radius:12px; padding:10px; display:inline-block;"></p>
   <br><br>
-  <button id="btnRewardBack" style="font-family:inherit; background:#ffb703; border:none; border-radius:12px; padding:14px 28px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow:0 3px 0 #e09f00;">お部屋に戻る</button>
+  <button id="btnRewardBack" style="font-family:inherit; background:#ffb703; color:#26231f; border:none; border-radius:12px; padding:14px 28px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow:0 3px 0 #e09f00;">お部屋に戻る</button>
 </div>
 <div id="choiceFx"><div class="card"><div id="choiceTitle" style="font-weight:bold;margin-bottom:10px;"></div>
 <button onclick="chooseReward('coins')">🪙 コイン +60</button>
@@ -650,7 +651,7 @@ function freshMissions(){ return { date:todayStr(), care:0, pet:0, play:0, food:
 var COOLDOWNS = { feed:0, pet:0, play:30, sleep:180 }; // 分（ごはん・なでなではいつでもOK／お昼寝は5時間に1回）
 function defaultState(){
   return { v:2, memories:[], memKeys:{}, wall:null, bgskin:null, xmas:null, ev:null, codeAt:null, travelTip:null, coords:{}, passport:{}, passportDone:false, mg2Day:"", mg2Plays:0, startDay:"", annivYear:0, mgDay:"", mgPlays:0, rareDay:"", tutStep:0, visitDays:{}, outing:null, lastVisitor:null, bgm:false, guideSeen:false, wish:null, lineBook:{}, pendingChoice:0, sound:true, zukanDone:false, pendingZukan:false, zukanCelebrated:false, coins:30, onaka:60, gokigen:60, nemusa:30, natsuki:0, natsukiToday:0,
-    owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", missions:freshMissions(),
+    owned:{}, foodStock:{}, wearing:null, days:1, lastDay:todayStr(), lastTime:Date.now(), loginBonusDay:"", streakGift:null, missions:freshMissions(),
     lastCare:{ feed:0, pet:0, play:0, sleep:0 }, lastAccrue:Date.now(), natsukiFrac:0, celebrated:{}, rally:freshRally(), repeatClaimed:0, randomJumps:0, gachaCount:0, lastStartDay:"" };
 }
 function cooldownLeft(kind){
@@ -1035,6 +1036,7 @@ function accrueNatsuki(nowOverride){
 function render(){ renderItems(); renderRank(); renderRepeat(); renderGacha(); renderWish(); renderLines(); showChoiceIfPending();
   document.getElementById("coins").textContent = S.coins;
   document.getElementById("days").textContent = S.days;
+  renderLoginStreak();
   var map = [["Onaka",S.onaka],["Gokigen",S.gokigen],["Nemusa",S.nemusa]];
   map.forEach(function(m){ document.getElementById("bar"+m[0]).style.width = m[1]+"%"; document.getElementById("val"+m[0]).textContent = m[1]; });
   var lv = natsukiLevel(S.natsuki), prog = S.natsuki % LEVEL_PT;
@@ -1234,6 +1236,36 @@ function renderVisitor(){
   var bye = document.getElementById("btnVisitorBye");
   if (bye) bye.addEventListener("click", function(){ S.lastVisitor = null; save(); render(); toast("フレンドのぱぐおが帰ったし。また来てほしいし。"); });
 }
+/* 連続ログインのご褒美（2026-12-12 横展開で常時表示＋30日超の継続を追加）。
+   tier は従来どおり 2/3/5/7/14/30日、30日を超えたら5日ごとに+100コイン。
+   連続日数は出席簿（visitDays）から導出するので旧セーブでもそのまま表示でき、
+   受け取り記録は streakGift（初期値入り＝再読込・あいことばでも消えない）。 */
+function streakTiers(upTo){
+  var tiers = [[2,20],[3,30],[5,50],[7,100],[14,200],[30,500]];
+  for (var d = 35; d <= (upTo || 0) + 5; d += 5) tiers.push([d, 100]);
+  return tiers;
+}
+function currentLoginStreak(){
+  if (!S.visitDays) return 0;
+  var cur = new Date(); var streak = 0;
+  if (!S.visitDays[cur.getFullYear() + "-" + (cur.getMonth()+1) + "-" + cur.getDate()]) cur.setDate(cur.getDate() - 1);
+  while (S.visitDays[cur.getFullYear() + "-" + (cur.getMonth()+1) + "-" + cur.getDate()]) { streak++; cur.setDate(cur.getDate() - 1); }
+  return streak;
+}
+function nextStreakReward(streak){
+  var tiers = streakTiers(streak + 5);
+  for (var i = 0; i < tiers.length; i++) if (tiers[i][0] > streak) return tiers[i];
+  return null;
+}
+function renderLoginStreak(){
+  var el = document.getElementById("loginStreakLine");
+  if (!el) return;
+  var streak = Math.max(1, currentLoginStreak());
+  var next = nextStreakReward(streak);
+  var txt = "🔥 連続ログイン " + streak + "日目だし";
+  if (next) txt += "／次のご褒美（" + next[0] + "日連続で +" + next[1] + "コイン）まであと " + (next[0] - streak) + " 日だし";
+  el.textContent = txt;
+}
 function renderCalendar(){
   var box = document.getElementById("calBox");
   if (!box) return;
@@ -1255,7 +1287,7 @@ function renderCalendar(){
   if (!(S.visitDays && S.visitDays[y + "-" + (mo+1) + "-" + now.getDate()])) cur.setDate(cur.getDate() - 1);
   while (S.visitDays && S.visitDays[cur.getFullYear() + "-" + (cur.getMonth()+1) + "-" + cur.getDate()]) { streak++; cur.setDate(cur.getDate() - 1); }
   html += '<p style="font-size:12px;color:#7d6650;margin-top:8px;">通算 ' + total + ' 日／連続 ' + streak + ' 日 あそびに来たし。</p>';
-  html += '<p style="font-size:12px;color:#8a6d3b;margin-top:4px;">🔥 連続ログインのご褒美：2日 +20／3日 +30／5日 +50／7日 +100／14日 +200／30日 +500 コイン（連続が続く間、節目で1回ずつ）</p>';
+  html += '<p style="font-size:12px;color:#8a6d3b;margin-top:4px;">🔥 連続ログインのご褒美：2日 +20／3日 +30／5日 +50／7日 +100／14日 +200／30日 +500 コイン、30日を超えたら5日ごとに +100 コイン（連続が続く間、節目で1回ずつ。1日空いたら数え直しだけど、減るものはないし）</p>';
   box.innerHTML = html;
 }
 function renderMissions(){
@@ -2076,7 +2108,7 @@ if (S.loginBonusDay !== todayStr()) {
   // 連続ログインのご褒美（出席簿）
   var _streak = 0; var _cur = new Date();
   while (S.visitDays[_cur.getFullYear() + "-" + (_cur.getMonth()+1) + "-" + _cur.getDate()]) { _streak++; _cur.setDate(_cur.getDate() - 1); }
-  var _tiers = [[2,20],[3,30],[5,50],[7,100],[14,200],[30,500]];
+  var _tiers = streakTiers(_streak);
   var _startD = new Date(); _startD.setDate(_startD.getDate() - (_streak - 1));
   var _startKey = _startD.getFullYear() + "-" + (_startD.getMonth()+1) + "-" + _startD.getDate();
   if (!S.streakGift || S.streakGift.start !== _startKey) S.streakGift = { start:_startKey, tier:0 };
