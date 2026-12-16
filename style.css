@@ -668,3 +668,23 @@ body.top-page .hero-mob { display: none; }
 .hb-burger{width:40px;height:40px}
 .hb-panel{top:48px}
 }
+
+/* 本体トップ「更新情報」スクロール枠（Ikeda指示 2026-12-16夕。野球トップ最新ニュース枠に倣う形） */
+.cv4-updates { padding: 8px 0 56px; }
+.cv4-updates .cv4-kicker { margin-bottom: 10px; }
+.cv4-updates .cv4-h2 { font-size: 24px; }
+.upd-scroll { margin-top: 20px; max-height: 228px; overflow-y: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; }
+.upd-list { list-style: none; margin: 0; padding: 6px 0; }
+.upd-list li { margin: 0; }
+.upd-list a { display: flex; align-items: baseline; gap: 10px; padding: 10px 16px; text-decoration: none; color: var(--ink); line-height: 1.55; }
+.upd-list a:hover, .upd-list a:focus-visible { background: var(--pink-bg); }
+.upd-list time { flex: 0 0 4.2em; font-size: 13px; font-weight: 700; color: var(--pink-deep); white-space: nowrap; }
+.upd-site { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); background: var(--chip-bg); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.upd-ttl { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 759px) {
+  body.top-page .cv4-updates { padding: 0 0 36px; }
+  body.top-page .cv4-updates .cv4-h2 { font-size: 20px; }
+  .upd-list a { padding: 9px 12px; gap: 8px; }
+  .upd-list time { flex-basis: 3.6em; font-size: 12.5px; }
+  .upd-ttl { font-size: 14px; }
+}
