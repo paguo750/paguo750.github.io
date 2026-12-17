@@ -69,7 +69,7 @@
 </head>
   <body class="top-page">
 <a class="skip-link" href="#main">本文へスキップ</a>
-    <!-- ヘッダー広告試験中（本体トップのみ・2026-12-10）: 追従ヘッダー内に広告を置くと常時表示＋ナビ近接で誤クリックの恐れがあるため、このページだけヘッダー追従を外している -->
+    <!-- ヘッダーは常時表示（sticky、Ikeda指示 2026-12-17夕）。ヘッダー内に広告は置かない -->
     <header class="hb">
 <div class="hb-bar"><a class="hb-brand" href="/"><span class="hb-curl" aria-hidden="true">꩜</span>ぱぐのしっぽ</a><nav class="hb-pillars" aria-label="主要メニュー"><a href="/manga/"><span class="hb-p-full">4コマ図書館</span><span class="hb-p-short">4コマ</span></a><a href="/game/about/"><span class="hb-p-full">ぱぐおのお部屋</span><span class="hb-p-short">お部屋</span></a><a href="/column/"><span class="hb-p-full">コラム</span><span class="hb-p-short">コラム</span></a><a href="/products/"><span class="hb-p-full">商品一覧</span><span class="hb-p-short">商品</span></a></nav><details class="hb-details"><summary class="hb-burger" aria-label="メニュー"><span></span><span></span><span></span></summary><div class="hb-panel"><nav aria-label="全メニュー"><p class="hb-panel-h">コーナー</p><div class="hb-panel-grid"><a href="/search/">🔍 サイト内検索</a><a href="/">トップ</a><a href="/manga/">4コマ図書館</a><a href="/game/about/">ぱぐおのお部屋</a><a href="/column/">コラム</a><a href="/food/">食べ物図鑑</a><a href="/english/">英語で4コマ</a><a href="/products/">商品一覧</a><a href="/recommend/">おすすめ</a><a href="/uranai/">占い</a><a href="/paguo/">ぱぐおについて</a><a href="/links/">リンク集</a></div><p class="hb-panel-h">姉妹サイト</p><div class="hb-panel-grid"><a href="https://baseball.pug-o.jp/">ぱぐスタ（野球）</a><a href="https://tools.pug-o.jp/">ぱぐおとお勉強（資格）</a><a href="https://invest.pug-o.jp/">投資のしっぽ</a><a href="https://beauty.pug-o.jp/">お風呂でぱぐ美（美容）</a><a href="https://biz.pug-o.jp/">ビジぱぐ（仕事）</a><a href="https://travel.pug-o.jp/">二ぱぐ三日（旅行）</a><a href="https://juken.pug-o.jp/">ぱぐおと受験</a><a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a><a href="https://basket.pug-o.jp/">ぱぐバス（バスケ）</a><a href="https://toreka.pug-o.jp/">ぱぐカ（トレカ）</a><a href="https://ai.pug-o.jp/">AIぱぐお</a><a href="https://toeic.pug-o.jp/">ぱぐおTOEIC</a><a href="https://wedding.pug-o.jp/">Paguo's wedding（結婚式）</a></div><a class="hb-panel-line" href="https://lin.ee/oo0LmqKr">公式LINEで新作のお知らせ</a><div class="hb-panel-sub"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></div></nav></div></details></div>
 </header>
@@ -269,61 +269,7 @@
 
       
 
-      <!-- ===== あそぶ・読む ===== -->
-      <section class="block" aria-labelledby="play-h">
-        <div class="wrap">
-          <div class="sec-head">
-            <p class="cat-kicker">遊ぶ — PLAY</p>
-            <h2 id="play-h">あそぶ</h2>
-            <p>育成ゲームと占いとなでなで。ぱぐおの遊び場です。</p>
-          </div>
-          <div class="entrances">
-            <a class="entrance" href="uranai/">
-              <span class="e-icon" aria-hidden="true">🔮</span>
-              <h3>ぱぐお占い</h3>
-              <p>今日のしっぽの様子で運勢を占うよ。結果は日替わり、毎日0時に変わります。</p>
-              <span class="e-go">今日の運勢を占う →</span>
-            </a>
-            <a class="entrance" href="nadenade/">
-              <span class="e-icon" aria-hidden="true">🐾</span>
-              <h3>ぱぐおをなでなで</h3>
-              <p>タップするたびにしっぽが揺れるカウンター。10回・50回・100回で特別なセリフも。</p>
-              <span class="e-go">なでなでする →</span>
-            </a>
-            <a class="entrance" href="game/about/">
-              <span class="e-icon" aria-hidden="true">🏠</span>
-              <h3>ぱぐおのお部屋</h3>
-              <p>お世話して、なついてもらう育成ゲーム。着せ替えやガチャ、ミッションもあるよ。</p>
-              <span class="e-go">お部屋であそぶ →</span>
-            </a>
-          </div>
-        </div>
-      </section>
 
-      <!-- ===== ぱぐおの紹介（短く） ===== -->
-      <section class="block" aria-labelledby="intro-h">
-        <div class="wrap">
-          <div class="sec-head">
-            <p class="cat-kicker">知る — KNOW</p>
-            <h2 id="intro-h">ぱぐおって、だれ</h2>
-          </div>
-          <div class="paguo-intro" style="margin-bottom:0">
-            <div class="big-img">
-              <img src="images/paguo-main.webp" alt="伏せポーズのぱぐお" width="240" height="240" />
-              <p>「ねむいから そっとしといて」</p>
-            </div>
-            <div class="paguo-copy">
-              <h3>ねむそうな顔してるけど、<br />しっぽは正直なんだ。</h3>
-              <p>
-                ぱぐおは、白い体に黒い耳と背中の模様、まあるく巻いたしっぽを持つパグのキャラクターです。
-                口では「べつに」と言ってしまう<strong>素直になれない性格</strong>。
-                でも、うれしいときは、隠しても<strong>しっぽが先に揺れちゃう</strong>。
-              </p>
-              <p><a class="more-link" href="paguo/">ぱぐおについて、くわしく →</a></p>
-            </div>
-          </div>
-        </div>
-      </section>
 
 
       <!-- ===== 玄関（入口） ===== -->
@@ -454,10 +400,6 @@
             </li>
             <li>
               <time datetime="2026-11-19">2026年11月19日</time>
-              <span>「ぱぐおをなでなで」のページを開きました。タップしてしっぽを揺らしてみてね。</span>
-            </li>
-            <li>
-              <time datetime="2026-11-19">2026年11月19日</time>
               <span>「ぱぐお占い」のページを開きました。今日のしっぽの様子を占ってみてね。</span>
             </li>
             <li>
@@ -496,8 +438,6 @@
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 <!-- /pug-adsense-slot -->
-<!-- pv-batch4 --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">あわせて読みたいページ</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/board/" data-recirc="next">ぱぐおへのおてがみ掲示板</a></li><li><a href="/characters/" data-recirc="next">登場キャラクター</a></li><li><a href="/column/" data-recirc="next">コラム</a></li></ul><details><summary style="color:#333;cursor:pointer">もっと見る</summary><ul style="margin:8px 0 0;padding-left:20px;color:#333"><li><a href="/copyright/" data-recirc="next">著作権・二次創作について</a></li><li><a href="/en/manga/" data-recirc="next">Paguo 4-Koma Library</a></li><li><a href="/food/" data-recirc="next">犬の食べ物図鑑「これ、食べていい？」</a></li><li><a href="/game/hints/" data-recirc="next">🐾 ぱぐおのお部屋 攻略・ヒント集</a></li><li><a href="/game/" data-recirc="next">🐾 ぱぐおのお部屋</a></li><li><a href="/links/" data-recirc="next">リンク集</a></li><li><a href="/manga/" data-recirc="next">ぱぐおの4コマ図書館</a></li><li><a href="/nadenade/" data-recirc="next">ぱぐおをなでなで</a></li><li><a href="/paguo/column/" data-recirc="next">ぱぐおコラム</a></li><li><a href="/paguo/column/inu-kabocha.html" data-recirc="next">犬にかぼちゃ、あげても大丈夫？</a></li><li><a href="/paguo/" data-recirc="next">ぱぐおについて</a></li><li><a href="/products/" data-recirc="next">商品一覧</a></li><li><a href="/rally/" data-recirc="next">ぱぐおのスタンプラリー</a></li><li><a href="/recommend/" data-recirc="next">ぱぐおのおすすめ</a></li><li><a href="/sisters/" data-recirc="next">姉妹サイト特集</a></li><li><a href="/theater/" data-recirc="next">ぱぐお4コマシアター</a></li><li><a href="/uranai/" data-recirc="next">ぱぐお占い</a></li><li><a href="/voices/" data-recirc="next">みんなの感想</a></li><li><a href="/vote/" data-recirc="next">推し話に投票しよう</a></li></ul></details></section>
-<!-- pv-batch6 --><section class="pv-batch6" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/game/about/" data-recirc="next">ぱぐおのお部屋の遊び方</a></li><li><a href="/paguo/quiz/" data-recirc="next">ぱぐおクイズ</a></li><li><a href="/column/" data-recirc="next">パグの飼い方・しつけ・健康コラム</a></li></ul></section>
 </main>
 
     <footer class="site">
