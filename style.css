@@ -642,7 +642,8 @@ body.top-page .hero-mob { display: none; }
 }
 /* hamburger 20261213 */
 
-.hb{position:relative;z-index:60}
+/* ヘッダー常時表示（Ikeda指示 2026-12-17夕） */
+.hb{position:sticky;top:0;z-index:60}
 .hb-bar{max-width:1080px;margin:0 auto;padding:0 12px;height:56px;display:flex;align-items:center;gap:8px;box-sizing:border-box}
 .hb-bar .hb-brand{flex:0 1 auto;min-width:0;min-height:44px}
 .hb-pillars{display:flex;gap:5px;margin-left:auto;overflow:hidden;flex:0 1 auto}
