@@ -243,6 +243,12 @@ a.entrance:hover { border-color: var(--pink); box-shadow: var(--shadow); }
 
 /* ---------- stamp sets / products ---------- */
 .set-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+/* トップのスタンプピックアップ横スライド（Ikeda指示 2026-12-17夕、縦圧縮） */
+.set-list-slide { display: flex; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.set-list-slide .set-card { flex: 0 0 320px; scroll-snap-align: start; }
+@media (max-width: 600px) {
+  .set-list-slide .set-card { flex-basis: 82vw; }
+}
 .set-card {
   display: flex; gap: 16px; align-items: center; background: var(--surface);
   border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
