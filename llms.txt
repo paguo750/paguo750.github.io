@@ -9,5 +9,5 @@
 - [4コマ図書館](https://pug-o.jp/manga/): 4コマ漫画の全話アーカイブ（SNSより先行公開）
 - [ぱぐおのお部屋（ゲーム案内）](https://pug-o.jp/game/about/): 育成ゲームの遊び方・更新履歴
 - [ぱぐおについて](https://pug-o.jp/paguo/): キャラクター紹介・コラム
-- [ぱぐおとお勉強](https://pug-o.jp/obenkyo/): 資格・受験・TOEICの3つの勉強サイトへの入口（単語帳は各サイト別）
+- [ぱぐおとお勉強](https://pug-o.jp/obenkyo/): 資格・大学受験・TOEICの3つの勉強サイトへの入口（単語帳は各サイト別）
 - [運営者情報](https://pug-o.jp/about/): サイト概要
