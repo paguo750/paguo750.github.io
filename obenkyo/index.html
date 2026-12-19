@@ -29,22 +29,15 @@ body{background:var(--paper);color:var(--pencil)}
 .ob-head{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px dashed var(--paper-line)}
 .ob-head-in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .ob-brand{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--pencil)}
-.ob-brand .curl{color:#9a7400}
-.ob-badge{font-size:.72rem;font-weight:700;background:var(--tape);color:#3a352b;border-radius:4px;padding:3px 8px;transform:rotate(-2deg)}
 .ob-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 .ob-nav a{text-decoration:none;font-size:.88rem;font-weight:700;color:var(--pencil-soft);padding:8px 10px;min-height:40px;display:inline-flex;align-items:center}
 .ob-nav a:hover{color:var(--pencil)}
 .ob-sheet{max-width:860px;margin:0 auto;padding:26px 20px 8px 44px;position:relative;
  background-image:repeating-linear-gradient(var(--paper) 0 31px,var(--paper-line) 31px 32px)}
 .ob-sheet::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:2px;background:var(--redline)}
-.ob-crumb{font-size:.82rem;color:var(--pencil-soft);margin:0 0 14px}
-.ob-crumb a{color:var(--pencil-soft)}
 .ob-h1{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:2.1rem;line-height:1.35;margin:0 0 10px;color:var(--pencil)}
 .ob-lead{color:var(--pencil-soft);line-height:1.95;margin:0;max-width:38em}
 .ob-lead strong{color:var(--pencil)}
-.ob-stage{display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;margin:6px 0 0}
-.ob-stage p{margin:0;color:var(--pencil-soft);font-size:.92rem}
-.ob-stage img{width:80px;height:auto}
 .ob-doors{display:grid;gap:30px;margin:36px 0 8px}
 @media(min-width:760px){.ob-doors{grid-template-columns:repeat(3,1fr)}}
 .ob-door{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px 14px 14px 14px;padding:30px 20px 22px;box-shadow:var(--shadow);text-decoration:none;display:block}
@@ -81,9 +74,6 @@ body{background:var(--paper);color:var(--pencil)}
   gtag('config', 'G-669BYPTSKL');
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ぱぐのしっぽ", "item": "https://pug-o.jp/"}, {"@type": "ListItem", "position": 2, "name": "ぱぐのしっぽのサイトたち", "item": "https://pug-o.jp/sisters/"}, {"@type": "ListItem", "position": 3, "name": "ぱぐおとお勉強", "item": "https://pug-o.jp/obenkyo/"}]}
-</script>
-<script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「ぱぐおとお勉強」は何のサイトですか？", "acceptedAnswer": {"@type": "Answer", "text": "ぱぐのしっぽの姉妹サイトで、資格・大学受験・TOEICの3つの勉強サイトのトップページです。目的に合うサイトを選んで進んでください。全部無料・登録不要です。"}}, {"@type": "Question", "name": "どれから始めればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "資格を取りたい人は「ぱぐおと資格」、大学受験の人は「ぱぐおと大学受験」、TOEICのスコアを上げたい人は「ぱぐおとTOEIC」へ。3サイトとも、単語帳で一問一答しながら覚えるスタイルです。"}}, {"@type": "Question", "name": "単語帳はどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "単語帳はこのページには置いていません。各サイトに入ってから、そのサイトの単語帳へ進む形です。単語帳はサイトごとに分かれていて、保存データも各サイトで別々に残ります。"}}, {"@type": "Question", "name": "このサイトだけで合格できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。3サイトとも補助的な教材です。公式の教材・過去問・講義などと組み合わせて使ってください。合格やスコアアップを保証するものではありません。"}}]}
 </script>
 </head>
@@ -91,43 +81,24 @@ body{background:var(--paper);color:var(--pencil)}
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="ob-head">
 <div class="ob-head-in">
-<a class="ob-brand" href="./"><span class="curl" aria-hidden="true">꩜</span>ぱぐおとお勉強</a>
-<span class="ob-badge">ぱぐのしっぽの姉妹サイト</span>
+<a class="ob-brand" href="./">ぱぐおとお勉強</a>
 <nav class="ob-nav" aria-label="メニュー">
-<a href="#sites">3つの勉強サイト</a>
-<a href="#faq">よくある質問</a>
-<a href="#notes">注意書き</a>
-<a href="../sisters/">姉妹サイト一覧</a>
+<a href="https://juken.pug-o.jp/">大学受験</a>
+<a href="https://tools.pug-o.jp/">資格</a>
+<a href="https://toeic.pug-o.jp/">TOEIC</a>
+<a href="#faq">質問</a>
 </nav>
 </div>
 </header>
-<!-- pug-adsense-slot-top -->
-<div class="pug-ad-slot" style="margin:16px auto;max-width:100%;padding:0 16px;box-sizing:border-box;text-align:center;clear:both">
-<div style="font-size:10px;letter-spacing:.12em;opacity:.55;margin-bottom:4px">広告</div>
-<style>.pug-ad-pc{display:none!important}@media(min-width:728px){.pug-ad-mob{display:none!important}.pug-ad-pc{display:block!important}}</style>
-<div class="pug-ad-mob" style="height:50px;max-height:50px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:320px;max-width:100%;height:50px;max-height:50px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="6574344604" data-full-width-responsive="false"></ins></div>
-<div class="pug-ad-pc" style="height:90px;max-height:90px;overflow:hidden;line-height:0"><ins class="adsbygoogle" style="display:inline-block;width:728px;max-width:100%;height:90px;max-height:90px;overflow:hidden" data-ad-client="ca-pub-7738139416541721" data-ad-slot="1297646393" data-full-width-responsive="false"></ins></div>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-<!-- /pug-adsense-slot-top -->
 <main id="main">
 <div class="ob-sheet">
-<nav class="ob-crumb" aria-label="パンくず"><a href="../">ぱぐのしっぽ</a> ＞ <a href="../sisters/">ぱぐのしっぽのサイトたち</a> ＞ ぱぐおとお勉強</nav>
 <h1 class="ob-h1">ぱぐおとお勉強</h1>
-<p class="ob-lead"><strong>要点：</strong>資格を目指す人・大学受験生・TOEICを受ける人へ。3つの勉強サイトのトップページです。自分に合う入口を選んで進んでください。全部無料・登録不要です。</p>
-<div class="ob-stage">
-  <p>余裕だし。今日もやるし。</p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../images/paguo-line-dark.png">
-    <img src="../images/paguo-line.png" alt="寝そべるぱぐおの線画" width="625" height="303">
-  </picture>
-</div>
+<p class="ob-lead">大学入試受験生・資格を目指す人・TOEICを受ける人向けのサイトです。単語カードなどの教材を揃え、必要な情報をまとめています。全て無料・登録不要です。下の入口からどうぞご利用ください🐾</p>
 
 <section id="sites" aria-label="3つの勉強サイト">
   <div class="ob-doors">
-<a class="ob-door" style="--ac:#5b3a8e" href="https://tools.pug-o.jp/"><span class="tab">資格を目指す人</span><h2>ぱぐおと資格</h2><p class="dom">tools.pug-o.jp</p><p>宅建・簿記・FP・行政書士など、資格ごとの解説と一問一答ドリル、単語カードが無料・登録不要で使えます。</p><span class="go">ぱぐおと資格へ →</span></a>
 <a class="ob-door" style="--ac:#1d7fb8" href="https://juken.pug-o.jp/"><span class="tab">大学受験生</span><h2>ぱぐおと大学受験</h2><p class="dom">juken.pug-o.jp</p><p>大学入学への総合教材。単語カード30,000枚以上、科目別ハブ（国数英理社情）、日本史読み物、大学入学手引きと大学紹介がそろっています。</p><span class="go">ぱぐおと大学受験へ →</span></a>
+<a class="ob-door" style="--ac:#5b3a8e" href="https://tools.pug-o.jp/"><span class="tab">資格を目指す人</span><h2>ぱぐおと資格</h2><p class="dom">tools.pug-o.jp</p><p>宅建・簿記・FP・行政書士など、資格ごとの解説と一問一答ドリル、単語カードが無料・登録不要で使えます。</p><span class="go">ぱぐおと資格へ →</span></a>
 <a class="ob-door" style="--ac:#c62828" href="https://toeic.pug-o.jp/"><span class="tab">TOEICを受ける人</span><h2>ぱぐおとTOEIC</h2><p class="dom">toeic.pug-o.jp</p><p>TOEICの単語と勉強法のサイト。頻出語を500点の土台から100点刻みで積み増す累積セットで、目標スコアに合わせて単語を増やせます。</p><span class="go">ぱぐおとTOEICへ →</span></a>
   </div>
   <p class="ob-style"><strong>勉強のスタイル：</strong>3サイトとも、単語帳で一問一答しながら覚える形が中心です。単語帳は各サイトの中にあるので、まずは目的のサイトへ入ってから進んでください。解説やドリルも、それぞれのサイトにそろっています。</p>
@@ -140,7 +111,7 @@ body{background:var(--paper);color:var(--pencil)}
 
 <section class="ob-sec" id="notes" aria-label="注意書き">
   <h2><span class="tape">注意書き</span></h2>
-  <div class="ob-notes"><ul><li>このサイトと3つの勉強サイトは、学習を助ける補助的な教材です。公式の教材・過去問・講義・指導の代わりにはなりません。</li><li>試験日程・出題範囲・申込方法などは変わることがあります。必ず各試験・大学・団体の公式情報を確認してください。</li><li>内容は随時見直していますが、誤りや古くなった情報が含まれる場合があります。気づいたらお問い合わせから教えてください。</li><li>合格・スコアアップを保証するものではありません。勉強の進み方は人によって違います。</li></ul></div>
+  <div class="ob-notes"><ul><li>このサイトと3つの勉強サイトは、学習を助ける補助的な教材です。公式の教材・過去問・講義・指導の代わりにはなりません。</li><li>試験日程・出題範囲・申込方法などは変わることがあります。必ず各試験・大学・団体の公式情報を確認してください。</li><li>内容は随時見直していますが、誤りや古くなった情報が含まれる場合があります。気づいたら<a href="../contact/">お問い合わせ</a>から教えてください。</li><li>合格・スコアアップを保証するものではありません。勉強の進み方は人によって違います。</li></ul></div>
 </section>
 <!-- pug-adsense-slot -->
 <div class="pug-ad-slot" style="margin:36px auto 8px;max-width:100%;text-align:center;clear:both">
