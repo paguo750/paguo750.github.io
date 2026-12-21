@@ -165,6 +165,11 @@
 <h2 style="text-align:center; font-size:1.15rem; margin:34px 0 14px;">ほかの話も読む</h2>
 <div class="ep-grid">
 <article class="ep-card" data-recirc="related">
+<a href="hoshigaki-oishiku-nai-hazu.html"><img src="images/hoshigaki-oishiku-nai-hazu-cover.webp" alt="ぱぐおの4コマ「干し柿、美味しくないはずなのに」のカバー" loading="lazy" width="640" height="335" /></a>
+<h3>「干し柿、美味しくないはずなのに」</h3>
+<a class="btn" href="hoshigaki-oishiku-nai-hazu.html">この話を読む</a>
+</article>
+<article class="ep-card" data-recirc="related">
 <a href="hot-milk-nemuku-naru.html"><img src="images/hot-milk-nemuku-naru-cover.webp" alt="ぱぐおの4コマ「ホットミルク、眠くなる？」のカバー" loading="lazy" width="640" height="335" /></a>
 <h3>「ホットミルク、眠くなる？」</h3>
 <a class="btn" href="hot-milk-nemuku-naru.html">この話を読む</a>
@@ -173,11 +178,6 @@
 <a href="cake-yoyaku-shita.html"><img src="images/cake-yoyaku-shita-cover.webp" alt="ぱぐおの4コマ「ケーキ、予約した？」のカバー" loading="lazy" width="640" height="335" /></a>
 <h3>「ケーキ、予約した？」</h3>
 <a class="btn" href="cake-yoyaku-shita.html">この話を読む</a>
-</article>
-<article class="ep-card" data-recirc="related">
-<a href="yakiimo-hanbunko-shinai.html"><img src="images/yakiimo-hanbunko-shinai-cover.webp" alt="ぱぐおの4コマ「焼きいも、半分こしない？」のカバー" loading="lazy" width="640" height="335" /></a>
-<h3>「焼きいも、半分こしない？」</h3>
-<a class="btn" href="yakiimo-hanbunko-shinai.html">この話を読む</a>
 </article>
 </div>
 <p style="text-align:center; margin:14px 0 0; line-height:1.9;"><a href="theme-tabemono.html">テーマ「たべもの」の話をもっと見る</a></p>
@@ -192,15 +192,51 @@
 <script src="today-data.js"></script>
 <script src="today-pick.js"></script>
 <script>if (window.PaguoToday) { PaguoToday.render(document.getElementById('paguo-today-ep'), ''); }</script>
-<div style="max-width:640px; margin:34px auto 0;">
-<h2 style="font-size:1.15rem; margin:0 0 6px;">この話の感想（<span class="waline-comment-count" data-path="/manga/choco-tabechatta.html">0</span>件）</h2>
+<div style="max-width:640px; margin:34px auto 0;" id="manga-comments">
+<h2 style="font-size:1.15rem; margin:0 0 6px;">この話の感想</h2>
 <p style="line-height:1.9; margin:0 0 10px;">感想を書いてもらえると、ぱぐおのしっぽが揺れます。本文だけ書けば、そのまま表示されます。個人情報は書かないでください。</p>
-<div id="waline"></div>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.css" />
-<script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.js';
-  init({ el: '#waline', serverURL: 'https://paguo-waline.vercel.app', lang: 'ja', meta: [], requiredMeta: [], login: 'disable', imageUploader: false, search: false, pageSize: 100, commentSorting: 'oldest', pageview: true, path: '/manga/choco-tabechatta.html' });
-</script>
+<div id="waline"><p><button type="button" id="waline-load-btn">コメントを見る・書く</button></p></div>
+    <script>
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return; loaded = true;
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = 'https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.css';
+          document.head.appendChild(css);
+          import('https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.js').then(function (m) {
+            document.getElementById('waline').innerHTML = '';
+            m.init({
+              el: '#waline',
+              serverURL: 'https://paguo-waline.vercel.app',
+              path: '/manga/choco-tabechatta.html',
+              lang: 'ja',
+              meta: [],
+              requiredMeta: [],
+              login: 'disable',
+              imageUploader: false,
+              search: false,
+              pageSize: 100,
+              commentSorting: 'oldest',
+              pageview: false,
+            });
+          });
+        }
+        var btn = document.getElementById('waline-load-btn');
+        if (btn) btn.addEventListener('click', load);
+        var sec = document.getElementById('comments') ||
+                  document.getElementById('manga-comments');
+        if (sec && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            if (es.some(function (e) { return e.isIntersecting; })) {
+              io.disconnect(); load();
+            }
+          }, { rootMargin: '600px' });
+          io.observe(sec);
+        }
+      })();
+    </script>
 </div>
 <div class="cta-box">
 <p>読んでくれて、ありがとうだし。<br />グッズやスタンプは商品一覧に、最新のお知らせは公式LINEにあるよ。</p>
