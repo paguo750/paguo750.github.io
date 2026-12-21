@@ -109,7 +109,7 @@
 <nav aria-label="パンくず" style="margin:0 0 6px; font-size:0.88rem; line-height:1.8; color:#f5eeda;"><a href="../" style="color:#f5eeda;">トップ</a> ＞ <a href="./" style="color:#f5eeda;">ぱぐおの4コマ図書館</a> ＞ <span aria-current="page">「飼い主、元気ないの？」</span></nav>
 <h1>「飼い主、元気ないの？」</h1>
 <p>ぱぐおの4コマ漫画だよ。</p>
-<p style="display:inline-block; background:#b3541e; color:#fff; font-size:0.82rem; font-weight:bold; padding:4px 12px; border-radius:999px; margin:4px 0 0;">図書館 先行公開中（SNSでは 12/21 18:00 公開）</p>
+
 </div>
 </div>
 <section class="block" style="padding-top:28px">
@@ -117,7 +117,7 @@
 <nav class="ep-nav ep-nav-top" aria-label="話の移動（上部）">
 <a href="ofuro-ni-yuzu-uiteiru.html">← 前の話</a>
 <a href="./">図書館トップ</a>
-<a class="off" href="#">次の話 →</a>
+<a href="fukubukuro-boku-no-bun-wa.html">次の話 →</a>
 </nav>
 <div class="manga-fig">
 <img src="images/kainushi-genki-nai-no.webp" alt="ぱぐおの4コマ「飼い主、元気ないの？」" width="960" height="2016" />
@@ -128,12 +128,12 @@
 <p style="margin:10px 0 0; font-size:0.9rem;"><a href="../rally/">スタンプ帳を見る</a>（いま <span data-rally-count>0</span> 個）</p>
 </div>
 <script src="../rally.js" defer></script>
-<a class="next-ep-card" href="shippo-seijitsu.html">
-<img src="images/shippo-seijitsu-cover.webp" alt="ぱぐおの4コマ「しっぽは正直」のカバー" loading="lazy" width="640" height="335" />
+<a class="next-ep-card" data-recirc="next" href="fukubukuro-boku-no-bun-wa.html">
+<img src="images/fukubukuro-boku-no-bun-wa-cover.webp" alt="ぱぐおの4コマ「福袋、ボクの分は？」のカバー" loading="lazy" width="640" height="335" />
 <span class="nx-body">
-<span class="nx-label">まとめ読みの入口</span>
-<span class="nx-title">最初の話「しっぽは正直」から読む</span>
-<span class="nx-btn">最初から読む</span>
+<span class="nx-label">つづきはこちら</span>
+<span class="nx-title">次の話「福袋、ボクの分は？」</span>
+<span class="nx-btn">次の話を読む</span>
 </span>
 </a>
 <div style="max-width:640px; margin:22px auto 0; line-height:1.9; color:var(--ink);">
@@ -162,7 +162,7 @@
 <nav class="ep-nav" aria-label="話の移動">
 <a href="ofuro-ni-yuzu-uiteiru.html">← 前の話<br />「お風呂に、ゆず浮いてる？」</a>
 <a href="./">図書館の一覧へ戻る</a>
-<a class="off" href="#">次の話 →<br />（お楽しみに）</a>
+<a href="fukubukuro-boku-no-bun-wa.html">次の話 →<br />「福袋、ボクの分は？」</a>
 </nav>
 <div style="text-align:center; margin:20px auto 0;"><a class="btn btn-ghost" href="https://twitter.com/intent/post?text=%E3%81%B1%E3%81%90%E3%81%8A%E3%81%AE4%E3%82%B3%E3%83%9E%E3%80%8C%E9%A3%BC%E3%81%84%E4%B8%BB%E3%80%81%E5%85%83%E6%B0%97%E3%81%AA%E3%81%84%E3%81%AE%EF%BC%9F%E3%80%8D&url=https%3A//pug-o.jp/manga/kainushi-genki-nai-no.html" target="_blank" rel="noopener">Xでシェアする</a></div>
 <h2 style="text-align:center; font-size:1.15rem; margin:34px 0 14px;">ほかの話も読む</h2>
@@ -199,54 +199,38 @@
 <h2 style="font-size:1.15rem; margin:0 0 6px;">この話の感想</h2>
 <p style="line-height:1.9; margin:0 0 10px;">感想を書いてもらえると、ぱぐおのしっぽが揺れます。本文だけ書けば、そのまま表示されます。個人情報は書かないでください。</p>
 <div id="waline"><p><button type="button" id="waline-load-btn">コメントを見る・書く</button></p></div>
-    <script>
-      (function () {
-        var loaded = false;
-        function load() {
-          if (loaded) return; loaded = true;
-          var css = document.createElement('link');
-          css.rel = 'stylesheet';
-          css.href = 'https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.css';
-          document.head.appendChild(css);
-          import('https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.js').then(function (m) {
-            document.getElementById('waline').innerHTML = '';
-            m.init({
-              el: '#waline',
-              serverURL: 'https://paguo-waline.vercel.app',
-              path: '/manga/kainushi-genki-nai-no.html',
-              lang: 'ja',
-              meta: [],
-              requiredMeta: [],
-              login: 'disable',
-              imageUploader: false,
-              search: false,
-              pageSize: 100,
-              commentSorting: 'oldest',
-              pageview: false,
-            });
-          });
-        }
-        var btn = document.getElementById('waline-load-btn');
-        if (btn) btn.addEventListener('click', load);
-        var sec = document.getElementById('comments') ||
-                  document.getElementById('manga-comments');
-        if (sec && 'IntersectionObserver' in window) {
-          var io = new IntersectionObserver(function (es) {
-            if (es.some(function (e) { return e.isIntersecting; })) {
-              io.disconnect(); load();
-            }
-          }, { rootMargin: '600px' });
-          io.observe(sec);
-        }
-      })();
-    </script>
+<script>
+(function () {
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.css';
+    document.head.appendChild(css);
+    import('https://cdn.jsdelivr.net/npm/@waline/client@v3/dist/waline.js').then(function (m) {
+      document.getElementById('waline').innerHTML = '';
+      m.init({ el: '#waline', serverURL: 'https://paguo-waline.vercel.app', lang: 'ja', meta: [], requiredMeta: [], login: 'disable', imageUploader: false, search: false, pageSize: 100, commentSorting: 'oldest', pageview: false, path: '/manga/kainushi-genki-nai-no.html' });
+    });
+  }
+  var btn = document.getElementById('waline-load-btn');
+  if (btn) btn.addEventListener('click', load);
+  var sec = document.getElementById('manga-comments');
+  if (sec && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '600px' });
+    io.observe(sec);
+  }
+})();
+</script>
 </div>
 <div class="cta-box">
 <p>読んでくれて、ありがとうだし。<br />グッズやスタンプは商品一覧に、最新のお知らせは公式LINEにあるよ。</p>
 <a class="btn" href="../products/">商品一覧を見る</a>
 <a class="btn btn-pink" href="https://lin.ee/oo0LmqKr" target="_blank" rel="noopener">公式LINEを友だち追加</a>
 <p style="margin:10px 0 0; font-size:0.9rem; line-height:1.8;">新作のお知らせは公式LINEで届くよ。LINEで「壁紙」って送ると、無料のお試し壁紙がもらえるよ。</p>
-<a class="btn btn-ghost" href="https://note.com/ripe_crane7609" target="_blank" rel="noopener">noteで連載中</a>
+<a class="btn btn-ghost" href="https://note.com/ripe_crane7609/n/nbcd9739f4742" target="_blank" rel="noopener">noteでも読む</a>
 <a class="btn btn-ghost" href="../en/manga/kainushi-genki-nai-no.html">Read in English</a>
 </div>
 <div style="max-width:640px; margin:22px auto 0; background:#fffaf3; border:1px solid #e8ddd8; border-radius:16px; padding:18px; text-align:center; color:#26231f;">
