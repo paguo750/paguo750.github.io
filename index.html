@@ -104,7 +104,7 @@
       <span id="grandprix-pickup-status" style="display:inline-block;padding:3px 10px;border-radius:999px;background:#b04a6e;color:#ffffff;font-size:.82em;font-weight:700;">投票受付中</span>
       <h2 id="grandprix-pickup-h" style="margin:10px 0 6px;font-size:24px;line-height:1.4;color:#26231f;">🏆 ぱぐお大賞</h2>
       <p id="grandprix-pickup-text" style="margin:0;color:#26231f;">今年の4コマから「今年のベスト話」を決める年末企画。候補10話から、好きな一話に1票入れてね。投票は12月29日（火）23:59まで、結果発表は12月31日（木）だよ。</p>
-      <span style="display:inline-block;margin-top:12px;font-weight:700;color:#b04a6e;">候補の10話を見て投票する →</span>
+      <span id="grandprix-pickup-cta" style="display:inline-block;margin-top:12px;font-weight:700;color:#b04a6e;">候補の10話を見て投票する →</span>
     </a>
   </div>
 </section>
@@ -112,13 +112,19 @@
 (function () {
   var now = new Date();
   var deadline = new Date('2026-12-29T23:59:59+09:00');
-  var resultDayEnd = new Date('2026-12-31T23:59:59+09:00');
+  var resultStart = new Date('2026-12-31T19:00:00+09:00');
+  var hideAfter = new Date('2027-01-03T23:59:59+09:00');
   var box = document.getElementById('grandprix-pickup');
   if (!box) return;
-  if (now > resultDayEnd) { box.hidden = true; return; }
-  if (now > deadline) {
+  if (now > hideAfter) { box.hidden = true; return; }
+  if (now >= resultStart) {
+    document.getElementById('grandprix-pickup-status').textContent = '結果発表';
+    document.getElementById('grandprix-pickup-text').textContent = '今年の4コマから「今年のベスト話」を決める年末企画。みんなの投票で決まった結果を発表したよ。今年読んでくれた感謝と一緒にどうぞ。';
+    document.getElementById('grandprix-pickup-cta').textContent = '結果を見る →';
+  } else if (now > deadline) {
     document.getElementById('grandprix-pickup-status').textContent = '集計中';
     document.getElementById('grandprix-pickup-text').textContent = '今年の4コマから「今年のベスト話」を決める年末企画。投票は締め切って、ただいま集計中。結果発表は12月31日（木）だよ。';
+    document.getElementById('grandprix-pickup-cta').textContent = '候補の10話を見る →';
   }
 })();
 </script>
