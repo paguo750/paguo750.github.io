@@ -11,6 +11,7 @@
 <meta property="og:description" content="パグのキャラクター「ぱぐお」を育てる無料の育成ゲーム「ぱぐおのお部屋」。ごはんやなでなででお世話して、なつきレベルと称号を上げていくよ。ブラウザでそのまま遊べて、登録は不要です。" />
 <meta property="og:url" content="https://pug-o.jp/game/" />
 <link rel="canonical" href="https://pug-o.jp/game/" />
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:image" content="https://pug-o.jp/images/ogp-game.png" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:locale:alternate" content="en_US" />
@@ -1698,7 +1699,7 @@ function makeSharePhoto(){
     if (wear && !wear.img) { ctx.font = "110px serif"; ctx.textAlign = "center"; ctx.fillText(wear.ico, 770, 320); }
     ctx.fillStyle = "rgba(255,250,242,.94)"; ctx.fillRect(0, 816, 1200, 84);
     ctx.fillStyle = "#7d4a2d"; ctx.font = "bold 38px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("🐾 " + (S.nickname || "わたし") + " のぱぐお　なつきLv." + natsukiLevel(S.natsuki) + "　|　ぱぐおのお部屋", 600, 872);
+    ctx.fillText("🐾 " + (S.nickname || "わたし") + " のぱぐお　なつきLv." + natsukiLevel(S.natsuki) + "　|　ぱぐおのお部屋　© 2026 ぱぐお（ぱぐのしっぽ） pug-o.jp/game/", 600, 872);
     var url; try { url = cv.toDataURL("image/png"); } catch(e) { toast("写真が作れなかったし…"); return; }
     document.getElementById("shareImg").src = url;
     document.getElementById("shareDl").href = url;
@@ -2194,6 +2195,6 @@ if (location.hash.indexOf("#code=") === 0) {
 </script>
 <!-- pv-batch4 --><section class="pv-batch4" style="background:#fff8e6;color:#333;border:1px solid #e5d9b8;border-radius:12px;padding:14px 16px;margin:20px 0"><h2 style="color:#333;margin:0 0 8px">次に読む</h2><ul style="margin:0;padding-left:20px;color:#333"><li><a href="/" data-recirc="next">トップページ</a></li><li><a href="/links/" data-recirc="next">リンク集</a></li><li><a href="/manga/" data-recirc="next">ぱぐおの4コマ図書館</a></li></ul></section>
 </main>
-<footer class="site"><nav class="foot" aria-label="サイト情報" data-adsense-footer="1"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav></footer>
+<footer class="site"><nav class="foot" aria-label="サイト情報" data-adsense-footer="1"><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a>／<a href="/terms/">利用規約</a><a href="/contact/">お問い合わせ</a></nav></footer>
 <script src="/recirc.js" defer></script></body>
 </html>
