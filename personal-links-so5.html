@@ -30,6 +30,9 @@
   @media (prefers-color-scheme: dark) { .row { background: #2c2925; color: #f0ead9; } }
   .row .name { display: block; font-size: 17px; font-weight: 700; }
   .row .url { display: block; font-size: 13px; opacity: .65; margin-top: 2px; word-break: break-all; }
+  #cache-clear { display: block; width: 100%; box-sizing: border-box; min-height: 52px; padding: 14px 16px; margin: 0 0 8px; border: 2px solid #b04a6e; border-radius: 12px; background: #b04a6e; color: #ffffff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  #cache-clear:active { opacity: .85; }
+  #cache-note { font-size: 13px; line-height: 1.6; opacity: .75; margin: 0 0 16px; }
   #q { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid #c9c2b2; background: #ffffff; color: #26241f; margin-bottom: 6px; }
   @media (prefers-color-scheme: dark) { #q { background: #2c2925; color: #f0ead9; border-color: #4a463f; } }
 </style>
@@ -38,6 +41,8 @@
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
 <main id="main">
+<button id="cache-clear" type="button">キャッシュを削除して最新で開く</button>
+<p id="cache-note">押すと、このページのリンクが全部「最新表示」用に切り替わります。ポイントやゲームのセーブデータは消えません。</p>
 <h1>リンク集</h1>
 <input id="q" type="search" placeholder="絞り込み（例：野球）" aria-label="絞り込み">
 <h2>サイト（14：全て公開・HTTPS開通済み、閲覧数順・本体固定、2026-12-21更新）</h2>
@@ -124,6 +129,41 @@
       var ul = h.nextElementSibling, any = false;
       ul.querySelectorAll('li').forEach(function (li) { if (li.style.display !== 'none') any = true; });
       h.style.display = any ? '' : 'none';
+    });
+  });
+</script>
+<script>
+  document.getElementById('cache-clear').addEventListener('click', function () {
+    var btn = this, note = document.getElementById('cache-note');
+    btn.disabled = true;
+    btn.textContent = 'キャッシュを削除中…';
+    var jobs = [];
+    // Cache Storage（このサイト分）だけを消す。localStorage のセーブデータには触らない。
+    if (window.caches && caches.keys) {
+      jobs.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }).catch(function () {}));
+    }
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+      }).catch(function () {}));
+    }
+    Promise.all(jobs).then(function () {
+      // 他のサブドメインのキャッシュはページから消せないため、
+      // 全リンクに時刻を付けて、古いキャッシュを避けて最新を開けるようにする。
+      var t = Date.now(), n = 0;
+      document.querySelectorAll('a.row[href]').forEach(function (a) {
+        try {
+          var u = new URL(a.href);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
+          u.searchParams.set('fresh', t);
+          a.href = u.toString();
+          n++;
+        } catch (e) {}
+      });
+      btn.textContent = '切り替え完了（最新で開けます）';
+      note.textContent = 'リンク' + n + '件を最新表示用に切り替えました。そのまま下のリンクをタップしてください。ポイントやゲームのセーブデータは消えていません。';
     });
   });
 </script>
