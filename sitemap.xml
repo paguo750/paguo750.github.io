@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pug-o.jp/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/products/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://pug-o.jp/recommend/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pug-o.jp/recommend/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/links/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/uranai/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pug-o.jp/uranai/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/manga/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/vote/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://pug-o.jp/rally/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/voices/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://pug-o.jp/board/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pug-o.jp/voices/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/board/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/characters/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/theater/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/privacy/</loc><lastmod>2026-12-19</lastmod></url>
@@ -20,7 +20,7 @@
   <url><loc>https://pug-o.jp/about/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://pug-o.jp/sisters/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://pug-o.jp/column/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/column/paguo-intro.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pug-o.jp/column/paguo-intro.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-trivia.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/column/shippo.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-nukege.html</loc><lastmod>2026-12-19</lastmod></url>
@@ -29,7 +29,7 @@
   <url><loc>https://pug-o.jp/column/pug-taichu.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-jumyo.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-gohan.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/column/pug-sanpo.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://pug-o.jp/column/pug-sanpo.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-samusa.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-kaikata.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/column/pug-ibiki.html</loc><lastmod>2026-12-19</lastmod></url>
@@ -99,7 +99,7 @@
   <url><loc>https://pug-o.jp/food/ginnan.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/food/nira.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/food/mochi.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/game/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pug-o.jp/game/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/game/about/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/hajimekata.html</loc><lastmod>2026-12-19</lastmod></url>
@@ -109,19 +109,19 @@
   <url><loc>https://pug-o.jp/game/hints/collection.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/rally.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/game/hints/aikotoba.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/profile.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/world.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/profile.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/world.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/column/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/profile-book.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/hoshigaki.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/ohirune.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/shippo-shojiki.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/mikan-suji.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/nikukyu-fuyu.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/yakiimo.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/ibiki.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/nukege.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pug-o.jp/paguo/column/shiwa.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/profile-book.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/hoshigaki.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/ohirune.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/shippo-shojiki.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/mikan-suji.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/nikukyu-fuyu.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/yakiimo.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/ibiki.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/nukege.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://pug-o.jp/paguo/column/shiwa.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/paguo/quiz/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://pug-o.jp/manga/shippo-seijitsu.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://pug-o.jp/manga/furokyan.html</loc><lastmod>2026-11-19</lastmod></url>
@@ -219,6 +219,7 @@
   <url><loc>https://pug-o.jp/manga/santa-san-ato-nannichi.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://pug-o.jp/manga/ibukuro-wo-yasumeru-hi.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://pug-o.jp/manga/aitsu-samukunai.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pug-o.jp/manga/toshikoshi-soba-susureru.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/manga/grandprix.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-yume.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/manga/lib-chiisai.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -354,6 +355,7 @@
   <url><loc>https://pug-o.jp/en/manga/santa-san-ato-nannichi.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/ibukuro-wo-yasumeru-hi.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/aitsu-samukunai.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pug-o.jp/en/manga/toshikoshi-soba-susureru.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-yume.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-chiisai.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://pug-o.jp/en/manga/lib-aitsu-shuyaku.html</loc><lastmod>2026-12-31</lastmod></url>
@@ -565,6 +567,6 @@
  <url><loc>https://pug-o.jp/paguo/column/inu-hatsuhinode.html</loc><lastmod>2026-12-30</lastmod></url>
  <url><loc>https://pug-o.jp/paguo/column/inu-renkon.html</loc><lastmod>2026-12-31</lastmod></url>
  <url><loc>https://pug-o.jp/paguo/column/inu-ebi.html</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://pug-o.jp/english/toshikoshi-soba-susureru.html</loc><lastmod>2026-12-31</lastmod></url>
-<url><loc>https://pug-o.jp/english/omamori-boku-no-bun-mo.html</loc><lastmod>2026-12-31</lastmod></url>
+ <url><loc>https://pug-o.jp/english/toshikoshi-soba-susureru.html</loc><lastmod>2026-12-31</lastmod></url>
+ <url><loc>https://pug-o.jp/english/omamori-boku-no-bun-mo.html</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
