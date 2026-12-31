@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff8cd">
+<meta name="theme-color" content="#b04a6e">
 <meta name="robots" content="noindex" />
 <title>なつき Lv.100 達成！｜ぱぐおのお部屋</title>
 <meta name="description" content="育成ゲーム「ぱぐおのお部屋」で、なつきレベル100に到達したときの達成ページです。" />
@@ -72,7 +72,7 @@
 <br>
 <button onclick="location.href='../'">お部屋に戻る</button>
 </div>
-<script>window.__giftHtml = "🎁 ご褒美：ボーナス 3000 コインをもらったし！";</script>
+<script>window.__giftHtml = "🎁 ご褒美：ボーナス 3000 コインをもらっただし！";</script>
 <script>
 "use strict";
 var SAVE_KEY = "paguo-ikusei-v1";
@@ -85,7 +85,7 @@ try {
     if (!S.celebrated) S.celebrated = {};
     if (natsukiLevel(S.natsuki||0) < LV) {
       document.getElementById("title").textContent = "まだだし…";
-      document.getElementById("gift").textContent = "なつき Lv." + LV + " になったら開けるし。";
+      document.getElementById("gift").textContent = "なつき Lv." + LV + " になったら開けるだし。";
     } else if (S.pendingReward === LV && !S.celebrated[LV]) {
       S.celebrated[LV] = true; S.coins = (S.coins||0) + COINS; S.pendingReward = null;
       localStorage.setItem(SAVE_KEY, JSON.stringify(S));
@@ -101,7 +101,7 @@ document.getElementById("date").textContent = d.getFullYear() + "年" + (d.getMo
 </script>
 <script>
 var _a = document.createElement("a");
-_a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title.replace("｜ぱぐおのお部屋","") + "を達成したし！ #ぱぐお") + "&url=" + encodeURIComponent("https://pug-o.jp/");
+_a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title.replace("｜ぱぐおのお部屋","") + "を達成しただし！ #ぱぐお") + "&url=" + encodeURIComponent("https://pug-o.jp/");
 _a.textContent = "𝕏 でシェアする"; _a.target = "_blank";
 _a.style.cssText = "display:inline-block;margin-top:16px;font-weight:bold;color:#4a3728;";
 document.body.appendChild(_a);
