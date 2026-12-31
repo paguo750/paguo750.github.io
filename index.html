@@ -102,10 +102,10 @@
   <div class="wrap">
     <p class="cv4-kicker">ピックアップ — PICK UP</p>
     <a href="manga/grandprix.html" style="display:block;padding:20px;border-radius:18px;background:#fdf6e3;color:#26231f;text-decoration:none;border:1px solid #e8dcc0;">
-      <span id="grandprix-pickup-status" style="display:inline-block;padding:3px 10px;border-radius:999px;background:#b04a6e;color:#ffffff;font-size:.82em;font-weight:700;">投票受付中</span>
+      <span id="grandprix-pickup-status" style="display:inline-block;padding:3px 10px;border-radius:999px;background:#b04a6e;color:#ffffff;font-size:.82em;font-weight:700;">結果発表</span>
       <h2 id="grandprix-pickup-h" style="margin:10px 0 6px;font-size:24px;line-height:1.4;color:#26231f;">🏆 ぱぐお大賞</h2>
-      <p id="grandprix-pickup-text" style="margin:0;color:#26231f;">今年の4コマから「今年のベスト話」を決める年末企画。候補10話から、好きな一話に1票入れてね。投票は12月29日（火）23:59まで、結果発表は12月31日（木）だよ。</p>
-      <span id="grandprix-pickup-cta" style="display:inline-block;margin-top:12px;font-weight:700;color:#b04a6e;">候補の10話を見て投票する →</span>
+      <p id="grandprix-pickup-text" style="margin:0;color:#26231f;">今年の4コマから「今年のベスト話」を決める年末企画。みんなの投票で決まった結果を発表したよ。大賞は「新しいおもちゃ」と「風呂キャン」の2話。今年読んでくれた感謝と一緒にどうぞ。</p>
+      <span id="grandprix-pickup-cta" style="display:inline-block;margin-top:12px;font-weight:700;color:#b04a6e;">結果を見る →</span>
     </a>
   </div>
 </section>
@@ -113,14 +113,14 @@
 (function () {
   var now = new Date();
   var deadline = new Date('2026-12-29T23:59:59+09:00');
-  var resultStart = new Date('2026-12-31T19:00:00+09:00');
+  var resultStart = new Date('2026-12-31T00:00:00+09:00');
   var hideAfter = new Date('2027-01-03T23:59:59+09:00');
   var box = document.getElementById('grandprix-pickup');
   if (!box) return;
   if (now > hideAfter) { box.hidden = true; return; }
   if (now >= resultStart) {
     document.getElementById('grandprix-pickup-status').textContent = '結果発表';
-    document.getElementById('grandprix-pickup-text').textContent = '今年の4コマから「今年のベスト話」を決める年末企画。みんなの投票で決まった結果を発表したよ。今年読んでくれた感謝と一緒にどうぞ。';
+    document.getElementById('grandprix-pickup-text').textContent = '今年の4コマから「今年のベスト話」を決める年末企画。みんなの投票で決まった結果を発表したよ。大賞は「新しいおもちゃ」と「風呂キャン」の2話。今年読んでくれた感謝と一緒にどうぞ。';
     document.getElementById('grandprix-pickup-cta').textContent = '結果を見る →';
   } else if (now > deadline) {
     document.getElementById('grandprix-pickup-status').textContent = '集計中';
