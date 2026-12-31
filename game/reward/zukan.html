@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff8cd">
+<meta name="theme-color" content="#b04a6e">
 <meta name="robots" content="noindex" />
 <title>図鑑コンプリート！｜ぱぐおのお部屋</title>
 <meta name="description" content="育成ゲーム「ぱぐおのお部屋」の図鑑コンプリート達成ページです。" />
@@ -67,8 +67,8 @@
 <p class="date" id="date"></p>
 <img class="hero" src="../assets/wear-rainbow.webp" alt="ぱぐお" width="2304" height="1024">
 <p class="msg">図鑑コンプリートだし！
-ぜんぶ集めたの、すごいし。
-ボクの宝物が、あなたの宝物になったし。</p>
+ぜんぶ集めたの、すごいだし。
+ボクの宝物が、あなたの宝物になっただし。</p>
 <p class="gift" id="gift">🎁 ご褒美：ボーナス 1000 コイン</p>
 <br>
 <button onclick="location.href='../'">お部屋に戻る</button>
@@ -83,11 +83,11 @@ try {
     var S = JSON.parse(raw);
     if (!S.zukanDone) {
       document.getElementById("title").textContent = "まだだし…";
-      document.getElementById("gift").textContent = "図鑑をぜんぶ集めたら開けるし。";
+      document.getElementById("gift").textContent = "図鑑をぜんぶ集めたら開けるだし。";
     } else if (S.pendingZukan && !S.zukanCelebrated) {
       S.zukanCelebrated = true; S.pendingZukan = false; S.coins = (S.coins||0) + COINS;
       localStorage.setItem(SAVE_KEY, JSON.stringify(S));
-      document.getElementById("gift").textContent = "🎁 ご褒美：ボーナス " + COINS + " コインをもらったし！";
+      document.getElementById("gift").textContent = "🎁 ご褒美：ボーナス " + COINS + " コインをもらっただし！";
     } else {
       document.getElementById("gift").textContent = "🎁 ご褒美：ボーナス " + COINS + " コイン（受け取り済み）";
       if (S.pendingZukan) { S.pendingZukan = false; localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }
@@ -99,7 +99,7 @@ document.getElementById("date").textContent = d.getFullYear() + "年" + (d.getMo
 </script>
 <script>
 var _a = document.createElement("a");
-_a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title.replace("｜ぱぐおのお部屋","") + "を達成したし！ #ぱぐお") + "&url=" + encodeURIComponent("https://pug-o.jp/");
+_a.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title.replace("｜ぱぐおのお部屋","") + "を達成しただし！ #ぱぐお") + "&url=" + encodeURIComponent("https://pug-o.jp/");
 _a.textContent = "𝕏 でシェアする"; _a.target = "_blank";
 _a.style.cssText = "display:inline-block;margin-top:16px;font-weight:bold;color:#4a3728;";
 document.body.appendChild(_a);
